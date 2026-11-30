@@ -1,0 +1,34 @@
+{
+  "id": "R016",
+  "hypothesis": "Frozen literal recipe L04",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L04",
+    "mode": "residual",
+    "start": 12,
+    "end": 16,
+    "passes": 2,
+    "gain": 1.0,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "A slightly later four-layer window may better target task-relevant representations.",
+    "mechanism": "Keep K=2 and uniform unit-time steps while moving the window to [12,16).",
+    "counterexample": "Later features may be more fragile and recurrence may reinforce a wrong decision.",
+    "parent": "L01",
+    "factorchanged": "window_shift_later_by_2",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 28
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

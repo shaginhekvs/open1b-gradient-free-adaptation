@@ -1,0 +1,12 @@
+{
+  "id": "L16",
+  "mode": "residual",
+  "start": 10,
+  "end": 14,
+  "passes": 2,
+  "gain": 1.15,
+  "step_weights": [
+    0.5,
+    0.5
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "comparisons": {
+    "bf16": {
+      "passed": true,
+      "top1_matches": 3,
+      "relative_l2": [
+        0.020685405254912033,
+        0.014681614861383706,
+        0.011534538267362471
+      ],
+      "KL": [
+        0.0011251793601511116,
+        0.0006285897792003541,
+        0.00031583956457251
+      ]
+    },
+    "lsq": {
+      "passed": false,
+      "top1_matches": 1,
+      "relative_l2": [
+        0.22001089344943547,
+        0.26451841252161157,
+        0.1363953417176643
+      ],
+      "KL": [
+        0.10587646100216436,
+        0.07514272811091988,
+        0.029131511191489195
+      ]
+    },
+    "old-bf16": {
+      "passed": true,
+      "top1_matches": 3,
+      "relative_l2": [
+        0.014721285884940158,
+        0.01577644754649343,
+        0.0191779809695275
+      ],
+      "KL": [
+        0.0006212900597558052,
+        0.0007007594695967994,
+        0.0005389361918073023
+      ]
+    }
+  },
+  "exactchecks": {
+    "quant_cache_max_logit_diff": 0.0,
+    "manual_K1_max_hidden_diff": 0.0,
+    "reset_after_moved_window_max_hidden_diff": 0.0,
+    "capture_shapes": {
+      "anchor": [
+        1,
+        8,
+        2048
+      ],
+      "passes": [
+        [
+          1,
+          8,
+          2048
+        ]
+      ]
+    }
+  },
+  "tolerances_preregistered": "R007hypothesis",
+  "scope": "3fixedlabel-freeprobes, numericalnotuniversalparity",
+  "candidate_baseline": "source-semantics LSQ-W8A8 default with exactint8weightcache"
+}

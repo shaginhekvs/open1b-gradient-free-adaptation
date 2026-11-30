@@ -1,0 +1,34 @@
+{
+  "id": "R020",
+  "hypothesis": "Frozen literal recipe L08",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L08",
+    "mode": "residual",
+    "start": 12,
+    "end": 14,
+    "passes": 2,
+    "gain": 1.0,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "A later two-layer recurrence may be a less disruptive task-relevant intervention.",
+    "mechanism": "Narrow [12,16) to [12,14), keeping K=2 and uniform steps.",
+    "counterexample": "The omitted layers may carry the information needed to correct the baseline decision.",
+    "parent": "L04",
+    "factorchanged": "window_end_16_to_14",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 26
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "CLEARED for frozen final inference",
+  "created_at": "2026-11-29T18:18:15.625167+00:00",
+  "freeze_sha256": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+  "hashes_verified": 110,
+  "conditions": 12,
+  "primary_claimants": [
+    "residual",
+    "physical"
+  ],
+  "secondary_claimant": "head",
+  "row_control_not_promotable": true,
+  "CPU_reference_exact_admission": true,
+  "ensemble_two_prompt_flag": true,
+  "row_apply_reset_static_review": "reset beforeeachcondition, applyactualrowsbeforeheadextraction",
+  "statistical_gates": "unchangedMAX3IUT+Bonferroni, NI+CP, finite/readout, samecapabilitygate; controlsnotpromotable",
+  "source_inputs_checked_only": true,
+  "final_rows_or_outcomes_parsed": false,
+  "newmodel_calls": 0,
+  "source_edits": false,
+  "audit_execution": "ReservedR060mustwaitforrootcompleteCPUmerge+GPUcompletionauthorization"
+}

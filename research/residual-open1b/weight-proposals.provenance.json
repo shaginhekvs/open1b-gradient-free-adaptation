@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "trial": "R004",
+  "status": "frozen_design_static_validation_only",
+  "created_at_utc": "2026-11-29T16:49:48.788626+00:00",
+  "worker_role": "literal weight-programming specialist",
+  "configured_model_id": "gpt-6.1-sol",
+  "identity_source": "Parent orchestration task states this configured model ID.",
+  "independent_backend_attestation": false,
+  "identity_limits": "Configured ID records routing intent; this worker has no independently verified backend identity, token usage or monetary usage telemetry.",
+  "read_inputs": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/contract.json",
+      "sha256": "29410e300bc919ea9643971ffc81f1faa6b0592ad741df9ab61406d6c64a1f47",
+      "purpose": "New campaign constraints only"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/residual_open1b/model.py",
+      "sha256": "9e75c1166c54f3fd494470b9394ef0ec8479460231dbe7657aafff8b673951c6",
+      "purpose": "Exact adapter API and execution semantics"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/architecture-notes.json",
+      "sha256": "ddcf720fbe587694ae4a3ae2c95f61c0685dc6ebc79d41a52d06d81ebd8cd317",
+      "purpose": "New campaign architecture notes and static implementation limits"
+    },
+    {
+      "path": "/Users/keshavsingh/.codex/skills/research-loop/SKILL.md",
+      "sha256": "b0025aec9c3b1ed54eae200e2fdad08025334ae68da8b48f505fac83d24109d2",
+      "purpose": "Research campaign procedure"
+    },
+    {
+      "path": "/Users/keshavsingh/.codex/skills/research-loop/references/protocol.md",
+      "sha256": "b4580b191721966e8766ef4728f35a5a1b5d2d38b1fee733ffcce738f2ebad25",
+      "purpose": "Reservation, evidence and evaluation boundaries"
+    }
+  ],
+  "external_source_access": {
+    "accessed": false,
+    "reason": "The new architecture notes and exact API supply the design semantics; no paper-specific empirical claim is made.",
+    "indirect_reference_only": "https://arxiv.org/html/2605.23872v1#S2.SS3"
+  },
+  "data_and_outcome_access": {
+    "calibration_rows": false,
+    "selection_rows": false,
+    "final_rows": false,
+    "labels": false,
+    "prior_campaign_outcomes": false,
+    "prior_artifacts": false,
+    "new_campaign_measured_outcomes": false
+  },
+  "execution": {
+    "model_import": false,
+    "inference": false,
+    "gpu": false,
+    "optimizer": false,
+    "numerical_fitting": false,
+    "checkpoint_write": false,
+    "ledger_or_state_write": false,
+    "numeric_work": "Literal constants, integer layer-work counts, file hashing and pure AST-extracted input validation only."
+  },
+  "artifact_hashes": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/weight-proposals.json",
+      "sha256": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/task-head-fit-design.json",
+      "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86"
+    }
+  ],
+  "static_checks": {
+    "all_20_recipes_accepted_by_exact_AST_extracted_validate": true,
+    "all_windows_2_or_4_layers": true,
+    "all_passes_2_or_3": true,
+    "all_recipe_ids_unique": true,
+    "head_options_exactly_4": true
+  },
+  "reservation": "R004 durably reserved by root according to parent; worker did not inspect or modify the ledger and does not finish the trial.",
+  "limits": [
+    "Recipes and head design are unmeasured proposals.",
+    "No data-driven proposal selection or performance claim.",
+    "Root must reconcile hashes against any later architecture edits and freeze an independently reviewed evaluator before execution.",
+    "The head design requires numerical fitting by a separate permitted process; no fitted values are generated here."
+  ]
+}

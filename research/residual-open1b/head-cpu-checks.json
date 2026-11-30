@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scope": "synthetic_random_arrays_only",
+  "task_data_accessed": false,
+  "command": "python research/residual-open1b/head-cpu-checks.py",
+  "exit_code": 0,
+  "checks": [
+    "regularized_normal_equations_and_centered_outputs",
+    "alpha_zero_and_W_zero_exact_dtype_object_and_ties_identity",
+    "per_row_positive_feature_scale_invariance",
+    "semantic_permutation_equivariance",
+    "finite_fit_probability_floor_and_unclipped_inference_support",
+    "fallback_preserves_identical_regularized_system",
+    "zero_features_have_no_bias_or_learned_mean",
+    "invalid_inputs_rejected",
+    "four_options_unchanged_from_frozen_design"
+  ],
+  "implementation": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/residual_open1b/head.py",
+    "sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31"
+  },
+  "check_script": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/head-cpu-checks.py",
+    "sha256": "1e9e79a1d69f0e8a670603386932dd751023fd207f39b97b11442553b9da982a"
+  }
+}

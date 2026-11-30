@@ -1,0 +1,23 @@
+{
+  "revision_date": "2026-11-30",
+  "scope": "Manuscript rewrite only; no new inference or experiment; completed evidence/report preserved",
+  "inputs": {
+    "final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+    "final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+    "color-decision-analysis.json": "7c8c6983e5063ceda20ca32487a25575e64fe0d54d7060c9538f0d6f3a7bf1ee",
+    "intervention-results.json": "fe471a2344306454941a3e2c06ef4a39795c16cfe03c3e1127139cb30153a224",
+    "loop-dynamics-summary.json": "9d09a7090d8b8e1ea4ad863a62d370074fab79cab7e77e0a195befe8b227f21d",
+    "artifact-verification.json": "65939d6351a0595e087be633a8119f3ff1cf0de33b2e2ca6067319bfddd7681c",
+    "independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+    "intervention-audit.json": "3e376e794457cb33620a1f6db1bb4299ebe14247d90af79a29fd3e25b28a0b3d",
+    "artifact-audit.json": "67b793a5eda195788dc2c72868d682d9f5a5184800d08699d9cfa5d4e5963a6c",
+    "paper-claim-audit.json": "eb7bdd3051dc86ea1c0b91d070d6d846b2009ef1700109c6b258afa8a54bbb8a",
+    "resources.json": "ef3397053100d77f65ed2b640560d19c8acc66c0541bd150554b35f57a515469",
+    "paper/claims.json": "e47e085db136d1c55d01bc95bca652ae3c0630bcef4e4654139afbf24aae90fc",
+    "paper/references.json": "d26498b617baa41fbe8d20ddcadaa7f3013ce67836a7605118f1a2f630d4ed58",
+    "paper/references-supplement.json": "d58faede6738e0666239c2a0aaf328a73f669f56b3dbc09d4933793fbcc6e52d",
+    "paper/index.html": "d0e237497a316949a7574b363079640ab5acb7feb7cbbd996bd179a665cfa5aa",
+    "paper/manifest.json": "d640d1fc2e8ad3a3c53995605cc5ed79a766c20db4a0f19fac6d77793f96bc66",
+    "paper/evidence-packet.json": "13e43270abe033fce34cb170e804304edf025fe942cb2769351f090328ea8497"
+  }
+}

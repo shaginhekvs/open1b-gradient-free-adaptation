@@ -1,0 +1,10 @@
+{
+  "functional_put_exact": true,
+  "original_array_unchanged": true,
+  "idempotence": true,
+  "reset_original_identity": true,
+  "shape": [
+    12,
+    2048
+  ]
+}

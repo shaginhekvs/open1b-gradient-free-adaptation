@@ -1,0 +1,9 @@
+{
+  "observation": "Fixed development measurements; final confirmation pending",
+  "suspected_cause": null,
+  "alternative_explanations": [
+    "selection noise",
+    "task-specific readout effects"
+  ],
+  "next_test": "frozen fresh final cases after selection"
+}

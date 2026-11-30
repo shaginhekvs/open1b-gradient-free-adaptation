@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "status": "initialprotocol; evaluatorfreezeafterindependentreviewbeforebenchmarking",
+  "goal": "Test verifiedbaseline, small-window residual refinement and separately targeted no-gradient memory edits for accuracy gain over unchanged localbaseline",
+  "max_trials": 60,
+  "setup_cap": 10,
+  "confirmation_reserve": 16,
+  "started_at": "2026-11-29T16:44:23.784172+00:00",
+  "deadline": "2026-11-29T22:44:23.784172+00:00",
+  "wall_seconds_cap": 21600,
+  "compute": "localMacGPUserial; no paidprovisioning",
+  "personas": "reuse decisionmodeling, validity, weightprogramming specialists",
+  "target": "artifact",
+  "hard_constraint": "no newgradienttraining; numerical datafitting separatelyidentified from literalLLMauthoredweights",
+  "final_data": "newARCofficialtestsampleexcludingallpreviouscampaignexposedIDs; newpairedsyntheticrecallandlateupdates",
+  "selection": "calibration/selectiononly; max2finalists permechanisticarm; no finalfeedback",
+  "primary_gate": "sealedARC512 gainwith paired95% lower>0 vs native and computecomparable control; recallnoninferiority lower>-.05; multiplicityadjustmentfixedbeforefinal",
+  "research_only": "no externalpublishing; update localmanuscript; priorcampaignledgersimmutable",
+  "budget_authorization": "user selected startnow,up to6hours,60newtrials",
+  "token_and_dollar_usage": "unknown"
+}

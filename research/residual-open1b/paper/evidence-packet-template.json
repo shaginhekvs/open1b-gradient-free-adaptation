@@ -1,0 +1,96 @@
+{
+  "ready": false,
+  "_coordinator_instructions": "Copy to evidence-packet.json only after all12conditions/CPUmerged and audited; setreadyTrue after explicit outcome-read authorization. Replace statements/statuses with owned final conclusions, use actual audit/diagnostic/export paths. Existing named conditions below come only from preparedfreeze, not outcomes.",
+  "title": "Residual refinement and direct output-row programming in OPEN-1B",
+  "date": "2026-11-29",
+  "summary": [],
+  "final_results": "final-results.json",
+  "final_freeze": "final-freeze.json",
+  "claims": [],
+  "audit": "independent-final-audit.json",
+  "audit_description": "Replace with exact passed/failed/pending audit scope; arithmetic audit does not mean independent full-model replication.",
+  "cpu_reference": {
+    "path": "trials/R057/observations/results.json",
+    "name": "released_default_cpu",
+    "label": "Original-source LSQ CPU"
+  },
+  "diagnostics": [],
+  "artifact_checks": [],
+  "completion": null,
+  "development_context": true,
+  "condition_labels": {
+    "native": "Native BF16",
+    "ensemble": "Two-prompt ensemble",
+    "residual": "Literal residual L06",
+    "physical": "Physical step L19",
+    "naive_residual": "Naive residual-window loop",
+    "naive_physical": "Naive physical-window loop",
+    "physical_onepass": "Scaled matrices, one pass",
+    "head": "Supervised ridge H02",
+    "head_random": "Random head",
+    "head_shuffle": "Shuffled-label head",
+    "color_row_control": "Literal color-row control",
+    "released_default_cpu": "Original-source LSQ CPU"
+  },
+  "condition_mechanisms": {
+    "native": "control",
+    "ensemble": "control",
+    "residual": "Literal runtime coefficients",
+    "physical": "Literal original matrix scaling",
+    "naive_residual": "control",
+    "naive_physical": "control",
+    "physical_onepass": "control",
+    "head": "8192 supervised fitted entries",
+    "head_random": "control",
+    "head_shuffle": "control",
+    "color_row_control": "Original head-row edit; descriptive control",
+    "released_default_cpu": "Original-source LSQ CPU control"
+  },
+  "_optional_entry_schema": {
+    "diagnostics": {
+      "path": "<actual completed summary JSON>",
+      "label": "<descriptive title>",
+      "summary_key": "results",
+      "description": "Fixedfirst16recall+16updates behavioral input interventions; not neuron/circuit attribution or a newformalclaim."
+    },
+    "artifact_checks": {
+      "path": "<actual completed export/reload checks>",
+      "label": "<artifactverification>",
+      "summary_key": "",
+      "description": "Specify actual tested checkpoint, edited tensors, promptcount and tolerance; no broader generation claim."
+    }
+  },
+  "limitations": [
+    "The CPU control tests the original-source LSQ backbone under the common F32 conditional-choice readout, not full published BF16-generation logits/protocol. CPU/GPU timings are noncomparable.",
+    "A synthetic readout improvement can be output calibration; it does not prove improved memory storage or a general reasoning policy."
+  ],
+  "_expected_claim_ids": [
+    "primary_residual",
+    "primary_direct_weight",
+    "secondary_memory"
+  ],
+  "_claims_template": {
+    "id": "<one owned claimid>",
+    "statement": "<exact final supported or null statement>",
+    "kind": "observed",
+    "status": "unverified",
+    "scope": "Single source-supported BF16model; freshbindings/templatesharedsyntheticcases and publicARC; sourceCPUcontrolseparate; no broad transferclaim",
+    "evidence": [
+      "final-results.json",
+      "<actual audit JSON>"
+    ],
+    "metric": "accuracy",
+    "units": "fraction",
+    "denominators": {
+      "arc": 913,
+      "memory": 640,
+      "updates": 256
+    },
+    "sampling_unit": {
+      "arc": "question",
+      "memory": "two-case contrast pair",
+      "updates": "two-case contrast pair"
+    },
+    "uncertainty": "Pairedpercentilebootstrap10000; formalcomponentcentral96.6667%, IUT+Bonferronimax3conjunctionclaims, CPnetlosspairguard assumptions qualified"
+  }
+}

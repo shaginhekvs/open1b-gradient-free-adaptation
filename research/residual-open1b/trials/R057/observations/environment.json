@@ -1,0 +1,30 @@
+{
+  "torch_version": "2.15.0",
+  "threads": 4,
+  "source_tensor_count": 340,
+  "cached_linear_count": 144,
+  "parameter_dtype": "bfloat16",
+  "quantized_forward": true,
+  "source_hashes": {
+    "modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+    "configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+    "config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863"
+  },
+  "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+  "pid": 21475,
+  "parent_pid": 63943,
+  "trial": "R057",
+  "mode": "final",
+  "started_at": "2026-11-29T18:17:57.105857+00:00",
+  "hard_timeout_seconds": 7200.0,
+  "script_sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+  "backend": "torch_cpu_originalLSQTrue",
+  "uses_GPU": false,
+  "checkpoint_mtime_ns": 1795971188921177530,
+  "prompt_evaluator_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+  "pure_evaluator_ast_sha256": "5aac038b84e32a35b138547192bd6c9a49e06dd9db132a76f10559a1e1f1934d",
+  "evaluator_version": "residual-v1_readoutv2fixed_officialhealing",
+  "freeze_sha256": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+  "peak_rss_bytes": 2615099392,
+  "resource_scope": "originalBF16parameters plus externalint8Wqcache; no permanentF32weightcache; no ledger/state writes"
+}

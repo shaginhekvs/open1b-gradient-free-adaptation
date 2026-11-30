@@ -1,0 +1,141 @@
+{
+  "trial": "R003",
+  "status": "dataandevaluatorready; realtokenizer/modelpreflightpending",
+  "new_dataset_version": "2",
+  "evaluator_version": "residual-v1_readoutv2fixed",
+  "counts": {
+    "arc/calibration": 48,
+    "arc/selection": 96,
+    "arc/final": 913,
+    "memory/calibration": 64,
+    "memory/selection": 128,
+    "memory/final": 640,
+    "updates/calibration": 32,
+    "updates/selection": 64,
+    "updates/final": 64
+  },
+  "data_manifest_sha256": "37eaa9b8923af3b64b626c39dbbef2d3aee064dd10775025cee96949df756100",
+  "source_hashes": {
+    "data.py": "5ec4c037ff6a193906e109e38e1b6f21b137fa2c693fcf9e2e63d00d86d5fe7d",
+    "evaluate.py": "a57ea84aae453cf96acbab15f2cc5288a4d70ab0e3e09e2e98c0f0b4303de86f"
+  },
+  "freshness": {
+    "unique_ids": 2049,
+    "unique_prompt_hashes": 2049,
+    "exact_old_prompt_overlap": 0,
+    "exact_within_new_prompt_overlap": 0,
+    "arc_old_id_overlap": 0,
+    "counts": {
+      "arc/calibration": 48,
+      "arc/selection": 96,
+      "arc/final": 913,
+      "memory/calibration": 64,
+      "memory/selection": 128,
+      "memory/final": 640,
+      "updates/calibration": 32,
+      "updates/selection": 64,
+      "updates/final": 64
+    },
+    "scope": "exactprompt/ID isolation, notsemanticindependence orpretrainingisolation"
+  },
+  "prior_exposure_scan": {
+    "jsonl_files": 325,
+    "arc_ids": 648,
+    "prompt_hashes": 575,
+    "paths_sha256": "a995c63f889edd7c06ece0b5fc9f3cd81d43a9a6ab2005cd9f230a1aa9894376",
+    "canonical_arc_source_ids": 648
+  },
+  "premeasurement_generator_change": {
+    "change": "4distinct names sampled from12 rather thanfixed4",
+    "reason": "zero-distractor finitepromptspace withfixed4 too small fordisjointexpandedstudy",
+    "approved_by_coordinator": true,
+    "comparison_scope": "onlynewbaseline/newcandidates comparabledirectly; noold/newscorecomparison",
+    "unchanged": "colourtargets,binding/correction syntax, pairedcounterfactualstructure, distractorlengths"
+  },
+  "readout": {
+    "arc": "stableone-tokenbare/spacedletteraliasmass; fixedletterinstruction",
+    "memory_updates": "stablecolourwordaliasmass afterThecolouris; fixedprimaryinstruction andfixedensembleparaphrase",
+    "freeze_pending": [
+      "actualtokenizer source/version/chattemplate",
+      "allnewdata tokens<=4096 under actualrendering",
+      "aliasesstable foractualtokenizer"
+    ],
+    "prohibited": "calibrationreadoutsearchoroutcome-dependentquestionreplacement"
+  },
+  "saved_features": {
+    "file": "<task>-<split>.states.npz",
+    "keys": [
+      "ids",
+      "states",
+      "anchors",
+      "readout"
+    ],
+    "readout": "float32normalizedlasttoken2048D; firstprompt onlyforensemble",
+    "timing": "NumPyfeaturecopy+diskstorageexcludedfrom model_seconds; instrumentedforwardsnotservicelatency"
+  },
+  "cpu_invariants": "evaluator-cpu-checks.json passed; toy-tokenizerlogic only; noMLX/modelcalls",
+  "conservative_input_size_diagnostic": {
+    "max_promptplusoptions_utf8bytes_plus256": {
+      "arc/calibration": 754,
+      "arc/selection": 929,
+      "arc/final": 1104,
+      "memory/calibration": 2380,
+      "memory/selection": 2365,
+      "memory/final": 2415,
+      "updates/calibration": 2446,
+      "updates/selection": 2446,
+      "updates/final": 2456
+    },
+    "meaning": "not actualtoken counts; rootmustvalidateactualtokenizercontext"
+  },
+  "accepted_primary_gate": {
+    "primary_pools": [
+      "residual",
+      "physical_step"
+    ],
+    "maximum_finalists": 2,
+    "mandatory_components": [
+      "ARCsuperiority vsnative",
+      "ARCsuperiority vstwo-nativeensemble",
+      "recallNI lower>-.05 vsnative"
+    ],
+    "method": "paired10000grouppercentilebootstrap, two-sided95%interval lower endpoint = one-sided97.5%lower",
+    "multiplicity": "Each candidate claim isintersection-union requiringall3components; percomponentalpha.025 bounds eachconjunctionclaimfalsepositiveby.025; unionover2candidateclaims<=.05 subjecttobootstrapcoverageapproximation",
+    "individual_contrasts": "descriptiveunlessseparatelyadjusted; conjunctionpassnotlicenseforany-armany-metricclaim",
+    "gates": [
+      "zerounanswered",
+      "completeorderedstateIDs",
+      "finitesavedstatesandreadouts",
+      "operationalinputdistinction/collapseguard declaredbyroot"
+    ],
+    "compute": "candidate nominaltokenlayerwork<=two-nativeensemble; ensembleisstrongerbudgetcontrolnotFLOPexact"
+  },
+  "power": {
+    "ARC_final_n": 913,
+    "rough80percent_power_gain_pp_at_discordance10percent": 2.930371235019103,
+    "rough80percent_power_gain_pp_at_discordance20percent": 4.144170743352012,
+    "assumption": "normalapproximation forpairedbinaryaccuracychanges; not promisedpower",
+    "interpretation": "1-2ppgainslikelyunderpowered; CIandnullresultsboundedbythisprecision",
+    "memory_effective_groups": 320,
+    "memory_note": "Recallfinal640/320pairs; 5ppNIstilldepends onpairedagreement."
+  },
+  "targeted_arm": "Secondaryseparateclaimfamily; numericallyfittedreadout/weighteditsmustbelabeleddatafitting, externalcorrectnesslabelsnotLLMauthoredentries; freezebeforefinal",
+  "remaining_root_checks": [
+    "officialbaselineforward/parityvalidation",
+    "actualtokenizeralias/contextpreflight",
+    "independentreviewofnewmodelcapture semantics",
+    "freeze source/data/base/tokenizer/weights hashes beforemodelcomparisons",
+    "newbaselinebeforecandidatebenchmark",
+    "rootfinishesR003 ledgerafterreview"
+  ],
+  "execution": {
+    "GPU_calls": 0,
+    "external_downloads": 0,
+    "old_artifacts_modified": false,
+    "final_examples_or_labels_reported_to_proposer": false,
+    "final_data_prepared_by_evaluator": true,
+    "ledger_modified": false
+  },
+  "active_data_path": "data-v2",
+  "data_amendments": "data-amendments.json"
+}

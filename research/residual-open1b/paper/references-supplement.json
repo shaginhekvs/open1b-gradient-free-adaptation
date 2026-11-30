@@ -1,0 +1,49 @@
+{
+  "references": [
+    {
+      "id": "mehta2026iwsp",
+      "title": "Interpretable weight-space programming builds transparent transformers and brain encoding models",
+      "authors": [
+        "Yash Mehta",
+        "Chandan Singh",
+        "Weijia Xu",
+        "Richard J. Antonello",
+        "Adeen Flinker",
+        "Nima Mesgarani",
+        "Michael F. Bonner",
+        "Nebojsa Jojic",
+        "Jianfeng Gao"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2611.18114v1",
+      "verified": "Primary arXiv metadata and abstract read 2026-11-29; previous campaign inspected fulltext.",
+      "scope": "Motivates explicit agent-authored parameter construction without gradient updates. This study edits a pretrained model; it does not reproduce transparent transformers constructed from scratch."
+    },
+    {
+      "id": "zhao2021calibration",
+      "title": "Calibrate Before Use: Improving Few-shot Performance of Language Models",
+      "authors": [
+        "Zihao Zhao",
+        "Eric Wallace",
+        "Shi Feng",
+        "Dan Klein",
+        "Sameer Singh"
+      ],
+      "year": 2021,
+      "venue": "ICML, PMLR139:12697-12706",
+      "url": "https://proceedings.mlr.press/v139/zhao21c.html",
+      "verified": "Primary proceedings metadata and abstract read 2026-11-29.",
+      "scope": "Content-free output-bias calibration background. Our mean-feature sparse-row program is different and not claimed novel or an exact reproduction."
+    },
+    {
+      "id": "eelbaz2026loopers",
+      "title": "Recursive Self-Improving Loopers",
+      "author_display": "Eric E., Tensorbend.ai Research",
+      "year": 2026,
+      "url": "https://github.com/eelbaz/Recursive-Self-Improving-Loopers",
+      "version": "Live README accessed2026-11-29; original local campaign used pinned source",
+      "scope": "The repository aligns an already-looped MoE using a closed-form solve and then a separate gradient-based self-improvement stage. OPEN-1B lacks its dedicated memory gates and routers; this campaign transfers only the loop-stability motivation. Reported benchmark numbers not independently reproduced."
+    }
+  ],
+  "verification_date": "2026-11-29"
+}

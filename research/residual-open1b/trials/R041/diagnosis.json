@@ -1,0 +1,9 @@
+{
+  "observation": "Frozen sparse-row or same-coefficient bias development evaluation complete",
+  "suspected_cause": "Output prior calibration; fixedbias is stronger pointestimate than BF16 rows forcolors",
+  "alternative_explanations": [
+    "Selection sampling",
+    "BF16 rounding attenuates correction"
+  ],
+  "next_test": "No coefficient tuning; fixed row control in final if prereg review accepts"
+}

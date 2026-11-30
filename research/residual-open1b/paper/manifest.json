@@ -1,0 +1,90 @@
+{
+  "generator": "research/residual-open1b/paper/build_paper.py",
+  "generator_sha256": "376e38426460bee91bd5c01b1b5692333babec76e59ab2f64b8a4437d7afe71d",
+  "built_at": "2026-11-29T19:34:30.759275+00:00",
+  "inputs": {
+    "research/residual-open1b/paper/evidence-packet.json": "13e43270abe033fce34cb170e804304edf025fe942cb2769351f090328ea8497",
+    "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+    "research/residual-open1b/final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+    "research/residual-open1b/contract-v2.json": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+    "research/residual-open1b/trials/R057/observations/results.json": "16b30c5b99819fa14a8b9287ccde2f55f80f6c5d85c3bec150a979a5b9d13895",
+    "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+    "research/residual-open1b/trials/R034/fit.json": "4b448d4c97f7ff142dda77ab7946f48091f3f6e2d45d42902dde9f30de3b71d4",
+    "residual_open1b/head.py": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+    "research/residual-open1b/trials/R041/row-program.json": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458",
+    "research/residual-open1b/sparse-row-proposal.json": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+    "research/residual-open1b/sparse-row-provenance.json": "d18bf4d639f283f93e23275069b850ad7269fa0900295f13b9cf96dbffc1a104",
+    "research/residual-open1b/color-decision-analysis.json": "7c8c6983e5063ceda20ca32487a25575e64fe0d54d7060c9538f0d6f3a7bf1ee",
+    "research/residual-open1b/loop-dynamics-summary.json": "9d09a7090d8b8e1ea4ad863a62d370074fab79cab7e77e0a195befe8b227f21d",
+    "research/residual-open1b/intervention-results.json": "fe471a2344306454941a3e2c06ef4a39795c16cfe03c3e1127139cb30153a224",
+    "research/residual-open1b/intervention-audit.json": "3e376e794457cb33620a1f6db1bb4299ebe14247d90af79a29fd3e25b28a0b3d",
+    "research/residual-open1b/artifact-verification.json": "65939d6351a0595e087be633a8119f3ff1cf0de33b2e2ca6067319bfddd7681c",
+    "research/residual-open1b/artifact-audit.json": "67b793a5eda195788dc2c72868d682d9f5a5184800d08699d9cfa5d4e5963a6c",
+    "research/residual-open1b/paper/methods-draft.md": "34e28bed033d69c0df88c8c244c88222f40142ca4282670cb0cd2d7df973dd6f",
+    "research/residual-open1b/paper/references.json": "d26498b617baa41fbe8d20ddcadaa7f3013ce67836a7605118f1a2f630d4ed58",
+    "research/residual-open1b/paper/references-supplement.json": "d58faede6738e0666239c2a0aaf328a73f669f56b3dbc09d4933793fbcc6e52d",
+    "research/residual-open1b/paper/development-context.json": "1cecf21ef5b5d2770153117106e50982d6a385989640e29da64712e2a6a0aec8",
+    "research/residual-open1b/artifact-summary.json": "3df773ff06ea7e26ce30591f8b1adef97716849a0ac90286e9637f6bee1cf50a",
+    "research/residual-open1b/resources.json": "ef3397053100d77f65ed2b640560d19c8acc66c0541bd150554b35f57a515469"
+  },
+  "figures": {
+    "final-accuracy.svg": {
+      "source": "final-results.json",
+      "optional_source_cpu": {
+        "path": "trials/R057/observations/results.json",
+        "name": "released_default_cpu",
+        "label": "Original-source LSQ CPU"
+      },
+      "units": "percent accuracy; all reported denominators checked",
+      "claims": [
+        "primary_residual",
+        "primary_direct_weight",
+        "secondary_memory",
+        "literal_color_rows",
+        "literal_authorship_scope",
+        "loop_repair_vs_improvement",
+        "behavioral_selectivity",
+        "artifact_replay"
+      ]
+    },
+    "final-accuracy.png": {
+      "source": "final-results.json",
+      "optional_source_cpu": {
+        "path": "trials/R057/observations/results.json",
+        "name": "released_default_cpu",
+        "label": "Original-source LSQ CPU"
+      },
+      "units": "percent accuracy; all reported denominators checked",
+      "claims": [
+        "primary_residual",
+        "primary_direct_weight",
+        "secondary_memory",
+        "literal_color_rows",
+        "literal_authorship_scope",
+        "loop_repair_vs_improvement",
+        "behavioral_selectivity",
+        "artifact_replay"
+      ],
+      "format": "PNG, 160 dpi"
+    }
+  },
+  "tables": {
+    "heldout": "final_results.conditions plus any full-sized completed CPU tasks",
+    "paired": "final_results.comparisons; only supplied intervals",
+    "gates": "final_results.gates",
+    "retention": "final_results.retention",
+    "per_true_color": "color-decision-analysis.json; post-hoc descriptive, exact counts reconciled to final accuracy",
+    "loop_diagnostics": "loop-dynamics-summary.json; saved-token RMS/cosine, descriptive only",
+    "development": "paper/development-context.json, exploratory only",
+    "diagnostics": "Coordinator packet paths and explicit summary keys",
+    "artifacts": "Coordinator packet paths and explicit summary keys"
+  },
+  "outputs": {
+    "index.html": "d0e237497a316949a7574b363079640ab5acb7feb7cbbd996bd179a665cfa5aa",
+    "claims.json": "e47e085db136d1c55d01bc95bca652ae3c0630bcef4e4654139afbf24aae90fc",
+    "final-accuracy.svg": "081cd9b0679eb972f5b75885c770e8a3f5883e2487ecc59f04fee3f9a2a7ea44",
+    "final-accuracy.png": "87088c2f938ba2276e3729794a38748a41e95751ca79cf8970c7c747f6a70147",
+    "submission-checklist.json": "cd6a74677122ea2d5f290a634b53e198cabcbe04850263f5ae9720b9e89f3e2a"
+  },
+  "verification": "Generated from audited aggregates; PNG visual inspection and structural HTML/link/numeric checks passed. Full HTML browser rendering unavailable: CUA browsers=[]; The browser access host is unavailable. No publication authorized."
+}

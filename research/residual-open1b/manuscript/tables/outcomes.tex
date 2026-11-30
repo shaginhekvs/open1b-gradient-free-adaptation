@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & ARC / 913 & Recall / 640 & Corrections / 256 \\
+\midrule
+Unchanged BF16 & 235 (25.74) & 332 (51.88) & 256 (100.00) \\
+Two-prompt ensemble & 234 (25.63) & 339 (52.97) & 256 (100.00) \\
+Residual substeps & 230 (25.19) & 317 (49.53) & 256 (100.00) \\
+Scaled internal loop & 212 (23.22) & 315 (49.22) & 256 (100.00) \\
+Naive two-layer repeat & 197 (21.58) & 213 (33.28) & 219 (85.55) \\
+Naive four-layer repeat & 211 (23.11) & 225 (35.16) & 193 (75.39) \\
+Scaled window, one pass & 202 (22.12) & 174 (27.19) & 188 (73.44) \\
+Fitted readout & -- & 409 (63.91) & 256 (100.00) \\
+Random readout & -- & 336 (52.50) & 256 (100.00) \\
+Shuffled-label readout & -- & 332 (51.88) & 253 (98.83) \\
+Literal output rows & 235 (25.74) & 366 (57.19) & 256 (100.00) \\
+Original-source LSQ body (CPU) & 224 (24.53) & 298 (46.56) & 239 (93.36) \\
+\bottomrule
+\end{tabular}
+\caption{Final correct counts (accuracy in percent). The fitted and control sidecars support only four-color decisions, so ARC is not measured for them. Literal output rows are a diagnostic control, not an additional registered success. The CPU reference changes arithmetic/backend as well as quantization mode; it is contextual, not an isolated edit comparison.}
+\label{tab:outcomes}
+\end{table*}

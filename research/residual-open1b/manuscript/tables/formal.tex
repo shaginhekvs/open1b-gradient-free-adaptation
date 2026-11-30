@@ -1,0 +1,22 @@
+\begin{table}[!ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrr}
+\toprule
+Method & Task & Comparator & Difference (pp) & Component interval (pp) \\
+\midrule
+Residual substeps & arc & Unchanged BF16 & -0.55 & [-2.52, +1.42] \\
+Residual substeps & arc & Two-prompt ensemble & -0.44 & [-4.05, +3.18] \\
+Residual substeps & memory & Unchanged BF16 & -2.34 & [-4.22, -0.62] \\
+Scaled internal loop & arc & Unchanged BF16 & -2.52 & [-5.91, +0.88] \\
+Scaled internal loop & arc & Two-prompt ensemble & -2.41 & [-6.24, +1.53] \\
+Scaled internal loop & memory & Unchanged BF16 & -2.66 & [-5.78, +0.47] \\
+Fitted readout & memory & Unchanged BF16 & +12.03 & [+8.12, +15.94] \\
+Fitted readout & memory & Random readout & +11.41 & [+7.34, +15.62] \\
+Fitted readout & memory & Shuffled-label readout & +12.03 & [+7.81, +16.25] \\
+Fitted readout & updates & Unchanged BF16 & +0.00 & [+0.00, +0.00] \\
+\bottomrule
+\end{tabular}
+\caption{All registered bootstrap components, using central 96.6667\% paired intervals. ARC superiority requires a positive lower endpoint against both unchanged and ensemble controls; recall or correction noninferiority uses a $-5$ point margin plus the separate pair-loss guard. These are component intervals, not independent additional capability claims.}
+\label{tab:formal}
+\end{table}

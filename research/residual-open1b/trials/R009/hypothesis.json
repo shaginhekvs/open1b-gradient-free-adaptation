@@ -1,0 +1,12 @@
+{
+  "id": "R009",
+  "hypothesis": "Admit source-supported BF16 baseline and official-healed tokenizer evaluator; K1/reset/alias/context/metadata checks beforetaskmeasurement",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "manualK1andresetbitidentical; allvisiblepromptsfitcontextandstableansweraliases; normative ARCIDs equalreviewedsourcecustomtokenizer"
+}

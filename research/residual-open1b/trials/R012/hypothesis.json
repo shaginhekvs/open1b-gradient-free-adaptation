@@ -1,0 +1,12 @@
+{
+  "id": "R012",
+  "hypothesis": "Development baseline: ensemble",
+  "stage": "control",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "unchanged admitted BF16 source model; fixed allcal/selection cases"
+}

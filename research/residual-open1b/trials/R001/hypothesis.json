@@ -1,0 +1,11 @@
+{
+  "id": "R001",
+  "hypothesis": "Independent baseline conversion and upstream execution-path audit; parity feasibility",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources"
+}

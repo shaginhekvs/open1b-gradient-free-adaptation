@@ -1,0 +1,24 @@
+{
+  "route": "independent source-semantics MLX",
+  "quantized_forward": false,
+  "load_report": {
+    "checkpoint_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/upstream-source/model.safetensors",
+    "source_tensor_count": 340,
+    "consumed_tensor_count": 196,
+    "inactive_scale_count": 144,
+    "quantized_forward": false,
+    "runtime_parameter_dtype": "bfloat16",
+    "cache_quantized_weights": false,
+    "quant_cache_format": "disabled",
+    "quant_cache_inplace_edit_policy": "callclear_quant_cacheafterinplaceelementedits",
+    "master_arrays_retained": false,
+    "checkpoint_written": false,
+    "source_semantics": "independentMLXimplementationpendingnumericalparity",
+    "tokenizer_remote_code_executed": false,
+    "attention_backend": "MLXfastSDPAwithrepeatedKV; notbitwiseauditedtrainingkernel",
+    "cache_mode": "none;fullprefixonly"
+  },
+  "source_sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+  "readout": "fullBF16head",
+  "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa"
+}

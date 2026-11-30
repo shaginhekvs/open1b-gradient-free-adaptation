@@ -1,0 +1,7 @@
+{
+  "evidence": [
+    "baseline-audit.json",
+    "tokenizer-reference-audit.json"
+  ],
+  "scope": "static audit; runtimeparityseparatetrial"
+}

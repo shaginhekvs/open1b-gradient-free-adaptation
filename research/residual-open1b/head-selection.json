@@ -1,0 +1,106 @@
+{
+  "artifact": {
+    "id": "H02",
+    "lambda": 0.001,
+    "alpha": 0.75
+  },
+  "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R034/head-weight.npy",
+  "results": {
+    "memory": {
+      "calibration": {
+        "n": 64,
+        "correct": 52,
+        "accuracy": 0.8125,
+        "pair_accuracy": 0.6875,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 0.9185597848794131,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 13.470238084439188,
+        "token_layer_applications": 328848,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "selection": {
+        "n": 128,
+        "correct": 87,
+        "accuracy": 0.6796875,
+        "pair_accuracy": 0.5625,
+        "groups": 64,
+        "unanswered": 0,
+        "log_loss": 0.9248753320440919,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 30.55146650702227,
+        "token_layer_applications": 656544,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      }
+    },
+    "updates": {
+      "calibration": {
+        "n": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 16,
+        "unanswered": 0,
+        "log_loss": 0.16193773537674053,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 11.305632625939324,
+        "token_layer_applications": 179472,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "selection": {
+        "n": 64,
+        "correct": 64,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 0.18221124463307664,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 14.39311587344855,
+        "token_layer_applications": 358560,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      }
+    }
+  },
+  "trial": "R034",
+  "fit": {
+    "method": "numerically_fitted_dual_ridge_no_gradients",
+    "literal_llm_authored_matrix_entries": false,
+    "scope": "secondary_synthetic_memory_and_late_updates_only",
+    "source_feature_head": "head0_native_base_final_token",
+    "rows": 96,
+    "width": 2048,
+    "semantic_color_order": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "lambda": 0.001,
+    "solver": "numpy_cholesky_two_solves",
+    "dtype": "float64",
+    "objective": "mean_squared_residual_plus_lambda_frobenius_squared",
+    "dual_diagonal_regularizer": 0.096,
+    "feature_normalization": "per_row_L2_floor_1e-12_no_learned_statistics",
+    "probability_floor_fit_only": 1e-09,
+    "target_correct_probability": 0.85,
+    "target_wrong_probability": 0.05,
+    "centered_output_columns": true,
+    "normalized_features_sha256": "0ef08c26f6e2d120684c32baf3bbc10a7e8c6994a2367c17cb86bf56939b64c2",
+    "baseline_probabilities_float64_sha256": "ef5c44819c905c507fcf3b3e467025ebb749f1d343d92e322939acf1e1b1c8b2",
+    "gold_semantic_int64_sha256": "be4bf111e55b0dde81269f044fb08ef402c4708f05481161785e7bd7ea69dccd",
+    "weights_sha256": "76f6522daaaff2da1c709285ae115d6b8e7b911c39b37c4f8d0cf234f3b015f8",
+    "reused_same_lambda_fit": true,
+    "source_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+    "runner_sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+    "weight_sha256": "1e8470aed81447d553067ac8b2e1ae17e815e943d1f031787476e9ab27ac95eb",
+    "runtime_weight_dtype": "float32; applycomputesfloat64",
+    "wall_fit_seconds": 0.00032583402935415506,
+    "no_gradients": true,
+    "labels_fit_n": 96
+  },
+  "development_eligible": true,
+  "guarded_pool_size": 4,
+  "selection_rule": "equalmeanmemory+updates;lowermeanloss; memory>=native+1/128 andupdates>=native-.05"
+}

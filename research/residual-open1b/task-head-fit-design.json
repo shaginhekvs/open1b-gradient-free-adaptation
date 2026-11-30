@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "trial": "R004",
+  "campaign": "residual-open1b",
+  "status": "frozen_design_untested",
+  "arm": "secondary_targeted_semantic_color_head",
+  "implementation_owner": "root",
+  "goal": "Learn a narrow task-specific correction that generalizes to unseen names and prompt paraphrases on synthetic memory and late-update tasks. This does not establish global reasoning improvement.",
+  "method_class": "Closed-form numerical ridge fitting without gradients; fitted matrix entries are not literal LLM-authored weight values.",
+  "source_feature_head": "head0: unchanged native base model only, normalized final-token feature from hidden(model,tokens,native)[0][:,-1,:]. Do not substitute candidate residual/physical features or fit per candidate.",
+  "feature_map": {
+    "dimension": 2048,
+    "formula": "x_i = h_i / max(||h_i||_2, 1e-12)",
+    "normalization": "Deterministic per-row L2 normalization; no centering, whitening, learned feature selection, bias or learned normalization.",
+    "source": "Native full model suffix and final norm are included; read the last prompt position before answer generation."
+  },
+  "semantic_output": {
+    "dimension": 4,
+    "color_order": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "prerequisite": "Evaluator must expose baseline four semantic-color logits b_i in this fixed order. Map answer positions/letters to their semantic colors before fitting or applying this head. If the benchmark uses another order, map explicitly once before freeze.",
+    "inference": "delta_i = center4(x_i @ W); b_edited_i = b_baseline_i + alpha*delta_i; center4(v)=v-mean(v)",
+    "identity": "W=0 yields exactly the baseline logits and decisions; alpha=0 must short-circuit to the original baseline logits without recomputation. No replacement of baseline logits, hidden states or unrelated vocabulary logits.",
+    "selection": "Argmax uses the evaluator baseline tie rule and fixed semantic mapping."
+  },
+  "fit_target": {
+    "smoothing": 0.05,
+    "correct_color_target_probability": 0.85,
+    "wrong_color_target_probability": 0.05,
+    "formula": "q_i[c] = 0.85 if c=y_i else 0.05; r_i = center4(log(q_i)) - center4(b_baseline_i)",
+    "purpose": "Fit a semantic four-color logit correction toward a fixed smoothed target; target scale and smoothing are frozen literal choices, not tuned values."
+  },
+  "objective": "min_W (1/n)*||XW-R||_F^2 + lambda*||W||_F^2; W shape [2048,4]; no intercept. Numerically center the four output columns so correction cannot introduce a common logit offset.",
+  "solver": {
+    "formula": "W = X.T @ solve(X @ X.T + n*lambda*I_n, R)",
+    "allowed": "Float64 CPU dual ridge solve via Cholesky or stable symmetric factorization; no optimizer, backpropagation or gradient updates.",
+    "fallback": "On numerical failure, record a failed option; a fixed robust linear solver for the identical regularized system is allowed, but changing lambda or features requires a new preregistered trial.",
+    "fit_once": "One fit per lambda using calibration rows only; alpha changes mixing only and does not refit."
+  },
+  "options": [
+    {
+      "id": "H01",
+      "lambda": 0.001,
+      "alpha": 0.25,
+      "parent": null,
+      "factorchanged": "canonical_regularized_partial_correction"
+    },
+    {
+      "id": "H02",
+      "lambda": 0.001,
+      "alpha": 0.75,
+      "parent": "H01",
+      "factorchanged": "mixing_0.25_to_0.75"
+    },
+    {
+      "id": "H03",
+      "lambda": 0.01,
+      "alpha": 0.25,
+      "parent": "H01",
+      "factorchanged": "regularization_0.001_to_0.01"
+    },
+    {
+      "id": "H04",
+      "lambda": 0.01,
+      "alpha": 0.75,
+      "parent": "H03",
+      "factorchanged": "mixing_0.25_to_0.75"
+    }
+  ],
+  "frozen_splits": {
+    "fit_calibration": {
+      "memory": 64,
+      "late_updates": 32,
+      "total": 96,
+      "label_access": "Numerical fitting process only; proposer sees no rows or labels."
+    },
+    "selection": {
+      "memory": 128,
+      "late_updates": 64,
+      "total": 192,
+      "label_access": "Coordinator/evaluator scores frozen options only; never used in fit."
+    },
+    "sealed_final": {
+      "memory": 320,
+      "late_updates": 64,
+      "total": 384,
+      "label_access": "Independent final evaluator only after selection/freeze; no feedback for tuning."
+    }
+  },
+  "split_guards": [
+    "Use the new campaign synthetic data only.",
+    "Keep paired memory/update families and near-duplicate templates or names grouped across splits according to the evaluator freeze; prevent train/selection/final overlap.",
+    "Late-update targets must use the latest valid stated value, with update chronology preserved.",
+    "Labels may affect only ridge fitting on calibration rows and evaluator scoring on permitted splits; never literal recipe construction or features.",
+    "No refit on selection or final rows; no per-name lookup table, prompt-specific offsets, position shortcuts or label access by proposer."
+  ],
+  "recommended_checks": [
+    "Verify W=0 and alpha=0 reproduce baseline four-color logits exactly.",
+    "Check finite features/matrices and residual shape [96,4].",
+    "Verify semantic mapping is invariant to answer-position permutations; do not let letter identity become the target.",
+    "Evaluate memory and late-update strata separately and paired where applicable.",
+    "Report native-vs-head changes and errors on unseen names/paraphrases; apply the frozen selection and final uncertainty/multiplicity rules.",
+    "Keep head0 frozen and report the head arm independently; do not merge a residual recipe and fitted head without a new preregistered combination and fresh evaluation."
+  ],
+  "recommendations": [
+    "Use the two distinct lambda fits and four fixed mixing options exactly; do not expand the grid after viewing selection outcomes.",
+    "Retain native as the zero-correction reference and select at most two head finalists under the coordinator contract.",
+    "Any eventual gain is evidence for this fitted task head on the declared workload, not for direct LLM authorship of learned entries or general LLM capability."
+  ],
+  "performance_claims": null
+}

@@ -1,0 +1,22 @@
+{
+  "artifact": {
+    "id": "matched_naive_physical",
+    "mode": "naive",
+    "start": 8,
+    "end": 12,
+    "passes": 2,
+    "gain": 1.0
+  },
+  "task": "arc",
+  "split": "final",
+  "n": 913,
+  "ensemble": false,
+  "wall_seconds": 121.22089554101694,
+  "source_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+  "evaluator_version": "residual-v1_readoutv2fixed_officialhealing",
+  "cache_mode": "none",
+  "aliases": "fixedstablebare/spacedletterARC orcolourwordmemory masses; previousreadoutv2family",
+  "labels_in_input": false,
+  "states_scope": "lastmiddle-state token acrosscases; readout is normalizedlasttoken; ensemble features from firstprompt only",
+  "timing_scope": "instrumentedforward+headreadout+physicaleditreset; NumPyfeaturecopy/storageexcluded; not service latency or FLOPexact"
+}

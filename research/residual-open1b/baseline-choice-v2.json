@@ -1,0 +1,11 @@
+{
+  "sourcepath": "upstream-source",
+  "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+  "quantized_forward": false,
+  "accepted_reference": "Pinned source explicitly supports BF16False; R0073/3fixedprobes passfrozenKL/relativeL2gates",
+  "old_native_also_matches_BF16_reference": true,
+  "LSQ_default_excluded": "R007failedsameCPUreferencegate; R008firstlinear isexactsofullmismatchunresolved, noquantizedimprovementclaim",
+  "training": "No additionalgradienttraining",
+  "calibration_outcomes_used_for_baseline_choice": false,
+  "change_scope": "baselineexecutionpathadmission; no candidatefitness measured"
+}

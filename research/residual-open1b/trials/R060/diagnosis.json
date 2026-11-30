@@ -1,0 +1,10 @@
+{
+  "observation": "Registered secondary readout claim passed; both primary looping claims failed; descriptive row edit gain and mixed behavior correctly scoped",
+  "suspected_cause": "Output readout/calibration explains targeted gains; storage improvement not established",
+  "alternative_explanations": [
+    "Shared templates limit transfer",
+    "Class-prior rebalancing",
+    "One fixed random and shuffle control each"
+  ],
+  "next_test": "Any new experiment needs a separate authorization and budget; current campaign is complete"
+}

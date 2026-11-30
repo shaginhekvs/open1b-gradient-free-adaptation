@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "final_data_or_freeze_read": false,
+  "model_calls": 0,
+  "checks": [
+    "pairedgroupcancelingchanges bootstrap95/formal",
+    "uniqueorderedID guards",
+    "pairedaccuracy",
+    "CPzero-loss closedform",
+    "retention",
+    "normalizedreadoutmoments/effectiverank",
+    "headsemanticchoicepermutation andalpha0/W0ties",
+    "numericcomparison",
+    "BF16RNE tie-to-even values",
+    "synthetic row constructionnonzero"
+  ],
+  "script_sha256": "84eb106f728070e12060ce3a1cf04f9d53ae7a239da74a12227c17bd48def4b7"
+}

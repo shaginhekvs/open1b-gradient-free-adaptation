@@ -1,0 +1,11 @@
+{
+  "id": "scaled_single_pass",
+  "mode": "physical_step",
+  "start": 8,
+  "end": 12,
+  "passes": 1,
+  "gain": 0.5,
+  "step_weights": [
+    1.0
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "arc": {
+    "calibration": {
+      "n": 48,
+      "correct": 10,
+      "accuracy": 0.20833333333333334,
+      "pair_accuracy": 0.20833333333333334,
+      "groups": 48,
+      "unanswered": 0,
+      "log_loss": 1.5063046508432467,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 5.524447297095321,
+      "token_layer_applications": 111272
+    },
+    "selection": {
+      "n": 96,
+      "correct": 31,
+      "accuracy": 0.3229166666666667,
+      "pair_accuracy": 0.3229166666666667,
+      "groups": 96,
+      "unanswered": 0,
+      "log_loss": 1.4185777307950114,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 10.811931996839121,
+      "token_layer_applications": 220584
+    }
+  },
+  "memory": {
+    "calibration": {
+      "n": 64,
+      "correct": 32,
+      "accuracy": 0.5,
+      "pair_accuracy": 0.25,
+      "groups": 32,
+      "unanswered": 0,
+      "log_loss": 1.0786008494431747,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 15.752343580010347,
+      "token_layer_applications": 383656
+    },
+    "selection": {
+      "n": 128,
+      "correct": 60,
+      "accuracy": 0.46875,
+      "pair_accuracy": 0.203125,
+      "groups": 64,
+      "unanswered": 0,
+      "log_loss": 1.066307158991136,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 32.496976923779584,
+      "token_layer_applications": 765968
+    }
+  },
+  "updates": {
+    "calibration": {
+      "n": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "pair_accuracy": 1.0,
+      "groups": 16,
+      "unanswered": 0,
+      "log_loss": 0.29842073588447454,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 14.966920629143715,
+      "token_layer_applications": 209384
+    },
+    "selection": {
+      "n": 64,
+      "correct": 64,
+      "accuracy": 1.0,
+      "pair_accuracy": 1.0,
+      "groups": 32,
+      "unanswered": 0,
+      "log_loss": 0.2877307862247328,
+      "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+      "model_seconds": 16.98066895804368,
+      "token_layer_applications": 418320
+    }
+  }
+}

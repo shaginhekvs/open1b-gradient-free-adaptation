@@ -1,0 +1,12 @@
+{
+  "method": "onefixedseednormmatchedrandomhead",
+  "seed": 2026112937,
+  "matched_to": "H02",
+  "source_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+  "runner_sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+  "weight_sha256": "ed11a1c9ae580fbc8ddf803357ab78c344e735f01b39ae428ec0bbe1f544277c",
+  "runtime_weight_dtype": "float32; applycomputesfloat64",
+  "wall_fit_seconds": 0.018653042032383382,
+  "no_gradients": true,
+  "labels_fit_n": 0
+}

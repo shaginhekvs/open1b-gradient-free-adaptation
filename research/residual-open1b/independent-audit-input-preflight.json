@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "tokenizer_cases": 12,
+  "tokenizer_tasks": [
+    "arc",
+    "memory",
+    "updates"
+  ],
+  "row_input_check": {
+    "calibration_program_construction_and_source_rows_passed": true,
+    "final_binding_read": "notpresentyet; deferreduntilactualaudit"
+  },
+  "scope": "CalibrationVISIBLE tokenization andfrozencompiledrowinput only; no calibrationlabels, nofinalrows/outcomes/modelcalls",
+  "audit_source_sha256": "84eb106f728070e12060ce3a1cf04f9d53ae7a239da74a12227c17bd48def4b7"
+}

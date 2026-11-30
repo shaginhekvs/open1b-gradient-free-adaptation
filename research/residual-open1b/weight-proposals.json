@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "trial": "R004",
+  "campaign": "residual-open1b",
+  "status": "frozen_design_untested",
+  "optimization_target": "artifact",
+  "proposal_count": 20,
+  "scope": "Literal LLM-authored adapter scalars and schedules; no data-conditioned choices or numerical fitting.",
+  "recipe_semantics": {
+    "window": "half-open physical indices, 0 <= start < end <= 24",
+    "residual": "z0=window input; z[j+1]=z[j]+gain*step_weights[j]*(B(z[j])-z[j])",
+    "physical_step": "For each O/down matrix in window, W_edit=BF16(FP32(W_original)*(gain/passes)); repeat physical window passes times. Not mathematically equivalent to composed whole-block residual blending.",
+    "work_proxy": "24 + (end-start)*(passes-1) layer applications, not measured FLOPs or latency"
+  },
+  "authorship_limits": [
+    "Only literal scales, windows, passes and schedules were authored here.",
+    "Residual mode changes inference execution without editing parameter arrays.",
+    "Physical-step mode transforms checkpoint entries using authored scalar multipliers; the underlying matrix entries were not individually authored.",
+    "No performance, contraction, checkpoint authenticity or general reasoning improvement is established by this proposal."
+  ],
+  "baseline_controls_not_discovery": [
+    {
+      "id": "native",
+      "mode": "native",
+      "start": 10,
+      "end": 14,
+      "passes": 1,
+      "gain": 1.0,
+      "purpose": "Unchanged local checkpoint traversal; not promotable as a new capability."
+    },
+    {
+      "id": "naive_matched_per_window_and_passes",
+      "mode": "naive",
+      "parameterization": "Use the candidate start/end/passes with gain=1 and omitted step_weights.",
+      "purpose": "Compare repeated unscaled block at equal layer applications; each evaluated control still requires root accounting."
+    }
+  ],
+  "promotion_exclusions": [
+    "No K=1 recipe is a discovery candidate.",
+    "Disabled gain=0 and unchanged native controls cannot be promoted as improvements."
+  ],
+  "evaluation_boundary": "Coordinator owns reservations, all measurements, acceptance checks, sealed final evaluation and ledger/state. No recipe is selected or promoted here.",
+  "recipes": [
+    {
+      "id": "L01",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "Two uniform composed-residual steps in a central four-layer window may improve local inference fidelity.",
+      "mechanism": "From window input, apply z <- z + 0.5*(B(z)-z) twice; unit nominal residual time.",
+      "counterexample": "The reused block may be miscalibrated for its new input distribution and reduce accuracy despite smaller residual steps.",
+      "parent": null,
+      "factorchanged": "initial_canonical_recipe",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L02",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "hypothesis": "Three uniform steps may improve the same central-window approximation further.",
+      "mechanism": "Three residual coefficients of 1/3 keep nominal time one and increase work.",
+      "counterexample": "The additional pass may amplify out-of-distribution states or add work without reducing task errors.",
+      "parent": "L01",
+      "factorchanged": "passes_2_to_3_uniform",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32
+    },
+    {
+      "id": "L03",
+      "mode": "residual",
+      "start": 8,
+      "end": 12,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "A slightly earlier four-layer window may contain a more useful refinable transformation.",
+      "mechanism": "Keep K=2 and uniform unit-time steps while moving the window to [8,12).",
+      "counterexample": "Earlier features may be less task-specific and repeated transformation may damage later composition.",
+      "parent": "L01",
+      "factorchanged": "window_shift_earlier_by_2",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L04",
+      "mode": "residual",
+      "start": 12,
+      "end": 16,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "A slightly later four-layer window may better target task-relevant representations.",
+      "mechanism": "Keep K=2 and uniform unit-time steps while moving the window to [12,16).",
+      "counterexample": "Later features may be more fragile and recurrence may reinforce a wrong decision.",
+      "parent": "L01",
+      "factorchanged": "window_shift_later_by_2",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L05",
+      "mode": "residual",
+      "start": 6,
+      "end": 10,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "An earlier middle four-layer window supplies a bounded positional alternative.",
+      "mechanism": "Keep all recurrence parameters while shifting [8,12) to [6,10).",
+      "counterexample": "Middle-early attention may require the unmodified single traversal for downstream calibration.",
+      "parent": "L03",
+      "factorchanged": "window_shift_earlier_by_2",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L06",
+      "mode": "residual",
+      "start": 8,
+      "end": 10,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "A two-layer earlier window may localize the useful recurrence and reduce disruption.",
+      "mechanism": "Narrow [8,12) to [8,10), reducing extra layer applications from four to two.",
+      "counterexample": "The relevant transformation may span all four layers and narrowing can omit it.",
+      "parent": "L03",
+      "factorchanged": "window_end_12_to_10",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 26
+    },
+    {
+      "id": "L07",
+      "mode": "residual",
+      "start": 10,
+      "end": 12,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "A central two-layer recurrence may retain useful refinement with less repeated work.",
+      "mechanism": "Narrow [10,14) to [10,12), keeping K=2 and uniform steps.",
+      "counterexample": "The second half of the original window may be necessary for coherent composed residuals.",
+      "parent": "L01",
+      "factorchanged": "window_end_14_to_12",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 26
+    },
+    {
+      "id": "L08",
+      "mode": "residual",
+      "start": 12,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "A later two-layer recurrence may be a less disruptive task-relevant intervention.",
+      "mechanism": "Narrow [12,16) to [12,14), keeping K=2 and uniform steps.",
+      "counterexample": "The omitted layers may carry the information needed to correct the baseline decision.",
+      "parent": "L04",
+      "factorchanged": "window_end_16_to_14",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 26
+    },
+    {
+      "id": "L09",
+      "mode": "residual",
+      "start": 8,
+      "end": 12,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "hypothesis": "Three steps may be more useful in the earlier central window than two.",
+      "mechanism": "Keep [8,12) and nominal time one, replacing two half-steps with three third-steps.",
+      "counterexample": "Any apparent benefit may vanish under compute-comparable repetition or new examples.",
+      "parent": "L03",
+      "factorchanged": "passes_2_to_3_uniform",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32
+    },
+    {
+      "id": "L10",
+      "mode": "residual",
+      "start": 12,
+      "end": 16,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "hypothesis": "Three steps may be more useful in the later central window than two.",
+      "mechanism": "Keep [12,16) and nominal time one, replacing two half-steps with three third-steps.",
+      "counterexample": "More late-window recurrence can strengthen an already wrong representation.",
+      "parent": "L04",
+      "factorchanged": "passes_2_to_3_uniform",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32
+    },
+    {
+      "id": "L11",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.25,
+        0.75
+      ],
+      "hypothesis": "A smaller first step may preserve the initial state before a larger second update.",
+      "mechanism": "Use positive coefficients 0.25 then 0.75 with total one; scheduling changes nonlinear trajectories.",
+      "counterexample": "A larger final step may erase the benefit of the cautious first step.",
+      "parent": "L01",
+      "factorchanged": "step_weights_back_loaded",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L12",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.75,
+        0.25
+      ],
+      "hypothesis": "A larger first update and smaller finishing update may provide a useful asymmetric trajectory.",
+      "mechanism": "Reverse L11 scheduling while preserving total one and identical layer work.",
+      "counterexample": "The initial large update may move the state outside the useful domain of the reused block.",
+      "parent": "L01",
+      "factorchanged": "step_weights_front_loaded",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L13",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "hypothesis": "Gradually increasing residual coefficients may offer a useful three-pass trajectory.",
+      "mechanism": "Apply 0.2, 0.3 and 0.5 to composed residuals; all are positive and sum to one.",
+      "counterexample": "The largest final update may increase error on a state already shifted by two passes.",
+      "parent": "L02",
+      "factorchanged": "step_weights_increasing",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32
+    },
+    {
+      "id": "L14",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "hypothesis": "A decreasing schedule may permit an initial move followed by cautious corrections.",
+      "mechanism": "Reverse L13 scheduling at identical nominal residual time and layer work.",
+      "counterexample": "The first half-step can introduce a representation error that later small steps cannot undo.",
+      "parent": "L02",
+      "factorchanged": "step_weights_decreasing",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32
+    },
+    {
+      "id": "L15",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 0.85,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "Slightly reduced total residual time may test whether the window is over-updating.",
+      "mechanism": "Two coefficients of 0.425 provide nominal residual time 0.85; this changes dynamics rather than only discretization.",
+      "counterexample": "Reducing total transformation may undercompute useful features and worsen accuracy.",
+      "parent": "L01",
+      "factorchanged": "gain_1_to_0.85",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L16",
+      "mode": "residual",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.15,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "Slightly increased total residual time may test whether the central transformation is under-applied.",
+      "mechanism": "Two coefficients of 0.575 provide nominal residual time 1.15; this is not a unit-interval refinement claim.",
+      "counterexample": "Extra total residual time may magnify mistakes or feature-scale drift.",
+      "parent": "L01",
+      "factorchanged": "gain_1_to_1.15",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28
+    },
+    {
+      "id": "L17",
+      "mode": "physical_step",
+      "start": 10,
+      "end": 14,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "Literal half-scaling of physical output projections may produce useful distinct recurrent dynamics.",
+      "mechanism": "Set each window O/down matrix to original*0.5 and repeat the four physical layers twice; within-layer attention/MLP conditioning differs from whole-block blending.",
+      "counterexample": "The MLP sees the attention-updated state under altered scaling, so physical half-steps need not preserve useful block behavior.",
+      "parent": "L01",
+      "factorchanged": "mode_residual_to_physical_step",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28,
+      "literal_matrix_scale": 0.5,
+      "edited_matrix_paths": [
+        "model.layers.10.self_attn.o_proj.weight",
+        "model.layers.10.mlp.down_proj.weight",
+        "model.layers.11.self_attn.o_proj.weight",
+        "model.layers.11.mlp.down_proj.weight",
+        "model.layers.12.self_attn.o_proj.weight",
+        "model.layers.12.mlp.down_proj.weight",
+        "model.layers.13.self_attn.o_proj.weight",
+        "model.layers.13.mlp.down_proj.weight"
+      ]
+    },
+    {
+      "id": "L18",
+      "mode": "physical_step",
+      "start": 10,
+      "end": 14,
+      "passes": 3,
+      "gain": 1.0,
+      "step_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "hypothesis": "Third-scaled physical projections repeated three times may differ usefully from half-scaled projections.",
+      "mechanism": "Set each window O/down matrix to original*(1/3) and repeat three times; scale follows the fixed gain/K API.",
+      "counterexample": "BF16 rounding and changed nonlinear intermediate states can make the additional physical pass worse.",
+      "parent": "L17",
+      "factorchanged": "passes_2_to_3_and_required_uniform_scale",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 32,
+      "literal_matrix_scale": 0.3333333333333333,
+      "edited_matrix_paths": [
+        "model.layers.10.self_attn.o_proj.weight",
+        "model.layers.10.mlp.down_proj.weight",
+        "model.layers.11.self_attn.o_proj.weight",
+        "model.layers.11.mlp.down_proj.weight",
+        "model.layers.12.self_attn.o_proj.weight",
+        "model.layers.12.mlp.down_proj.weight",
+        "model.layers.13.self_attn.o_proj.weight",
+        "model.layers.13.mlp.down_proj.weight"
+      ]
+    },
+    {
+      "id": "L19",
+      "mode": "physical_step",
+      "start": 8,
+      "end": 12,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "The earlier central window may respond differently to physical projection scaling than whole-block blending.",
+      "mechanism": "Apply original*0.5 to O/down matrices in [8,12) and execute that physical window twice.",
+      "counterexample": "Earlier attention-conditioned MLP changes may hurt suffix behavior despite equal nominal scale.",
+      "parent": "L03",
+      "factorchanged": "mode_residual_to_physical_step",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28,
+      "literal_matrix_scale": 0.5,
+      "edited_matrix_paths": [
+        "model.layers.8.self_attn.o_proj.weight",
+        "model.layers.8.mlp.down_proj.weight",
+        "model.layers.9.self_attn.o_proj.weight",
+        "model.layers.9.mlp.down_proj.weight",
+        "model.layers.10.self_attn.o_proj.weight",
+        "model.layers.10.mlp.down_proj.weight",
+        "model.layers.11.self_attn.o_proj.weight",
+        "model.layers.11.mlp.down_proj.weight"
+      ]
+    },
+    {
+      "id": "L20",
+      "mode": "physical_step",
+      "start": 12,
+      "end": 16,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ],
+      "hypothesis": "The later central window may offer a useful site for literal physical projection scaling.",
+      "mechanism": "Apply original*0.5 to O/down matrices in [12,16) and execute that physical window twice.",
+      "counterexample": "Later transformed states may be too task-specific to tolerate repeated scaled layers.",
+      "parent": "L04",
+      "factorchanged": "mode_residual_to_physical_step",
+      "eligible_for_discovery": true,
+      "empirical_status": "frozen_untested",
+      "layer_applications": 28,
+      "literal_matrix_scale": 0.5,
+      "edited_matrix_paths": [
+        "model.layers.12.self_attn.o_proj.weight",
+        "model.layers.12.mlp.down_proj.weight",
+        "model.layers.13.self_attn.o_proj.weight",
+        "model.layers.13.mlp.down_proj.weight",
+        "model.layers.14.self_attn.o_proj.weight",
+        "model.layers.14.mlp.down_proj.weight",
+        "model.layers.15.self_attn.o_proj.weight",
+        "model.layers.15.mlp.down_proj.weight"
+      ]
+    }
+  ]
+}

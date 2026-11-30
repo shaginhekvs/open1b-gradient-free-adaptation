@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "status": "background_methods_only; no taskresults",
+  "created_at": "2026-11-29T17:29:46.488490+00:00",
+  "access_date": "2026-11-29",
+  "references": [
+    {
+      "id": "chen2026trainingfree",
+      "title": "Training-Free Looped Transformers",
+      "authors": [
+        "Lizhang Chen",
+        "Jonathan Li",
+        "Chen Liang",
+        "Ni Lao",
+        "Qiang Liu"
+      ],
+      "year": 2026,
+      "version": "arXiv:2605.23872v1",
+      "submitted": "2026-05-22",
+      "url": "https://arxiv.org/abs/2605.23872v1",
+      "fulltext_url": "https://arxiv.org/html/2605.23872v1",
+      "verification": "Primary arXiv title/authors/submission metadata and relevant full-text sections verified. Architecture alternatives-notes.json independently records equation/algorithm comparison.",
+      "supports": [
+        "Fractional composed-residual Euler update in Equation10",
+        "Explicit distinction from anchored operator Equation16 and printed Algorithm3",
+        "Background motivation for frozen-checkpoint inference wrappers"
+      ],
+      "limits": [
+        "Published benchmark gains not reproduced here.",
+        "This campaign initial arm is not the complete published anchor/Runge-Kutta recipe.",
+        "No novelty or cross-model accuracy guarantee inferred."
+      ],
+      "source_ambiguities": {
+        "iteration_count": "Printed Algorithm3 lists K-1 Euler updates while Equation16 uses K; actual implemented local operators are defined explicitly.",
+        "search_protocol": "Main-text fixed-recipe language and AppendixP structured per-cell search require careful qualification; do not infer identical search cost or accuse misconduct.",
+        "interpretation": "Ambiguities limit claims of exact recipe reproduction; they do not establish invalidity of all reported results."
+      }
+    },
+    {
+      "id": "clark2018arc",
+      "title": "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+      "authors": [
+        "Peter Clark",
+        "Isaac Cowhey",
+        "Oren Etzioni",
+        "Tushar Khot",
+        "Ashish Sabharwal",
+        "Carissa Schoenick",
+        "Oyvind Tafjord"
+      ],
+      "year": 2018,
+      "version": "arXiv:1803.05457v1",
+      "url": "https://arxiv.org/abs/1803.05457v1",
+      "verification": "Primary arXiv title/authors/date and abstract verified.",
+      "supports": [
+        "ARC as public science multiple-choice question answering",
+        "Challenge subset identity"
+      ],
+      "limits": [
+        "Local sampling/exposure exclusion comes from local generator and manifest, not the article.",
+        "No pretraining-contamination or broad decision-policy claim."
+      ]
+    },
+    {
+      "id": "clopper1934binomial",
+      "title": "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial",
+      "authors": [
+        "C. J. Clopper",
+        "E. S. Pearson"
+      ],
+      "year": 1934,
+      "journal": "Biometrika",
+      "volume": 26,
+      "issue": 4,
+      "pages": "404\u2013413",
+      "doi": "10.1093/biomet/26.4.404",
+      "url": "https://doi.org/10.1093/biomet/26.4.404",
+      "verification": "Original publisher metadata verified; paywalled full article not inspected. Exact local net-loss guard is documented by selection.py and frozen contract.",
+      "supports": [
+        "Attribution for the Clopper\u2013Pearson binomial confidence-limit construction"
+      ],
+      "limits": [
+        "An exact binomial construction does not remove the independent exchangeable-pair assumption or the fixed-stratum qualification.",
+        "No claim of universal finite-sample coverage for bootstrap-based campaign gates."
+      ]
+    },
+    {
+      "id": "gensyn_sft_source",
+      "title": "OPEN-1B-SFT pinned inference model implementation",
+      "organization": "Gensyn",
+      "revision": "f478f330f171dc5fa30bb772e48c1b9e7507ddc2",
+      "url": "https://huggingface.co/Gensyn/open-1b-sft/blob/f478f330f171dc5fa30bb772e48c1b9e7507ddc2/modeling_open1b.py",
+      "local_source": "research/residual-open1b/upstream-source/modeling_open1b.py",
+      "source_sha256": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+      "configuration_sha256": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+      "verification": "Exact locally acquired source inspected statically; checkpoint-verification.json records root verification against pinned HF LFS metadata. The pinned browser URL was inaccessible during this writing task.",
+      "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+      "supports": [
+        "BF16 quantized_forward=False as a supported source execution mode",
+        "Runtime normalization order, interleaved rotary positions, fused FFN and block-aligned sliding masks",
+        "Separate optional learned-scale W8A8 mode"
+      ],
+      "limits": [
+        "Root numerical-admission records establish bounded BF16 agreement, not training-stack replay.",
+        "Default W8A8 path failed the full-model gate and is not represented as reproduced."
+      ]
+    },
+    {
+      "id": "gensyn_tokenizer_source",
+      "title": "OPEN-1B-SFT pinned chat-aware tokenizer implementation",
+      "organization": "Gensyn",
+      "revision": "f478f330f171dc5fa30bb772e48c1b9e7507ddc2",
+      "url": "https://huggingface.co/Gensyn/open-1b-sft/blob/f478f330f171dc5fa30bb772e48c1b9e7507ddc2/tokenization_open1b.py",
+      "local_source": "research/residual-open1b/upstream-source/tokenization_open1b.py",
+      "source_sha256": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+      "verification": "Exact local source and CPU execution of reviewed tokenizer subclass inspected in baseline-format-audit.json; no language model executed by writer.",
+      "supports": [
+        "Sentinel-based healing at the generation boundary",
+        "Rendered actual newlines, not literal backslash-n strings"
+      ],
+      "limits": [
+        "The README bare-header variant is a distinct conditioning protocol.",
+        "Do not claim a literal-newline model bug or repair from escaped repr output."
+      ]
+    },
+    {
+      "id": "gensyn_modelcard",
+      "title": "Gensyn/open-1b-sft model card",
+      "organization": "Gensyn",
+      "url": "https://huggingface.co/Gensyn/open-1b-sft",
+      "version": "live model card accessed 2026-11-29; inference implementation separately pinned",
+      "verification": "Primary model card read through browser.",
+      "supports": [
+        "Released inference path distinguishes learned-scale W8A8 default from optional plain BF16",
+        "Model lineage and research-use context"
+      ],
+      "limits": [
+        "Model-card training-verification claims are not independently audited in this campaign.",
+        "The current card and later custom-tokenizer source differ in generation-boundary instructions; actual frozen formatter follows the pinned custom source."
+      ]
+    }
+  ],
+  "local_methods_source_snapshot": [
+    {
+      "path": "research/residual-open1b/contract-v2.json",
+      "sha256": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f"
+    },
+    {
+      "path": "research/residual-open1b/baseline-choice-v2.json",
+      "sha256": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5"
+    },
+    {
+      "path": "research/residual-open1b/baseline-admission.json",
+      "sha256": "a9d52dfcecacb020cabed57445e242e4b464a6fcf5171245516c052170226afc"
+    },
+    {
+      "path": "research/residual-open1b/baseline-audit.json",
+      "sha256": "b104853a4178a3d96530acddf6188e56564134defa3e8da16e0f684a895fc854"
+    },
+    {
+      "path": "research/residual-open1b/baseline-format-audit.json",
+      "sha256": "3e504d184a25b63c568c6c288fb634171a9db144f85d6923781b4cf8c5c5e236"
+    },
+    {
+      "path": "research/residual-open1b/tokenizer-reference-audit.json",
+      "sha256": "edba785df333ac0a95d74591caac021fd43b24aa63f489405dcd51a13678363d"
+    },
+    {
+      "path": "research/residual-open1b/architecture-notes.json",
+      "sha256": "ddcf720fbe587694ae4a3ae2c95f61c0685dc6ebc79d41a52d06d81ebd8cd317"
+    },
+    {
+      "path": "research/residual-open1b/alternatives-notes.json",
+      "sha256": "8a872d158923cddfef520f5412a6150a121e58475359ed646eb21a3e27cbc45b"
+    },
+    {
+      "path": "research/residual-open1b/weight-proposals.json",
+      "sha256": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1"
+    },
+    {
+      "path": "research/residual-open1b/weight-proposals.provenance.json",
+      "sha256": "3d06212d8d24de44baa9efb761dcf058e9e914e2d6e21788081773648309637a"
+    },
+    {
+      "path": "research/residual-open1b/task-head-fit-design.json",
+      "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86"
+    },
+    {
+      "path": "research/residual-open1b/head-implementation-notes.json",
+      "sha256": "3a0fed613383ad54aa643e6f27c25115dfdd35302b89ae82efcfd95a25dabc0b"
+    },
+    {
+      "path": "research/residual-open1b/upstream-source/checkpoint-verification.json",
+      "sha256": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187"
+    },
+    {
+      "path": "residual_open1b/verified_base.py",
+      "sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f"
+    },
+    {
+      "path": "residual_open1b/model.py",
+      "sha256": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea"
+    },
+    {
+      "path": "residual_open1b/data.py",
+      "sha256": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13"
+    },
+    {
+      "path": "residual_open1b/evaluate.py",
+      "sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b"
+    },
+    {
+      "path": "residual_open1b/head.py",
+      "sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31"
+    },
+    {
+      "path": "residual_open1b/head_runner.py",
+      "sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3"
+    },
+    {
+      "path": "residual_open1b/selection.py",
+      "sha256": "904bf3bfe5983535d2abae461bd53e03e8dc60f42cb0b31793201e68cd06210f"
+    },
+    {
+      "path": "residual_open1b/confirm.py",
+      "sha256": "c1943b49ca1ecb539b3dfcb1d4a2e420e9338c1c28c14b3b02dec65d4f22c361"
+    }
+  ],
+  "authoritative_sources": {
+    "base_contract": "research/residual-open1b/contract-v2.json",
+    "prospective_extension": "research/residual-open1b/contract-v3-addendum.json",
+    "final_scope": "research/residual-open1b/final-scope-addendum.json",
+    "execution_freeze": "research/residual-open1b/final-freeze.json version 2, including 12 frozen conditions and 110 input hashes",
+    "precedence": "Final-freeze v2 and final-scope encode actual selected conditions under contract-v2 plus prospectively ratified v3 extension. Historical draft/design files do not override these.",
+    "dataset": "residual_open1b/data.py data-v3; 913 ARC / 640 recall / 256 updates final; shared 12 names and templates with fresh bindings/combinations",
+    "baseline_choice": "research/residual-open1b/baseline-choice-v2.json",
+    "current_inference": "Frozen residual_open1b/verified_base.py + model.py + evaluate.py; separate cpu_reference.py control",
+    "statistics": "Frozen residual_open1b/selection.py + confirm.py; current hashes in current_source_snapshot",
+    "claims": "At most primary residual, primary direct-weight, secondary memory conjunctions; color_row_control never promoted regardless of outcome"
+  },
+  "superseded_design_limits": {
+    "task-head-fit-design.json": "Historical design mentions held-out entities/paraphrases, older final sizes and up to2head finalists. These are NOT actual protocol claims: contract-v2/data-v3 permit1head finalist; final640memory/256updates; shared12names/templates.",
+    "head-implementation-notes.json": "Contains an older root-reported final update count64. Current contract256 is authoritative.",
+    "verified-base-notes.json": "Historical initial design. BF16 primary admitted on bounded probes; independent MLX LSQ implementation excluded after its failed gate. Separately admitted original-source CPU LSQ backbone is a qualified control, not evidence of full published-generation parity.",
+    "architecture-notes.json": "Static initial-author snapshot, not numerical correctness proof. Current code hashes above are separate."
+  },
+  "methods_sha256": "34e28bed033d69c0df88c8c244c88222f40142ca4282670cb0cd2d7df973dd6f",
+  "writer_boundary": {
+    "new_calibration_or_selection_task_rows_read": false,
+    "new_calibration_or_selection_task_metrics_read": false,
+    "final_rows_or_labels_read": false,
+    "final_task_metrics_read": false,
+    "model_or_inference_calls": 0,
+    "ledger_or_state_edits": false,
+    "old_paper_edited": false,
+    "numerical_source_parity_records_read": true,
+    "source_parity_interpretation": "Only admission/probe evidence, no task-quality inference."
+  },
+  "handoff": "Coordinator supplies final outcomes and statuses after all frozen conditions are complete and audited. Historical and current source snapshots remain separately labeled. No invented authorship/affiliation or publication authorization.",
+  "initial_source_snapshot": {
+    "status": "Historical initial methods snapshot; hashes retained without alteration and not assertions about current sources",
+    "entries": [
+      {
+        "path": "research/residual-open1b/contract-v2.json",
+        "sha256": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f"
+      },
+      {
+        "path": "research/residual-open1b/baseline-choice-v2.json",
+        "sha256": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5"
+      },
+      {
+        "path": "research/residual-open1b/baseline-admission.json",
+        "sha256": "a9d52dfcecacb020cabed57445e242e4b464a6fcf5171245516c052170226afc"
+      },
+      {
+        "path": "research/residual-open1b/baseline-audit.json",
+        "sha256": "b104853a4178a3d96530acddf6188e56564134defa3e8da16e0f684a895fc854"
+      },
+      {
+        "path": "research/residual-open1b/baseline-format-audit.json",
+        "sha256": "3e504d184a25b63c568c6c288fb634171a9db144f85d6923781b4cf8c5c5e236"
+      },
+      {
+        "path": "research/residual-open1b/tokenizer-reference-audit.json",
+        "sha256": "edba785df333ac0a95d74591caac021fd43b24aa63f489405dcd51a13678363d"
+      },
+      {
+        "path": "research/residual-open1b/architecture-notes.json",
+        "sha256": "ddcf720fbe587694ae4a3ae2c95f61c0685dc6ebc79d41a52d06d81ebd8cd317"
+      },
+      {
+        "path": "research/residual-open1b/alternatives-notes.json",
+        "sha256": "8a872d158923cddfef520f5412a6150a121e58475359ed646eb21a3e27cbc45b"
+      },
+      {
+        "path": "research/residual-open1b/weight-proposals.json",
+        "sha256": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1"
+      },
+      {
+        "path": "research/residual-open1b/weight-proposals.provenance.json",
+        "sha256": "3d06212d8d24de44baa9efb761dcf058e9e914e2d6e21788081773648309637a"
+      },
+      {
+        "path": "research/residual-open1b/task-head-fit-design.json",
+        "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86"
+      },
+      {
+        "path": "research/residual-open1b/head-implementation-notes.json",
+        "sha256": "3a0fed613383ad54aa643e6f27c25115dfdd35302b89ae82efcfd95a25dabc0b"
+      },
+      {
+        "path": "research/residual-open1b/upstream-source/checkpoint-verification.json",
+        "sha256": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187"
+      },
+      {
+        "path": "residual_open1b/verified_base.py",
+        "sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f"
+      },
+      {
+        "path": "residual_open1b/model.py",
+        "sha256": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea"
+      },
+      {
+        "path": "residual_open1b/data.py",
+        "sha256": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13"
+      },
+      {
+        "path": "residual_open1b/evaluate.py",
+        "sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b"
+      },
+      {
+        "path": "residual_open1b/head.py",
+        "sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31"
+      },
+      {
+        "path": "residual_open1b/head_runner.py",
+        "sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3"
+      },
+      {
+        "path": "residual_open1b/selection.py",
+        "sha256": "904bf3bfe5983535d2abae461bd53e03e8dc60f42cb0b31793201e68cd06210f"
+      },
+      {
+        "path": "residual_open1b/confirm.py",
+        "sha256": "c1943b49ca1ecb539b3dfcb1d4a2e420e9338c1c28c14b3b02dec65d4f22c361"
+      }
+    ]
+  },
+  "local_methods_source_snapshot_note": "Retained historical alias of initial_source_snapshot.entries; consult current_source_snapshot for current execution provenance.",
+  "current_source_snapshot": {
+    "created_at": "2026-11-29T18:38:58.042236+00:00",
+    "scope": "Metadata-only reconciliation before outcome-read authorization; no final task measurements were inspected",
+    "final_freeze_version": 2,
+    "entries": [
+      {
+        "path": "research/residual-open1b/contract-v2.json",
+        "sha256": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+        "final_freeze_v2_sha256": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/baseline-choice-v2.json",
+        "sha256": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5",
+        "final_freeze_v2_sha256": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/baseline-admission.json",
+        "sha256": "a9d52dfcecacb020cabed57445e242e4b464a6fcf5171245516c052170226afc",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/baseline-audit.json",
+        "sha256": "b104853a4178a3d96530acddf6188e56564134defa3e8da16e0f684a895fc854",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/baseline-format-audit.json",
+        "sha256": "3e504d184a25b63c568c6c288fb634171a9db144f85d6923781b4cf8c5c5e236",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/tokenizer-reference-audit.json",
+        "sha256": "edba785df333ac0a95d74591caac021fd43b24aa63f489405dcd51a13678363d",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/architecture-notes.json",
+        "sha256": "ddcf720fbe587694ae4a3ae2c95f61c0685dc6ebc79d41a52d06d81ebd8cd317",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/alternatives-notes.json",
+        "sha256": "8a872d158923cddfef520f5412a6150a121e58475359ed646eb21a3e27cbc45b",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/weight-proposals.json",
+        "sha256": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1",
+        "final_freeze_v2_sha256": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/weight-proposals.provenance.json",
+        "sha256": "3d06212d8d24de44baa9efb761dcf058e9e914e2d6e21788081773648309637a",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/task-head-fit-design.json",
+        "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86",
+        "final_freeze_v2_sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/head-implementation-notes.json",
+        "sha256": "3a0fed613383ad54aa643e6f27c25115dfdd35302b89ae82efcfd95a25dabc0b",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/upstream-source/checkpoint-verification.json",
+        "sha256": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+        "final_freeze_v2_sha256": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/verified_base.py",
+        "sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+        "final_freeze_v2_sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/model.py",
+        "sha256": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+        "final_freeze_v2_sha256": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/data.py",
+        "sha256": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13",
+        "final_freeze_v2_sha256": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/evaluate.py",
+        "sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+        "final_freeze_v2_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/head.py",
+        "sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+        "final_freeze_v2_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/head_runner.py",
+        "sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+        "final_freeze_v2_sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/selection.py",
+        "sha256": "904bf3bfe5983535d2abae461bd53e03e8dc60f42cb0b31793201e68cd06210f",
+        "final_freeze_v2_sha256": "904bf3bfe5983535d2abae461bd53e03e8dc60f42cb0b31793201e68cd06210f",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/confirm.py",
+        "sha256": "a1a857110e9b081ba5bb119493b6002ebc3314f9eae54395bd8a7ff85bcbaf9c",
+        "final_freeze_v2_sha256": "a1a857110e9b081ba5bb119493b6002ebc3314f9eae54395bd8a7ff85bcbaf9c",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/final-freeze.json",
+        "sha256": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+        "final_freeze_v2_sha256": null,
+        "matches_final_freeze": null
+      },
+      {
+        "path": "research/residual-open1b/contract-v3-addendum.json",
+        "sha256": "f6ca283a9c0785ad6ee6b8077e24a145465f64583e0d33529b30e6da9099a55e",
+        "final_freeze_v2_sha256": "f6ca283a9c0785ad6ee6b8077e24a145465f64583e0d33529b30e6da9099a55e",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/final-scope-addendum.json",
+        "sha256": "855c391c82508fbe4027081eb5b54381a7839ff1a9a4d5e6857425ec4ac92a72",
+        "final_freeze_v2_sha256": "855c391c82508fbe4027081eb5b54381a7839ff1a9a4d5e6857425ec4ac92a72",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/sparse-phase-plan.json",
+        "sha256": "3ef91710898e5fc3a187de6b94de41f492f8d929964649794a6683a9af12fdff",
+        "final_freeze_v2_sha256": "3ef91710898e5fc3a187de6b94de41f492f8d929964649794a6683a9af12fdff",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/sparse-row-proposal.json",
+        "sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+        "final_freeze_v2_sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/cpu_reference.py",
+        "sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+        "final_freeze_v2_sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/row_program.py",
+        "sha256": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe",
+        "final_freeze_v2_sha256": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/row_runner.py",
+        "sha256": "71f525264af9f09231291104710036ff7e8345a5f53b70afdb9e5473e715c182",
+        "final_freeze_v2_sha256": "71f525264af9f09231291104710036ff7e8345a5f53b70afdb9e5473e715c182",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "residual_open1b/interventions.py",
+        "sha256": "3dbc4ea6040637027693837546e53aafae7289c301a607be4babad60d719d33d",
+        "final_freeze_v2_sha256": "3dbc4ea6040637027693837546e53aafae7289c301a607be4babad60d719d33d",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/trials/R045/admission/results.json",
+        "sha256": "dd7237d4b1bd39efaf8c4643edd49f65c4269809dbd3420de0d87797bb72d579",
+        "final_freeze_v2_sha256": "dd7237d4b1bd39efaf8c4643edd49f65c4269809dbd3420de0d87797bb72d579",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/trials/R045/admission/runner.json",
+        "sha256": "6819dc065cf326dd2940cfe4fc6a3018b03ad1a906a10d6dbd8768bc285fa5a4",
+        "final_freeze_v2_sha256": "6819dc065cf326dd2940cfe4fc6a3018b03ad1a906a10d6dbd8768bc285fa5a4",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/trials/R045/admission/environment.json",
+        "sha256": "1831cf2e19a235526e30c766f060ac6524b8296950cdc398a58b88f1975d68f3",
+        "final_freeze_v2_sha256": "1831cf2e19a235526e30c766f060ac6524b8296950cdc398a58b88f1975d68f3",
+        "matches_final_freeze": true
+      },
+      {
+        "path": "research/residual-open1b/trials/R045/admission/admission.json",
+        "sha256": "7314042e4441689a0aa42b3d0c0e0fc75f0db71dbb73acb040b384a4c19b0d2e",
+        "final_freeze_v2_sha256": "7314042e4441689a0aa42b3d0c0e0fc75f0db71dbb73acb040b384a4c19b0d2e",
+        "matches_final_freeze": true
+      }
+    ],
+    "unfrozen_entries": "Historical context files outside final-freeze remain context, not execution authority; final-freeze itself is hashed here without recursion."
+  },
+  "source_default_cpu_qualification": {
+    "route": "Original-source LSQ backbone under common F32 choice readout",
+    "admission_scope": "R045 admitted normalized final-token hidden states against original-source reference on three bounded probes; exactness outside these probes is not established",
+    "readout": "Selected original BF16 lm_head alias rows cast to F32, conditional choice probabilities shared with the MLX experiment",
+    "not_established": [
+      "Bit-exact complete published default end-to-end generation",
+      "Full-vocabulary BF16 logits or published generation protocol reproduction",
+      "Training-step replay or training-data traceability",
+      "Comparable CPU/GPU latency"
+    ],
+    "primary_baseline": "Source-supported BF16 quantized=False route; independent MLX LSQ implementation failed its own numerical gate, not evidence that original PyTorch source is defective",
+    "final_measurements": "Pending coordinator-authorized completed packet and audit; no task performance asserted here"
+  }
+}

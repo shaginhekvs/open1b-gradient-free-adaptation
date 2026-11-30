@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-29T16:44:23.784172+00:00",
+  "deadline": "2026-11-29T22:44:23.784172+00:00",
+  "max_trials": 60,
+  "charged": 60,
+  "last_id": 60,
+  "confirmation_reserve": 16,
+  "incumbent": {
+    "id": "H02",
+    "scope": "Secondary four-color synthetic recall/corrections onsourceBF16nativefeatures; supervisedgradient-freefit"
+  },
+  "finished_at": "2026-11-29T19:34:18.279835+00:00",
+  "elapsed_wall_seconds": 10194.495663,
+  "termination_reason": "All60authorizedtrialscompleted; frozenconfirmation,auditsandlocalmanuscriptcomplete; finalbookkeepingrefreshonly",
+  "primary_public_benchmark_incumbent": "B00_native",
+  "registered_claims": {
+    "residual": false,
+    "physical_step": false,
+    "head": true
+  }
+}

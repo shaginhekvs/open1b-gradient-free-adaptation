@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "finalized_at": "2026-11-29T19:35:38.543158+00:00",
+  "wall_seconds_at_handoff": 10274.758986,
+  "wall_hours_at_handoff": 2.8540997183333334,
+  "trials": 60,
+  "all_frozen_inputs_match": 110,
+  "all_trial_evidence_complete": true,
+  "main_claims": {
+    "residual": false,
+    "physical": false,
+    "head": true
+  },
+  "reports_sha256": {
+    "independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+    "intervention-audit.json": "3e376e794457cb33620a1f6db1bb4299ebe14247d90af79a29fd3e25b28a0b3d",
+    "artifact-audit.json": "67b793a5eda195788dc2c72868d682d9f5a5184800d08699d9cfa5d4e5963a6c",
+    "paper-claim-audit.json": "eb7bdd3051dc86ea1c0b91d070d6d846b2009ef1700109c6b258afa8a54bbb8a",
+    "paper/writer-qa.json": "6d9a53066750120880af6aff92bbb0b826b89d829e96197afb5d525563fcc77b",
+    "paper/manifest.json": "d640d1fc2e8ad3a3c53995605cc5ed79a766c20db4a0f19fac6d77793f96bc66",
+    "paper/index.html": "d0e237497a316949a7574b363079640ab5acb7feb7cbbd996bd179a665cfa5aa",
+    "artifact-verification.json": "65939d6351a0595e087be633a8119f3ff1cf0de33b2e2ca6067319bfddd7681c",
+    "promotion-decisions.json": "a2f64bb29f7a92df2e81ea4976d6a2e1fb1cbd97ae2da6ec87cdfde8fa39bb4f",
+    "state.json": "41ab6a62b242185f978333069238ed4f0c34e322d0354d43a3a404a237a30c25"
+  },
+  "figure_visual_check": "passed",
+  "full_HTML_browser_render": "unavailable: browser access host is unavailable; structural/link/numeric and hash checks passed",
+  "model_jobs_remaining": 0,
+  "scope": "Local technical research draft; no external publication; no new conventional gradient updates; supervised ridge learning identified separately"
+}

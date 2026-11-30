@@ -1,0 +1,5 @@
+{
+  "evidence": "quant-diagnostic/comparison.json",
+  "observation": "isolatedfirstlinearinput/grid/GEMM/output all exact; wholemodelLSQfidelityremainsfailed",
+  "next": "Use independentlyadmittedsourceBF16(False)forprimary; retainLSQfailure asunresolvedbackenddiagnostic"
+}

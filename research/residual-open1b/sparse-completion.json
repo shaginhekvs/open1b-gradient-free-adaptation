@@ -1,0 +1,111 @@
+{
+  "trials": [
+    "R041",
+    "R042",
+    "R043",
+    "R044"
+  ],
+  "root_must_finish_ledger": true,
+  "all_original_reconstructions_exact": true,
+  "synthetic_functional_put": {
+    "functional_put_exact": true,
+    "original_array_unchanged": true,
+    "idempotence": true,
+    "reset_original_identity": true,
+    "shape": [
+      12,
+      2048
+    ]
+  },
+  "row_vs_bias_agreement": {
+    "color": {
+      "arc": {
+        "calibration": {
+          "n": 48,
+          "prediction_agreement": 48,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        },
+        "selection": {
+          "n": 96,
+          "prediction_agreement": 96,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        }
+      },
+      "memory": {
+        "calibration": {
+          "n": 64,
+          "prediction_agreement": 62,
+          "prediction_agreement_fraction": 0.96875,
+          "max_abs_probability_difference": 0.023197054862976074
+        },
+        "selection": {
+          "n": 128,
+          "prediction_agreement": 123,
+          "prediction_agreement_fraction": 0.9609375,
+          "max_abs_probability_difference": 0.02376776933670044
+        }
+      },
+      "updates": {
+        "calibration": {
+          "n": 32,
+          "prediction_agreement": 32,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.01937943696975708
+        },
+        "selection": {
+          "n": 64,
+          "prediction_agreement": 64,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.02046060562133789
+        }
+      }
+    },
+    "arc_letter": {
+      "arc": {
+        "calibration": {
+          "n": 48,
+          "prediction_agreement": 48,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.007416665554046631
+        },
+        "selection": {
+          "n": 96,
+          "prediction_agreement": 95,
+          "prediction_agreement_fraction": 0.9895833333333334,
+          "max_abs_probability_difference": 0.009073346853256226
+        }
+      },
+      "memory": {
+        "calibration": {
+          "n": 64,
+          "prediction_agreement": 64,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        },
+        "selection": {
+          "n": 128,
+          "prediction_agreement": 128,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        }
+      },
+      "updates": {
+        "calibration": {
+          "n": 32,
+          "prediction_agreement": 32,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        },
+        "selection": {
+          "n": 64,
+          "prediction_agreement": 64,
+          "prediction_agreement_fraction": 1.0,
+          "max_abs_probability_difference": 0.0
+        }
+      }
+    }
+  },
+  "freeze_sha256": "4f7eec95df390342e06eda3292cd59583948292375886121e48fbd902ebb7abb"
+}

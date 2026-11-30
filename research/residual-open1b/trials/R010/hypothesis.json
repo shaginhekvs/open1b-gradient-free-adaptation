@@ -1,0 +1,12 @@
+{
+  "id": "R010",
+  "hypothesis": "Premeasurementpoweramendment for targeted-update NI: expand finalupdates to256paired cases and freeze finaldataset/evaluator contract",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "no taskmetricsexist; preservepreviousdata-v2; exactdisjointness/allaliases/contextpass; cal/selectionunchanged"
+}

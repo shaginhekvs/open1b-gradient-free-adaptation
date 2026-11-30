@@ -1,0 +1,178 @@
+{
+  "native": {
+    "type": "forward",
+    "artifact": {
+      "id": "B00_native",
+      "mode": "native",
+      "start": 10,
+      "end": 14,
+      "passes": 1,
+      "gain": 1.0
+    },
+    "trial": "R046"
+  },
+  "ensemble": {
+    "type": "forward",
+    "artifact": {
+      "id": "B00_native",
+      "mode": "native",
+      "start": 10,
+      "end": 14,
+      "passes": 1,
+      "gain": 1.0
+    },
+    "ensemble": true,
+    "trial": "R047"
+  },
+  "residual": {
+    "type": "forward",
+    "artifact": {
+      "id": "L06",
+      "mode": "residual",
+      "start": 8,
+      "end": 10,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "kind": "residual",
+    "development_eligible": true,
+    "trial": "R048"
+  },
+  "physical": {
+    "type": "forward",
+    "artifact": {
+      "id": "L19",
+      "mode": "physical_step",
+      "start": 8,
+      "end": 12,
+      "passes": 2,
+      "gain": 1.0,
+      "step_weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "kind": "physical_step",
+    "development_eligible": true,
+    "trial": "R049"
+  },
+  "naive_residual": {
+    "type": "forward",
+    "artifact": {
+      "id": "matched_naive_residual",
+      "mode": "naive",
+      "start": 8,
+      "end": 10,
+      "passes": 2,
+      "gain": 1.0
+    },
+    "trial": "R050"
+  },
+  "naive_physical": {
+    "type": "forward",
+    "artifact": {
+      "id": "matched_naive_physical",
+      "mode": "naive",
+      "start": 8,
+      "end": 12,
+      "passes": 2,
+      "gain": 1.0
+    },
+    "trial": "R051"
+  },
+  "physical_onepass": {
+    "type": "forward",
+    "artifact": {
+      "id": "scaled_single_pass",
+      "mode": "physical_step",
+      "start": 8,
+      "end": 12,
+      "passes": 1,
+      "gain": 0.5,
+      "step_weights": [
+        1.0
+      ]
+    },
+    "trial": "R052"
+  },
+  "head": {
+    "type": "head",
+    "artifact": {
+      "id": "H02",
+      "lambda": 0.001,
+      "alpha": 0.75
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R034/head-weight.npy",
+    "alpha": 0.75,
+    "kind": "head",
+    "development_eligible": true,
+    "trial": "R053"
+  },
+  "head_random": {
+    "type": "head",
+    "artifact": {
+      "id": "head_random",
+      "kind": "normmatched_random",
+      "lambda": 0.001,
+      "alpha": 0.75
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R037/head-weight.npy",
+    "alpha": 0.75,
+    "kind": null,
+    "development_eligible": false,
+    "trial": "R054"
+  },
+  "head_shuffle": {
+    "type": "head",
+    "artifact": {
+      "id": "head_shuffle",
+      "kind": "labelshuffle",
+      "lambda": 0.001,
+      "alpha": 0.75
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R038/head-weight.npy",
+    "alpha": 0.75,
+    "kind": null,
+    "development_eligible": false,
+    "trial": "R055"
+  },
+  "color_row_control": {
+    "type": "row_forward",
+    "artifact": {
+      "id": "S01_color_control",
+      "mode": "native",
+      "start": 10,
+      "end": 14,
+      "passes": 1,
+      "gain": 1.0
+    },
+    "row_program_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R041/row-program.npz",
+    "kind": "control",
+    "development_eligible": false,
+    "claim_scope": "descriptive mechanistic control only; no promotion or claimslot regardless outcomes",
+    "trial": "R056"
+  },
+  "released_default_cpu": {
+    "type": "cpu_reference",
+    "admission_path": "research/residual-open1b/trials/R045/admission/admission.json",
+    "tasks": [
+      "arc",
+      "memory",
+      "updates"
+    ],
+    "kind": "control",
+    "development_eligible": false,
+    "artifact": {
+      "id": "original_default_CPU_LSQ",
+      "mode": "native",
+      "passes": 1,
+      "gain": 1.0,
+      "backend": "torch_cpu_originalLSQTrue"
+    },
+    "trial": "R057"
+  }
+}

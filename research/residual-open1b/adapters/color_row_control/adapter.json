@@ -1,0 +1,41 @@
+{
+  "format": "sourceBF16-original-output-rows-v1",
+  "kind": "row_forward",
+  "runtime_recipe": {
+    "id": "sparse_original_rows",
+    "mode": "native",
+    "start": 10,
+    "end": 14,
+    "passes": 1,
+    "gain": 1.0
+  },
+  "program_sha256": "d4c14073ed294f2229ce3f72675139a91dc633cade8ee04c3b4f5082b0820c15",
+  "program_metadata_sha256": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458",
+  "base": {
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/upstream-source/model.safetensors",
+    "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+    "files": {
+      "research/residual-open1b/upstream-source/tokenization_open1b.py": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+      "research/residual-open1b/upstream-source/tokenizer_config.json": "f759b8a50c5cc049a68252650b7432319c6f15cd9deaed0de3f6e0cd79185572",
+      "research/residual-open1b/upstream-source/hf-metadata.json": "594fd5988d98e2f0bd88875dc5205958ea4286e8409f66ed3b929b86497acc64",
+      "research/residual-open1b/upstream-source/config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863",
+      "research/residual-open1b/upstream-source/tokenizer.json": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+      "research/residual-open1b/upstream-source/generation_config.json": "4601d3ec42e53e7a0683e5d52b774d5a46824c93d913389e8987b4c6865c0ebb",
+      "research/residual-open1b/upstream-source/README.md": "1ff6713ebba866c67573bdfed866584a63795d670778ceee8a5eb7438a548302",
+      "research/residual-open1b/upstream-source/chat_template.jinja": "9f03587c5edf98d543c12ac7a88de475ee839f8c23da61a31685831365313d16",
+      "research/residual-open1b/upstream-source/checkpoint-verification.json": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+      "research/residual-open1b/upstream-source/configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+      "research/residual-open1b/upstream-source/modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5"
+    },
+    "quantized_forward": false,
+    "base_not_bundled": true
+  },
+  "scope": "actual existing output-row replacement; unchanged parameter count; no new architecture; no global quality/locality guarantee",
+  "source_hashes": {
+    "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+    "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+    "residual_open1b/artifact.py": "d3037b00899d29dd7a93121c4a945122a87d979dea2c230bd86fa781143718e4",
+    "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+    "residual_open1b/row_program.py": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe"
+  }
+}

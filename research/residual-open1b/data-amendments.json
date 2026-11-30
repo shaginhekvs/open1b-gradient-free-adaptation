@@ -1,0 +1,32 @@
+{
+  "trial": "R003",
+  "all_before_model_measurement": true,
+  "versions": [
+    {
+      "path": "data-v1",
+      "status": "preserveddraft,notmeasured",
+      "ARCfinal": 512,
+      "memoryfinal": 320
+    },
+    {
+      "path": "data-v2-precanonical-draft",
+      "status": "preserveddraft,notmeasured",
+      "ARCfinal": 913,
+      "memoryfinal": 640
+    },
+    {
+      "path": "data-v2",
+      "status": "activepremeasurementdata",
+      "ARCfinal": 913,
+      "memoryfinal": 640
+    }
+  ],
+  "rationale": [
+    "Improvepower byusingallremainingunexposed ARCtestquestions anddoublingrecallfinalcases",
+    "Strengthencanonicalsource-ID isolationacrossolderarc:<id>andarc:<split>:<id>formats"
+  ],
+  "approval": "coordinator requested poweramendment beforeanymodelmeasurement",
+  "not_outcome_dependent": true,
+  "active_manifest_sha256": "37eaa9b8923af3b64b626c39dbbef2d3aee064dd10775025cee96949df756100",
+  "final_examples_or_labels_disclosed_to_proposers": false
+}

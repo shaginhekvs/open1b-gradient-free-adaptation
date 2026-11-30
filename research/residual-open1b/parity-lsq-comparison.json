@@ -1,0 +1,121 @@
+{
+  "reference": "research/residual-open1b/parity-reference-lsq",
+  "candidate": "research/residual-open1b/parity-verified-lsq",
+  "cases": [
+    {
+      "id": "numerical-token-probe-32",
+      "tokens": 32,
+      "hidden": {
+        "relative_l2": 0.13694254595929659,
+        "rms_difference": 0.2694395167196152,
+        "max_absolute_difference": 1.92578125,
+        "cosine": 0.9906834718454818
+      },
+      "logits": {
+        "relative_l2": 0.22001089344943547,
+        "rms_difference": 0.47723609593885663,
+        "max_absolute_difference": 2.212890625,
+        "cosine": 0.9793659817183259
+      },
+      "distribution": {
+        "KL_reference_to_candidate_nats": 0.10587646100216436,
+        "top1_match": false,
+        "top10_overlap_fraction": 0.7
+      }
+    },
+    {
+      "id": "numerical-token-probe-128",
+      "tokens": 128,
+      "hidden": {
+        "relative_l2": 0.157904068910327,
+        "rms_difference": 0.3147281561771409,
+        "max_absolute_difference": 5.375,
+        "cosine": 0.9875138974910925
+      },
+      "logits": {
+        "relative_l2": 0.26451841252161157,
+        "rms_difference": 0.5064365123571541,
+        "max_absolute_difference": 2.39111328125,
+        "cosine": 0.9656010581367191
+      },
+      "distribution": {
+        "KL_reference_to_candidate_nats": 0.07514272811091988,
+        "top1_match": true,
+        "top10_overlap_fraction": 0.8
+      }
+    },
+    {
+      "id": "numerical-token-probe-513",
+      "tokens": 513,
+      "hidden": {
+        "relative_l2": 0.08610111734526454,
+        "rms_difference": 0.17005567710553493,
+        "max_absolute_difference": 2.140625,
+        "cosine": 0.9962955477573666
+      },
+      "logits": {
+        "relative_l2": 0.1363953417176643,
+        "rms_difference": 0.3894375371491261,
+        "max_absolute_difference": 1.40625,
+        "cosine": 0.995690525834135
+      },
+      "distribution": {
+        "KL_reference_to_candidate_nats": 0.029131511191489195,
+        "top1_match": false,
+        "top10_overlap_fraction": 0.9
+      }
+    }
+  ],
+  "case_count": 3,
+  "top1_matches": 1,
+  "scope": "descriptive final-token parity on synthetic fixed-ID probes; no post-hoc tolerance or model-quality conclusion",
+  "reference_environment": {
+    "started_at": "2026-11-29T16:55:29.129842+00:00",
+    "script_sha256": "ab3863062d1d88ebf64a5f71e747c93e1b259bc69a876551c3cd0942f371eadd",
+    "cases_sha256": "a22af648b5184ac7367aa8062c052caece21cbe421bb16d3e908f38c6c5524a8",
+    "case_count": 3,
+    "time_bound_seconds": 1800,
+    "scope": "fixed token-ID parity probes, not public capability evaluation",
+    "gradients_used": false,
+    "route": "pinned upstream PyTorch CPU BF16 inference",
+    "quantized_forward": true,
+    "torch_version": "2.15.0",
+    "threads": 4,
+    "mask_helper_backend": "eager (source calls raw SDPA itself; source class does not advertise HF SDPA dispatch)",
+    "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+    "source_hashes": {
+      "modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+      "configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+      "config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863"
+    },
+    "weight_scale_dtype": "BF16 like ordinary torch_dtype=bfloat16 loading; arithmetic float32 in source forward",
+    "readout": "source full BF16 lm_head, final token only",
+    "training_stack_replay": false,
+    "loaded_tensors": 340,
+    "omitted_scale_tensors": 0
+  },
+  "candidate_environment": {
+    "route": "independent source-semantics MLX",
+    "quantized_forward": true,
+    "load_report": {
+      "checkpoint_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/upstream-source/model.safetensors",
+      "source_tensor_count": 340,
+      "consumed_tensor_count": 340,
+      "inactive_scale_count": 0,
+      "quantized_forward": true,
+      "runtime_parameter_dtype": "bfloat16",
+      "cache_quantized_weights": false,
+      "quant_cache_format": "disabled",
+      "quant_cache_inplace_edit_policy": "callclear_quant_cacheafterinplaceelementedits",
+      "master_arrays_retained": false,
+      "checkpoint_written": false,
+      "source_semantics": "independentMLXimplementationpendingnumericalparity",
+      "tokenizer_remote_code_executed": false,
+      "attention_backend": "MLXfastSDPAwithrepeatedKV; notbitwiseauditedtrainingkernel",
+      "cache_mode": "none;fullprefixonly"
+    },
+    "source_sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+    "readout": "fullBF16head",
+    "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa"
+  }
+}

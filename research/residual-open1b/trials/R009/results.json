@@ -1,0 +1,64 @@
+{
+  "tokenization_only_on_final": true,
+  "counts": {
+    "arc": {
+      "calibration": {
+        "n": 48,
+        "min_tokens": 48,
+        "max_tokens": 136
+      },
+      "selection": {
+        "n": 96,
+        "min_tokens": 49,
+        "max_tokens": 153
+      },
+      "final": {
+        "n": 913,
+        "min_tokens": 45,
+        "max_tokens": 213
+      }
+    },
+    "memory": {
+      "calibration": {
+        "n": 64,
+        "min_tokens": 69,
+        "max_tokens": 421
+      },
+      "selection": {
+        "n": 128,
+        "min_tokens": 69,
+        "max_tokens": 420
+      },
+      "final": {
+        "n": 640,
+        "min_tokens": 69,
+        "max_tokens": 423
+      }
+    },
+    "updates": {
+      "calibration": {
+        "n": 32,
+        "min_tokens": 88,
+        "max_tokens": 439
+      },
+      "selection": {
+        "n": 64,
+        "min_tokens": 88,
+        "max_tokens": 439
+      },
+      "final": {
+        "n": 64,
+        "min_tokens": 88,
+        "max_tokens": 443
+      }
+    }
+  },
+  "max_tokens": 443,
+  "official_healed_ARC_cases_matching": 4,
+  "manual_K1_max_hidden_difference": 0.0,
+  "reset_after_two_windows_max_hidden_difference": 0.0,
+  "data": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v2",
+  "quantized_forward": false,
+  "no_task_labels_or_accuracy_used": true,
+  "scope": "3numericalprobes+tokenizer/contextadmission; sourceBF16variantnotdefaultLSQ"
+}

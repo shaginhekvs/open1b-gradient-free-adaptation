@@ -1,0 +1,38 @@
+{
+  "arc": {
+    "n": 913,
+    "correct": 224,
+    "accuracy": 0.24534501642935377,
+    "pair_accuracy": 0.24534501642935377,
+    "groups": 913,
+    "unanswered": 0,
+    "log_loss": 1.4965847257111051,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 613.365850624512,
+    "token_layer_applications": 1860144
+  },
+  "memory": {
+    "n": 640,
+    "correct": 298,
+    "accuracy": 0.465625,
+    "pair_accuracy": 0.25,
+    "groups": 320,
+    "unanswered": 0,
+    "log_loss": 1.175596835928791,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 902.9685061518103,
+    "token_layer_applications": 3290448
+  },
+  "updates": {
+    "n": 256,
+    "correct": 239,
+    "accuracy": 0.93359375,
+    "pair_accuracy": 0.8671875,
+    "groups": 128,
+    "unanswered": 0,
+    "log_loss": 0.41224531872237075,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 420.2791882430902,
+    "token_layer_applications": 1432992
+  }
+}

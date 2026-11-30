@@ -1,0 +1,6 @@
+{
+  "observation": "Original default CPU LSQ reference complete; gates unchanged; descriptive cross-backend reference only",
+  "suspected_cause": null,
+  "alternative_explanations": [],
+  "next_test": "Independent raw arithmetic audit"
+}

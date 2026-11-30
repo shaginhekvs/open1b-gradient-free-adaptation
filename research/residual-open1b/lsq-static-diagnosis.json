@@ -1,0 +1,78 @@
+{
+  "status": "staticdiagnosis_only; no codechangesormodelcalls",
+  "trial": "R008 asreservedbyparent",
+  "observed_parent_result": {
+    "bf16": "all3passesnumericalparitygate",
+    "lsq": "only1/3top1; logitrelativeL2.136-.265; KL.029-.106",
+    "cache_and_adapter": "cacheexact/K1/reset0differences"
+  },
+  "verified_backend_source": {
+    "round": {
+      "path": ".venv/lib/python3.12/site-packages/mlx/include/mlx/backend/metal/kernels/unary_ops.h",
+      "lines": "298-306",
+      "operation": "metal::rint(x); nearestties-even expected, not metal::round",
+      "sha256": "af710925f066b029f67289a0bbe4edd0ba6c5e7f51c9df609abb111216fa963f"
+    },
+    "divide": {
+      "path": ".venv/lib/python3.12/site-packages/mlx/include/mlx/backend/metal/kernels/binary_ops.h",
+      "lines": "43-48",
+      "operation": "x/y; accuracy dependsMetalfloatdivision/compiler, unlikeassumingCPUexactdivision",
+      "sha256": "6dbe789faafbf7259f411c7fab7c0fcdd192df47a78f8f0bd408228f7a30e5c7"
+    }
+  },
+  "ranked_hypotheses": [
+    {
+      "rank": 1,
+      "cause": "F32ratioformationnearweightquantizerhalf-integers",
+      "basis": "BF16weight/learnedscale pairscanformexacthalf-integerratios. MetalF32divisionreciprocalerrorcouldmovehalf acrossrintthreshold, evenwhenrinttiepolicyitselfmatches. Manysmallgridchanges canamplify through24activationquantizers.",
+      "cheapest_test": "SAMEBF16cast W/scales savedonce onCPU andloadedbyMLX: comparebitwiseW/scales, F32W/s, Wqintegergrid; countmismatchesandratiohalfproximitybeforeanyactivation.",
+      "discriminator": "IfWq differsby1 primarilywhereCPUratiofraction==.5, divisionratherthanrintpolicyislocalized. Ifgridsidentical, rejectthiscauseforfirstmatrix."
+    },
+    {
+      "rank": 2,
+      "cause": "Per-tensoractivationamax/x_scale/divisionthresholds",
+      "basis": "Sourcex_scale isF32(max(abs(BF16x)).clamp1e-12/127), notBF16. Tinybackenderror orinputnormdifferencecanchangemanyintegeractivationcodes.",
+      "cheapest_test": "InjectidenticalsavedBF16norm1activationintobothframeworks; compareamax,x_scale,X/x_scale,Xq,thenfirstquantlinearoutput.",
+      "discriminator": "Gridmismatchwithidenticalinputsisolatesquantarithmetic; matchinggridsbutdifferentnative-modelinputsmeansupstreamnorm/SDPAroundingisbeingamplified."
+    },
+    {
+      "rank": 3,
+      "cause": "Ordinarycross-backendBF16norm/RoPE/SDPAactivationdriftamplifiedbydiscontinuousLSQ",
+      "basis": "BF16pathisnumericallyclose, notbitidentical(.011-.021logitrelativeL2). Additionalround/clampnonlinearitiescanamplifyallowabledrift. SourceMLXprogrammaybemathfaithfulyetfailfrozenLSQparitygate.",
+      "cheapest_test": "Ifisolatedfirstlinearagrees, comparefirstblockcomponentboundaries onidenticaltokens/norminput, identifyfirstlayerwhereBF16streamdiverges; rerunthatquantlinearwiththeotherframeworksavedinput.",
+      "discriminator": "Sharedinputagreementanddifferentliveinputssupportpropagatednumericalerror ratherthanaquantformulaimplementationbug."
+    },
+    {
+      "rank": 4,
+      "cause": "F32integerGEMM/dequantorBF16castdifferences",
+      "basis": "Integeroperandproductsareexact forvalues[-127127]; sums typicallywithin2^24, hencefirstcheckintegerGEMMshouldusuallybeexact. Rarelargesums canrounddifferently, dequantmultiplication/castmayalso differ.",
+      "cheapest_test": "SAMEWq/Xq -> compareF32product, x_scale*s, product*factor, BF16outputat eachstage.",
+      "discriminator": "ExactgridsbutfirstGEMMdiffpinpointsaccumulation/backend; exactproductbutoutputdiffpinpointsdequantordering/cast."
+    },
+    {
+      "rank": 5,
+      "cause": "Half-awayroundingversusround-to-even",
+      "basis": "InstalledMetalcodeusesrint, so lowpriority; tinyrootcheckstillconfirmsactualexecution.",
+      "cheapest_test": "Compare[-2.5,-1.5,-.5,.5,1.5,2.5]; expected[-2,-2,-0,0,2,2]."
+    }
+  ],
+  "ruled_down": [
+    "Tokenization differences: fixedtokenIDs usedinparity",
+    "SWAonlydifference cannotexplain32tokenprobe failure",
+    "Quantcache: parentconfirmedexactcachedvsuncached",
+    "MissingLSQscales/differentmaster: samehashand340loadedkeysbothsides",
+    "Originalweight/scaledtype cast stillworthexactcomponentcheck despite matchingloadmetadata"
+  ],
+  "candidate_remedies_only_after_test": [
+    "Ifexactweight-half tiesdominant, detectexactalgebraicW==(floor(ratio)+.5)*s (theseBF16productsfitF32) andapplyeven-halfrounding; musttest againstCPUfirst andnotassumesufficientforactivationratios.",
+    "PreferpreciseF32division/backendcontrolwhenavailable, preservingoperationorder; do notreplace x/(amax/127) with(x/amax)*127 silently.",
+    "Do notchangequantizedforwardFalse orrelaxexistingtoleranceto claimLSQparity. A qualifiedBF16campaignremainsscope-validwhileLSQisrejected.",
+    "Bounddebugging tolocalcomponentdiagnosticandonefrozenreplay; rootownsremainingbudget/time."
+  ],
+  "preservation": {
+    "verified_base.py_edited": false,
+    "GPU_model_calls": 0,
+    "final_data_accessed": false,
+    "ledger_changes": false
+  }
+}

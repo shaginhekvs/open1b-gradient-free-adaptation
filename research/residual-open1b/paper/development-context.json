@@ -1,0 +1,326 @@
+{
+  "status": "development_only; no formal confirmation claims",
+  "created_at": "2026-11-29T18:15:42.396261+00:00",
+  "entries": {
+    "native": {
+      "trial": "R011",
+      "counts": {
+        "arc": {
+          "calibration": {
+            "correct": 10,
+            "n": 48,
+            "accuracy": 0.20833333333333334
+          },
+          "selection": {
+            "correct": 31,
+            "n": 96,
+            "accuracy": 0.3229166666666667
+          }
+        },
+        "memory": {
+          "calibration": {
+            "correct": 31,
+            "n": 64,
+            "accuracy": 0.484375
+          },
+          "selection": {
+            "correct": 65,
+            "n": 128,
+            "accuracy": 0.5078125
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "unchanged backbone"
+    },
+    "H01": {
+      "trial": "R033",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 35,
+            "n": 64,
+            "accuracy": 0.546875
+          },
+          "selection": {
+            "correct": 75,
+            "n": 128,
+            "accuracy": 0.5859375
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "numerically_fitted_dual_ridge_no_gradients"
+    },
+    "H02": {
+      "trial": "R034",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 52,
+            "n": 64,
+            "accuracy": 0.8125
+          },
+          "selection": {
+            "correct": 87,
+            "n": 128,
+            "accuracy": 0.6796875
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "numerically_fitted_dual_ridge_no_gradients"
+    },
+    "H03": {
+      "trial": "R035",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 34,
+            "n": 64,
+            "accuracy": 0.53125
+          },
+          "selection": {
+            "correct": 75,
+            "n": 128,
+            "accuracy": 0.5859375
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "numerically_fitted_dual_ridge_no_gradients"
+    },
+    "H04": {
+      "trial": "R036",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 41,
+            "n": 64,
+            "accuracy": 0.640625
+          },
+          "selection": {
+            "correct": 81,
+            "n": 128,
+            "accuracy": 0.6328125
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "numerically_fitted_dual_ridge_no_gradients"
+    },
+    "head_random": {
+      "trial": "R037",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 29,
+            "n": 64,
+            "accuracy": 0.453125
+          },
+          "selection": {
+            "correct": 62,
+            "n": 128,
+            "accuracy": 0.484375
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "onefixedseednormmatchedrandomhead"
+    },
+    "head_shuffle": {
+      "trial": "R038",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 30,
+            "n": 64,
+            "accuracy": 0.46875
+          },
+          "selection": {
+            "correct": 75,
+            "n": 128,
+            "accuracy": 0.5859375
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 61,
+            "n": 64,
+            "accuracy": 0.953125
+          }
+        }
+      },
+      "construction": "numerically_fitted_dual_ridge_no_gradients"
+    },
+    "head_uniform": {
+      "trial": "R040",
+      "counts": {
+        "memory": {
+          "calibration": {
+            "correct": 36,
+            "n": 64,
+            "accuracy": 0.5625
+          },
+          "selection": {
+            "correct": 72,
+            "n": 128,
+            "accuracy": 0.5625
+          }
+        },
+        "updates": {
+          "calibration": {
+            "correct": 32,
+            "n": 32,
+            "accuracy": 1.0
+          },
+          "selection": {
+            "correct": 64,
+            "n": 64,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "construction": "uniform_target_without_gold"
+    }
+  },
+  "calculated_selection_recall_differences": {
+    "H02_vs_native": {
+      "additional_correct": 22,
+      "denominator": 128,
+      "percentage_points": 17.1875
+    },
+    "H02_vs_uniform": {
+      "additional_correct": 15,
+      "denominator": 128,
+      "percentage_points": 11.71875
+    },
+    "H02_vs_random": {
+      "additional_correct": 25,
+      "denominator": 128,
+      "percentage_points": 19.53125
+    },
+    "H02_vs_shuffled_labels": {
+      "additional_correct": 12,
+      "denominator": 128,
+      "percentage_points": 9.375
+    }
+  },
+  "interpretation_limits": [
+    "These are adaptive-development point comparisons, not held-out proof or new formal claims.",
+    "The supervised H02 head and uniform control share lambda.001/alpha.75 and96nativecalibration rows. Uniform fitting uses no gold; subsequent scoring uses labels.",
+    "A gain from supervised numerical fitting does not establish literal LLM-authored matrix entries or no-learning improvement.",
+    "Shared12names/templates support new binding combinations, not held-out entities/paraphrases.",
+    "Sparse S01 uses8literal coefficients based on unlabeled priors; matrix entries are mechanically derived from supplied raw means. No sparse performance values are included here."
+  ],
+  "source_default_control": {
+    "primary_baseline": "source-supported BF16False admitted on bounded probes",
+    "MLX_LSQ_status": "Independent MLX default-W8A8 path failed full-source parity; original PyTorch source itself was not shown defective.",
+    "CPU_original_status": "R045 original-source CPU cached/intercepted control passed all3exact-hidden probes; no final task quality claim in this packet.",
+    "admission_seconds_by_tokens": {
+      "32": 1.834998541045934,
+      "128": 0.677904124953784,
+      "513": 3.054481166996993
+    },
+    "admission_peak_rss_bytes": 5674500096,
+    "readout_scope": "Actual source LSQ backbone; shared benchmark F32 selected-alias head scoring. Not official published benchmark numbers or full BF16 generation replay.",
+    "final_control": "Pending root-owned execution/packet. Do not conclude whether BF16 intervention beats published default until actual final control measured."
+  },
+  "related_work_addition": {
+    "title": "Calibrate Before Use: Improving Few-shot Performance of Language Models",
+    "authors": [
+      "Zihao Zhao",
+      "Eric Wallace",
+      "Shi Feng",
+      "Dan Klein",
+      "Sameer Singh"
+    ],
+    "year": 2021,
+    "venue": "ICML",
+    "series": "PMLR139",
+    "pages": "12697\u201312706",
+    "url": "https://proceedings.mlr.press/v139/zhao21c.html",
+    "verification": "Primary proceedings metadata and abstract inspected.",
+    "relationship": "Prior output-bias calibration motivation; that method uses content-free inputs. S01 uses actual unlabeled calibration outputs/raw means and physical BF16 row edits, so it is not an exact reproduction or a novelty claim.",
+    "reported_gains_replicated_here": false
+  },
+  "source_hashes": {
+    "research/residual-open1b/baseline-development.json": "46bcb14d256da71c8ed75b44be5651d05066563ec667ed92e3b91e66c64276af",
+    "research/residual-open1b/head-development.json": "522159ae12589a7c9312926f005b7a37e4dcd095e6abd2cc22cf0a2510fd1b33",
+    "research/residual-open1b/head-control-development.json": "531c2752084d732d5ae31f1c369e7221d5189bd73f365f0e19febe244138f0c6",
+    "research/residual-open1b/uniform-head-development.json": "478cf22dd8e36ae6c9be2fbd2cce927a6b09f7efadba2a872868207f175f8b8f",
+    "research/residual-open1b/trials/R045/admission/admission.json": "7314042e4441689a0aa42b3d0c0e0fc75f0db71dbb73acb040b384a4c19b0d2e"
+  },
+  "writer_boundary": "New development aggregates reviewed only after uniform coefficients/code fixed and R040rootauthorized. No final rows/labels/outcomes read. No new model calls or ledger changes."
+}

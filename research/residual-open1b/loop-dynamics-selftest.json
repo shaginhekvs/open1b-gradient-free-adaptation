@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "final_data_or_outputs_read": false,
+  "model_calls": 0,
+  "checks": [
+    "Adjacent last-token cosine recomputation",
+    "Diagnostic distribution aggregation",
+    "Missing/error diagnostics do not inflate finite coverage"
+  ],
+  "generator_sha256": "276f02a2e5b18a43e0b2749bc32cf24c220d2cae338423e7d7375199563efca0"
+}

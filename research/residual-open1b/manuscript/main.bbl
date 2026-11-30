@@ -1,0 +1,70 @@
+\begin{thebibliography}{1}
+
+\bibitem{chen2026trainingfree}
+Lizhang Chen, Jonathan Li, Chen Liang, Ni~Lao, and Qiang Liu.
+\newblock {Training-Free Looped Transformers}.
+\newblock \url{https://arxiv.org/abs/2605.23872v1}, 2026.
+\newblock arXiv:2605.23872v1 (preprint).
+
+\bibitem{clark2018arc}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa
+  Schoenick, and Oyvind Tafjord.
+\newblock {Think you have Solved Question Answering? Try ARC, the AI2 Reasoning
+  Challenge}.
+\newblock \url{https://arxiv.org/abs/1803.05457v1}, 2018.
+\newblock arXiv:1803.05457v1 (preprint).
+
+\bibitem{clopper1934binomial}
+C.~J. Clopper and E.~S. Pearson.
+\newblock {The Use of Confidence or Fiducial Limits Illustrated in the Case of
+  the Binomial}.
+\newblock {\em Biometrika}, 26(4):404--413, 1934.
+\newblock \url{https://doi.org/10.1093/biomet/26.4.404}.
+
+\bibitem{eelbaz2026loopers}
+{Eric E., Tensorbend.ai Research}.
+\newblock {Recursive Self-Improving Loopers}.
+\newblock \url{https://github.com/eelbaz/Recursive-Self-Improving-Loopers},
+  2026.
+\newblock Live README accessed 2026-11-29; original local campaign used pinned
+  source.
+
+\bibitem{gensyn_modelcard}
+{Gensyn}.
+\newblock {Gensyn/open-1b-sft model card}.
+\newblock \url{https://huggingface.co/Gensyn/open-1b-sft}, 2026.
+\newblock live model card accessed 2026-11-29; inference implementation
+  separately pinned.
+
+\bibitem{gensyn_tokenizer_source}
+{Gensyn}.
+\newblock {OPEN-1B-SFT pinned chat-aware tokenizer implementation}.
+\newblock
+  \url{https://huggingface.co/Gensyn/open-1b-sft/blob/f478f330f171dc5fa30bb772e48c1b9e7507ddc2/tokenization_open1b.py},
+  2026.
+\newblock Research artifact; accessed 2026-11-29.
+
+\bibitem{gensyn_sft_source}
+{Gensyn}.
+\newblock {OPEN-1B-SFT pinned inference model implementation}.
+\newblock
+  \url{https://huggingface.co/Gensyn/open-1b-sft/blob/f478f330f171dc5fa30bb772e48c1b9e7507ddc2/modeling_open1b.py},
+  2026.
+\newblock Research artifact; accessed 2026-11-29.
+
+\bibitem{mehta2026iwsp}
+Yash Mehta, Chandan Singh, Weijia Xu, Richard~J. Antonello, Adeen Flinker, Nima
+  Mesgarani, Michael~F. Bonner, Nebojsa Jojic, and Jianfeng Gao.
+\newblock {Interpretable weight-space programming builds transparent
+  transformers and brain encoding models}.
+\newblock \url{https://arxiv.org/abs/2611.18114v1}, 2026.
+\newblock arXiv:2611.18114v1 (preprint).
+
+\bibitem{zhao2021calibration}
+Zihao Zhao, Eric Wallace, Shi Feng, Dan Klein, and Sameer Singh.
+\newblock {Calibrate Before Use: Improving Few-shot Performance of Language
+  Models}.
+\newblock \url{https://proceedings.mlr.press/v139/zhao21c.html}, 2021.
+\newblock ICML, PMLR139:12697-12706.
+
+\end{thebibliography}

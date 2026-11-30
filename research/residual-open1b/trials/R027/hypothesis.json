@@ -1,0 +1,34 @@
+{
+  "id": "R027",
+  "hypothesis": "Frozen literal recipe L15",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L15",
+    "mode": "residual",
+    "start": 10,
+    "end": 14,
+    "passes": 2,
+    "gain": 0.85,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "Slightly reduced total residual time may test whether the window is over-updating.",
+    "mechanism": "Two coefficients of 0.425 provide nominal residual time 0.85; this changes dynamics rather than only discretization.",
+    "counterexample": "Reducing total transformation may undercompute useful features and worsen accuracy.",
+    "parent": "L01",
+    "factorchanged": "gain_1_to_0.85",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 28
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

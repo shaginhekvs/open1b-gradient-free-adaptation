@@ -1,0 +1,187 @@
+{
+  "head_random": {
+    "artifact": {
+      "id": "head_random",
+      "kind": "normmatched_random",
+      "lambda": 0.001,
+      "alpha": 0.75
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R037/head-weight.npy",
+    "results": {
+      "memory": {
+        "calibration": {
+          "n": 64,
+          "correct": 29,
+          "accuracy": 0.453125,
+          "pair_accuracy": 0.1875,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 1.1658333741080544,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 13.470238084439188,
+          "token_layer_applications": 328848,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 128,
+          "correct": 62,
+          "accuracy": 0.484375,
+          "pair_accuracy": 0.265625,
+          "groups": 64,
+          "unanswered": 0,
+          "log_loss": 1.0684842859588253,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 30.55146650702227,
+          "token_layer_applications": 656544,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      },
+      "updates": {
+        "calibration": {
+          "n": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "pair_accuracy": 1.0,
+          "groups": 16,
+          "unanswered": 0,
+          "log_loss": 0.20151169720662537,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 11.305632625939324,
+          "token_layer_applications": 179472,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "pair_accuracy": 1.0,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 0.2058796728884259,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 14.39311587344855,
+          "token_layer_applications": 358560,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      }
+    },
+    "trial": "R037",
+    "fit": {
+      "method": "onefixedseednormmatchedrandomhead",
+      "seed": 2026112937,
+      "matched_to": "H02",
+      "source_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+      "runner_sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+      "weight_sha256": "ed11a1c9ae580fbc8ddf803357ab78c344e735f01b39ae428ec0bbe1f544277c",
+      "runtime_weight_dtype": "float32; applycomputesfloat64",
+      "wall_fit_seconds": 0.018653042032383382,
+      "no_gradients": true,
+      "labels_fit_n": 0
+    }
+  },
+  "head_shuffle": {
+    "artifact": {
+      "id": "head_shuffle",
+      "kind": "labelshuffle",
+      "lambda": 0.001,
+      "alpha": 0.75
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R038/head-weight.npy",
+    "results": {
+      "memory": {
+        "calibration": {
+          "n": 64,
+          "correct": 30,
+          "accuracy": 0.46875,
+          "pair_accuracy": 0.25,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 1.2333118254870672,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 13.470238084439188,
+          "token_layer_applications": 328848,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 128,
+          "correct": 75,
+          "accuracy": 0.5859375,
+          "pair_accuracy": 0.359375,
+          "groups": 64,
+          "unanswered": 0,
+          "log_loss": 1.1646691611289524,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 30.55146650702227,
+          "token_layer_applications": 656544,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      },
+      "updates": {
+        "calibration": {
+          "n": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "pair_accuracy": 1.0,
+          "groups": 16,
+          "unanswered": 0,
+          "log_loss": 0.5070844206806248,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 11.305632625939324,
+          "token_layer_applications": 179472,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 64,
+          "correct": 61,
+          "accuracy": 0.953125,
+          "pair_accuracy": 0.90625,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 0.5481627481333491,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 14.39311587344855,
+          "token_layer_applications": 358560,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      }
+    },
+    "trial": "R038",
+    "fit": {
+      "method": "numerically_fitted_dual_ridge_no_gradients",
+      "literal_llm_authored_matrix_entries": false,
+      "scope": "secondary_synthetic_memory_and_late_updates_only",
+      "source_feature_head": "head0_native_base_final_token",
+      "rows": 96,
+      "width": 2048,
+      "semantic_color_order": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "lambda": 0.001,
+      "solver": "numpy_cholesky_two_solves",
+      "dtype": "float64",
+      "objective": "mean_squared_residual_plus_lambda_frobenius_squared",
+      "dual_diagonal_regularizer": 0.096,
+      "feature_normalization": "per_row_L2_floor_1e-12_no_learned_statistics",
+      "probability_floor_fit_only": 1e-09,
+      "target_correct_probability": 0.85,
+      "target_wrong_probability": 0.05,
+      "centered_output_columns": true,
+      "normalized_features_sha256": "0ef08c26f6e2d120684c32baf3bbc10a7e8c6994a2367c17cb86bf56939b64c2",
+      "baseline_probabilities_float64_sha256": "ef5c44819c905c507fcf3b3e467025ebb749f1d343d92e322939acf1e1b1c8b2",
+      "gold_semantic_int64_sha256": "2e1b4d1e271009106196069436a5e30725c5c3f864f5fa2cb20a0ebe10c14797",
+      "weights_sha256": "405fca19860b1ed4d02c6e6b0f2045b5bfb423af60b89087ee6483184727a774",
+      "labels_shuffled": true,
+      "shuffle_seed": 2026112938,
+      "source_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+      "runner_sha256": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+      "weight_sha256": "2f70033bd5cf2f84bec709dcd0140f0de0188fe1726eaebc6e057ab76b479bcb",
+      "runtime_weight_dtype": "float32; applycomputesfloat64",
+      "wall_fit_seconds": 0.0020984580041840672,
+      "no_gradients": true,
+      "labels_fit_n": 96
+    }
+  }
+}

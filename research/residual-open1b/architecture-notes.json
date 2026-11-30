@@ -1,0 +1,73 @@
+{
+  "trial": "R002",
+  "status": "implementation_and_static_checks_only",
+  "implementation": "residual_open1b/model.py",
+  "implementation_sha256": "9e75c1166c54f3fd494470b9394ef0ec8479460231dbe7657aafff8b673951c6",
+  "upstream_reference": {
+    "url": "https://arxiv.org/html/2605.23872v1#S2.SS3",
+    "version": "arXiv:2605.23872v1",
+    "local_implementation_scope": "Block-mode explicit Euler residual substeps from equation10, not the complete anchor/RK recipe in algorithm3",
+    "source_math": "z0=windowinput; znext=z+gain*step_weights[j]*(B(z)-z); positiveweights sum1 within1e-9; defaultweights1/K"
+  },
+  "installed_source": {
+    "path": ".venv/lib/python3.12/site-packages/mlx_lm/models/step3p5.py",
+    "sha256": "fe0a9fe74f5068d6c366fb3fe0e37cfe10da53effa3c833d50b2e0a1edf8d845"
+  },
+  "model_api": {
+    "load_base": "Returns loaded local base model and tokenizer; no download",
+    "hidden": "(model,tokens2D,artifact,capture=False,bridge=None,memory_override=None)->(normalizedfullhidden,JSONdiag,capornone)",
+    "apply_edits": "Actual O/down scaling forphysical_step; reset all24layers for other modes/windowmoves",
+    "release_originals": "Restore and release external originalarrayreferences",
+    "bridge": "Non-None explicitly rejected; use separate targetedreadout adapter"
+  },
+  "modes": {
+    "native": "Exactly one unedited traversal; no gainorcustomsteps",
+    "naive": "K full composedblockapplications",
+    "residual": "K fractional composedresidualsteps; first beginsatwindowinput",
+    "physical_step": "O/down scalegain/K ineachwindowlayer, thenKfullwindowapplications; fixedmatrices acrosspasses, not equivalent tocomposedresidualsteps"
+  },
+  "limits": {
+    "start_end": "half-open0<=start<end<=24",
+    "passes": "integer1..8; primarycampaignmayrestrict",
+    "gain": "finite0..2; gain1 isnominalunitinterval, gain0disabledcontrol",
+    "step_weights": "positive, lengthK, sum1; physicalmodeuniformonly",
+    "tokens": "batchsequence2D,1..4096tokens"
+  },
+  "execution_invariants": [
+    "Original checkpoint neverwritten",
+    "Original finalnormonceafter suffix, neverfed back",
+    "Originalphysical full/slidingmask reused, cacheNone eachlayer/pass",
+    "Positions are notadvanced by virtualpasses",
+    "FP32 residualsubtraction/blend thenone castback; exactcoefficient1 shortcut",
+    "All24O/down originalarrays trackedoutside nn.Module; movingwindowresetsformerwindow",
+    "Capturepasses are poststeprawstates, last8orfull; anchoriswindowinput",
+    "Layerwork24+windowwidth*(K-1), notFLOPexact ortimingclaim"
+  ],
+  "static_checks": {
+    "py_compile": "passed",
+    "AST_only_parameter_validation": {
+      "valid_cases": 6,
+      "invalid_cases_rejected": 12
+    },
+    "MLX_import_or_execution": false,
+    "model_execution": false
+  },
+  "root_preflight_required": [
+    "K1nativebody vsmanualcaptureTrue exact parity forshortand>512tokens",
+    "K1residual/default physical_step mustmatchnative",
+    "Physical_step differentwindow thennative restoresalltrackedmatrices; repeatidenticalrecipeisidempotent",
+    "Differentphysicalwindows withsameK signature mustnotreusewrongarrays",
+    "K2residual differsfromnaive; capshapesN,K,T,2048 andlasttokenstates consistent",
+    "Nonuniformpositiveweights accepted onlyresidual; gains0 and2 diagnosticlabelschecked",
+    "No finalcasesneeded forpreflight; useboundedcalibrationcases",
+    "Do not attribute gain toLLMauthorship withoutmatched nonLLMproposalcontrol"
+  ],
+  "interpretation_cautions": [
+    "Numerical residualsubsteps do notprove learnednetwork accuracy improvement",
+    "A transformerblock asODEfield is constructedidentity, notproofthatreleasedcheckpointisEulererrorlimited",
+    "Physical O/down scaling changes MLPconditioning afterattention andinterlayerinputs; notexact wholeblockresidualscaling",
+    "Gain0 andnativeidentitycontrol noteligibleforcapabilitypromotion",
+    "Bridge intentionally absent; do not silentlyinjecttaskcorrection throughthismodule",
+    "Originalarraysreferencedenumeratesall24O/down matrices; substantialretainedreferences butunchangedarraysarenotcopied"
+  ]
+}

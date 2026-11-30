@@ -1,0 +1,80 @@
+{
+  "status": "static_independent_review_no_blocking_semantic_mismatch; actual_model_apply_reload_pending",
+  "created_at": "2026-11-29T18:15:42.395222+00:00",
+  "source_snapshot": {
+    "residual_open1b/row_program.py": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe",
+    "residual_open1b/row_runner.py": "71f525264af9f09231291104710036ff7e8345a5f53b70afdb9e5473e715c182",
+    "research/residual-open1b/sparse-row-proposal.json": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+    "research/residual-open1b/sparse-phase-plan.json": "3ef91710898e5fc3a187de6b94de41f492f8d929964649794a6683a9af12fdff",
+    "research/residual-open1b/contract-v3-addendum.json": "f6ca283a9c0785ad6ee6b8077e24a145465f64583e0d33529b30e6da9099a55e"
+  },
+  "review_scope": "Literal S01 operator, alias handling, BF16 construction, cached evaluator and prospective claim boundaries; no sparse-row scores or final data read.",
+  "checks": [
+    {
+      "id": "SR1",
+      "result": "pass_static",
+      "claim": "Raw native final-normalized mean is used without unit-L2 substitution; proposal mean file hash and finite positive norm are required."
+    },
+    {
+      "id": "SR2",
+      "result": "pass_static",
+      "claim": "Each alias receives its class coefficient independently; aggregate logsumexp shift is b*rho before physical rounding, without alias-count division."
+    },
+    {
+      "id": "SR3",
+      "result": "pass_static",
+      "claim": "Actual BF16 rows are materialized with F32 addition; CPU RNE expectation is checked against MLX; intended and realized deltas are recorded."
+    },
+    {
+      "id": "SR4",
+      "result": "pass_static",
+      "claim": "Aliases freeze on calibration plus a tokenizer-only E-Z probe. Conflicting class/family aliases fail; future unseen aliases fail rather than expanding silently."
+    },
+    {
+      "id": "SR5",
+      "result": "pass_static",
+      "claim": "Global A-D rows affect every input, including non-four-choice cases; no case-conditional restore or four-option filtering is used."
+    },
+    {
+      "id": "SR6",
+      "result": "pass_static",
+      "claim": "Native cached probabilities are reconstructed using the same per-case MLX F32 alias-matmul shape and aggregation; exact equality required before candidate scoring."
+    },
+    {
+      "id": "SR7",
+      "result": "pass_static",
+      "claim": "Prediction JSONL closes before labels enter scoring. Full-state cache/head programs are not mixed with ridge features."
+    }
+  ],
+  "remaining_requirements": [
+    {
+      "severity": "scope_before_usable_artifact_claim",
+      "finding": "Development scoring multiplies cached native hidden states by materialized edited BF16 rows. Functional full-head apply/reset is exercised only with a synthetic12x2048 head in this runner.",
+      "required": "Actual admitted model apply, fresh-forward equality to cached scoring and serialized row reload must pass before claiming a usable edited model; v3 addendum already requires this."
+    },
+    {
+      "severity": "selection_guard",
+      "finding": "BF16 may erase or distort intended edits.",
+      "required": "Only actual nonzero stored-row changes may enter the direct-weight claim pool. Do not rescale after scores."
+    },
+    {
+      "severity": "causal_interpretation",
+      "finding": "Fixed-bias control differs from row edits in both raw-mean projection and BF16 rounding; head_random/shuffle match the fitted head only.",
+      "required": "Describe row-vs-bias differences as mechanism diagnostics, not proof of new reasoning or matched randomized row causality."
+    },
+    {
+      "severity": "locality",
+      "finding": "Only unedited raw logits at fixed hidden input have exact locality.",
+      "required": "Do not generalize this to full-softmax probabilities or autoregressive generation trajectories."
+    }
+  ],
+  "execution": {
+    "model_calls": 0,
+    "GPU_calls": 0,
+    "task_rows_or_gold_read_for_review": false,
+    "sparse_scores_read": false,
+    "final_data_or_outcomes_read": false,
+    "source_edits": false,
+    "ledger_edits": false
+  }
+}

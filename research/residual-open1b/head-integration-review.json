@@ -1,0 +1,97 @@
+{
+  "review": "Independent head integration review before realfitting",
+  "created_at": "2026-11-29T17:20:20.267929+00:00",
+  "status": "PASS: coremath/mapping/identity/selection plusnative-cache provenance andphasehashguards; finalsidecarintegration items remain",
+  "sources": {
+    "residual_open1b/head.py": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+    "residual_open1b/head_runner.py": "36889228767cea4b523b4bde54ddd5164c0007118d92b935fbe76593694836dd"
+  },
+  "execution": {
+    "model_calls": 0,
+    "GPU_calls": 0,
+    "real_calibration_or_selection_rows_or_labels_read": false,
+    "final_rows_or_outcomes_read": false,
+    "synthetic_only_fits": true,
+    "source_edits": false,
+    "ledger_changes": false
+  },
+  "synthetic_checks": "head-integration-synthetic-checks.json; latestpatchedrunnersnapshot allpassed",
+  "passed_findings": [
+    {
+      "id": "H1",
+      "finding": "Main caller obtainsX,p0,y only fromnative calibration memory64+updates32, asserts96rows, and fits frozenoptions. Selectionlabelsusedscoringonly; cached() knowsgoldbuttransform/apply do notreceive/useit."
+    },
+    {
+      "id": "H2",
+      "finding": "Mapping semanticindex->originalchoiceindex iscorrect inbothdirections. Gold convertschoice index->colour->COLOR_ORDER. alpha0 andW0 preserveoriginalprobabilities andoriginalchoice-orderargmaxtie, includingnon-selfinversepermutations."
+    },
+    {
+      "id": "H3",
+      "finding": "L2feature normalizationis perrowonly; no selectionlearnedstatistics/intercepts/features. Ridge equation usesNlambda, centered4outputs andsame-systemfallback, no optimizer/gradientupdates."
+    },
+    {
+      "id": "H4",
+      "finding": "Caller castsWtofloat32 beforebothnpysaveandevaluation; applyconverts thatsamefloat32matrix tofloat64 forarithmetic. Synthetic save/load producedidenticalmatrixandprobabilities. Fitmetadata distinguishesoriginalfloat64weights hashfromruntimefilehash."
+    },
+    {
+      "id": "H5",
+      "finding": "Eachoption/control reserves owntrialbeforefit; calfitcache reusesonly identicallambda acrossmixoptions. Labelshuffle usescalibrationyonly. Normrandom useschosenfloat32matrix norm andchosenalpha; onefixedseedpercontrol."
+    },
+    {
+      "id": "H6",
+      "finding": "head_runner.choose matchescontract-v2: memoryselection>=native+1/128, updates>=native-.05, rankequalmeantaskaccuracy thenlowermeanloss/stableinsertionorder. Ifnoneeligible fallbackflagfalse."
+    },
+    {
+      "id": "H7",
+      "finding": "Forwardseconds andtokenlayerwork arecopiednativeinstrumentation, butscoretiming_scope explicitlysays reusednative andnotmeasuredheadendtoendlatency. PerbatchCPUtransformtimeis separatelyamortized."
+    },
+    {
+      "id": "H8",
+      "finding": "Updatednativecacheprovenance/sourcehash/shape guards andphasefreezehashdrift guards passsynthetictests. label-freecachetransport returnsno gold ortruth anddoesnotopenevaluatorlabels."
+    }
+  ],
+  "findings_requiring_root_attention": [
+    {
+      "id": "P1",
+      "priority": "before_headphase_freeze",
+      "issue": "cached() verifiesIDs/noerrors butdoesnotcheck native/nonensembleartifact/evaluator metadata orcachefilehashes; syntheticcachewithoutanymeta isaccepted. mainhasheshead.py only, notrunner orinputcache sourceprovenance.",
+      "fix": "Rootheadphasefreeze shouldpin head.py,head_runner.py,contract-v2,headspec,baseline-development pointer andnative jsonl/.states.npz/.meta.json hashes. cached() orexternaladmissionmustassertmeta.artifact.mode==native,passes==1,ensembleFalse,evaluatorversion, task/split,n, checkpoint/sourceorigin. Do notallowaccidentalresidual/ensemblefeatures.",
+      "status": "resolved_by_root_sourcepatch; actualfreezefilecontents stillmustbevalid",
+      "resolution": "cached validatesnative/pass1/gain1/nonensemble, expectedofficialhealing evaluator/sourcehash, orderedIDs, readoutshape/finiteness. phase_check verifiesheadphasehashmap beforeeachfitandafterevaluation. Currenttoxsyntheticguardtestsrejectchangedprovenanceandinputhashdrift. cached(labels=False) doesnotreadlabeldata."
+    },
+    {
+      "id": "P2",
+      "priority": "final_runtime_and_artifact_claim",
+      "issue": "Currentevaluation isCPUsidecar oncachedfullnativefeatures/probabilities, notdirecteditsbakedintooriginal lm_head. FeatureL2normalization andsemanticgroupaliaslogsumexp meanthisisnotplainfixedtokenrowoverlay.",
+      "fix": "Reportnew2048x4semanticcorrectionhead separately. Exportfloatingmatrix pluscolourorder,normalization,alpha andbase/tokenizerhashes. Beforecallingrunnableinferenceconversion, compare freshnativeforward+sidecar withcachedoutputs andserializedreload oncalibration; do notclaimnewheadendtoendlatencyfromcopiedtimes."
+    },
+    {
+      "id": "P3",
+      "priority": "final_scoring_integration",
+      "issue": "evaluate_folder writesonlycorrectedpredictions, notperconditionstatesor.meta.json. Genericfinalauditexpectingallconditionstates wouldfail orlosefeatureprovenance.",
+      "fix": "Finalheadbranch mustexplicitlyreference/copynativeimmutablefeatureswithoriginmetadata andsourcehashes, sinceheaddoesnotalterrepresentation; includeheadweights/alpha/mapping. Do notpretend independentheadbackboneforward wasexecuted."
+    },
+    {
+      "id": "P4",
+      "priority": "disclosure",
+      "issue": "Randomnormmatching isperformedbeforefinalfloat32cast andfitfloorclipsbaselinep<=1e-9 onlyduringfitting. F64fitweights hashdiffersfromF32runtimehash intentionally.",
+      "fix": "Recordpostcastnormratio andcalibrationfloor-hitcount fortransparentfidelityreporting; do notretune oralterobjectiveifhits occur. Labelrandomcontrolasonefixedseednormmatchedwithinserializationprecision."
+    },
+    {
+      "id": "P5",
+      "priority": "freeze_control_scheme",
+      "issue": "Labelshuffle control globallypermutespooled96memory/updatecalibrationlabels, ratherthanwithinpair/task.",
+      "fix": "Declarethisexactglobalshuffle andseed beforeheadfit; do notswitchschemeafterseeingresults orclaimuniversalrandom-editcomparison."
+    }
+  ],
+  "claim_limits": [
+    "No calibratedgeneralreasoning/ARCgain fromfourcolourhead",
+    "Fittedmatrixentriesarenumericalsupervisedlearning estimates, notliteralLLM-authoredvalues",
+    "Correctedconditionalcolourprobabilities do notdemonstrateunrestrictedtextgenerationquality",
+    "No heldoutentityorparaphraseclaim fromshared12-namepool/fixedtemplate",
+    "Independentreviewcoverssourceandtoydata, notactualmodelheadperformance orreproducibilityonnewbackbones"
+  ],
+  "initial_findings_snapshot": "head-integration-review-initial.json; observations made before root provenancepatch",
+  "checker_correction": "First expanded syntheticchecker omittedhashlib inASTglobals; fixedchecker only, noheadsource/datachange. Currentchecks passed.",
+  "concurrent_source_review_note": "Initial absence-of-provenance observations were against runnerd73b2321829c0ac7532b226050935dc3dfc4118db19acd588299280753a5e1cf (initial syntheticreport). Rootpatchedrunnerduringreview; initialJSONcapturedanintermediate06fedhash whiledescribingprepatchfinding. CurrentPASS explicitlybindsto36889228767cea4b523b4bde54ddd5164c0007118d92b935fbe76593694836dd andlatestsyntheticchecks; initialdraftisnottheacceptanceartifact."
+}

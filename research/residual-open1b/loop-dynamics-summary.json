@@ -1,0 +1,1953 @@
+{
+  "status": "descriptive_posthoc_summary_of_preregistered_measurements",
+  "conditions": {
+    "residual": {
+      "arc": {
+        "records": 913,
+        "unanswered": 0,
+        "saved_successful_states": 913,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 147960.6104915962,
+                "median": 147949.53991731006,
+                "minimum": 143731.39583037095,
+                "maximum": 153135.038855878
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 3326.2732123999654,
+                "median": 3326.464753350523,
+                "minimum": 3225.5949328788683,
+                "maximum": 3441.590320627881
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 11055835.272185318,
+                "median": 11055277.625333024,
+                "minimum": 10395749.730432149,
+                "maximum": 11834835.129499363
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 2465.927514283595,
+              "median": 2467.335992330159,
+              "minimum": 2306.1210578844652,
+              "maximum": 2651.5451203301227
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 219273.244129683,
+                "median": 219231.89227999374,
+                "minimum": 213297.06290781905,
+                "maximum": 226609.08250331655
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 4906.012795992257,
+                "median": 4905.317047713211,
+                "minimum": 4773.050788927666,
+                "maximum": 5071.973167820877
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 24058063.843917627,
+                "median": 24048531.124408234,
+                "minimum": 22773423.360698186,
+                "maximum": 25710409.18235693
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.9547582928802094,
+                "median": 0.9548606639564133,
+                "minimum": 0.9436512325196854,
+                "maximum": 0.9623608943995375
+              },
+              "relative_change_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.5997517047670142,
+                "median": 0.5995854798461021,
+                "minimum": 0.5856687604825548,
+                "maximum": 0.6170497428993788
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 3776.864966170026,
+              "median": 3775.892642644822,
+              "minimum": 3501.2041722341996,
+              "maximum": 3990.859018839422
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.9547582928802094,
+              "median": 0.9548606639564133,
+              "minimum": 0.9436512325196854,
+              "maximum": 0.9623608943995375
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.6490992770856973,
+              "median": 0.6488207702441475,
+              "minimum": 0.5896289972724145,
+              "maximum": 0.6891347072500276
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 913,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.25191675794085433,
+        "both_pair_accuracy": 0.25191675794085433,
+        "native_retention": {
+          "control_correct": 235,
+          "retained": 196,
+          "forgotten": 39,
+          "newly_correct": 34,
+          "conditional_retention": 0.8340425531914893
+        }
+      },
+      "memory": {
+        "records": 640,
+        "unanswered": 0,
+        "saved_successful_states": 640,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 137970.68299919137,
+                "median": 137386.8307310022,
+                "minimum": 136085.40036522443,
+                "maximum": 140646.68375534978
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 3104.2274125201307,
+                "median": 3091.491394942386,
+                "minimum": 3063.2585845269077,
+                "maximum": 3164.050938462221
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 9629599.783687051,
+                "median": 9550223.826295039,
+                "minimum": 9376199.37704904,
+                "maximum": 10003372.812032271
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 2612.2658740110483,
+              "median": 2588.475672715932,
+              "minimum": 2538.763769758363,
+              "maximum": 2713.836290879811
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 194270.03284836974,
+                "median": 193460.09124863596,
+                "minimum": 191087.94923688707,
+                "maximum": 198767.67193089623
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 4371.069548794012,
+                "median": 4354.575479000099,
+                "minimum": 4301.980670082154,
+                "maximum": 4467.261628318705
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 19097336.707263988,
+                "median": 18952581.827696428,
+                "minimum": 18496198.76945156,
+                "maximum": 19944202.312573932
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.9517211352129402,
+                "median": 0.9521915685468483,
+                "minimum": 0.9471975711693673,
+                "maximum": 0.9559315081525328
+              },
+              "relative_change_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.5400168559863344,
+                "median": 0.5399077347511079,
+                "minimum": 0.5319243745610809,
+                "maximum": 0.5463571190562383
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 3608.8931489139563,
+              "median": 3564.4688031128726,
+              "minimum": 3455.453052747737,
+              "maximum": 3808.4491265329575
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.9517211352129402,
+              "median": 0.9521915685468483,
+              "minimum": 0.9471975711693673,
+              "maximum": 0.9559315081525328
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.5279059190796451,
+              "median": 0.5245144405902191,
+              "minimum": 0.4969789046042171,
+              "maximum": 0.5604633954793676
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 640,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.4953125,
+        "both_pair_accuracy": 0.253125,
+        "native_retention": {
+          "control_correct": 332,
+          "retained": 311,
+          "forgotten": 21,
+          "newly_correct": 6,
+          "conditional_retention": 0.9367469879518072
+        }
+      },
+      "updates": {
+        "records": 256,
+        "unanswered": 0,
+        "saved_successful_states": 256,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 136848.19593118312,
+                "median": 136324.59840795252,
+                "minimum": 134755.9127009201,
+                "maximum": 139481.8867440696
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 3077.0628508701284,
+                "median": 3067.313150422377,
+                "minimum": 3032.1164100733827,
+                "maximum": 3134.2510841462386
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 9462105.398048043,
+                "median": 9401521.585951798,
+                "minimum": 9187578.72975508,
+                "maximum": 9815624.220047593
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 2569.113410948358,
+              "median": 2563.0063647846478,
+              "minimum": 2527.2399341119776,
+              "maximum": 2625.303140722701
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 192351.8967720854,
+                "median": 191473.54339300422,
+                "minimum": 189011.70886996627,
+                "maximum": 196793.00631349522
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 4325.614833363203,
+                "median": 4309.194544579532,
+                "minimum": 4255.689356451311,
+                "maximum": 4420.039204864623
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 18703189.356405254,
+                "median": 18560207.992113046,
+                "minimum": 18102936.991884258,
+                "maximum": 19524863.573980793
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.9547476351632067,
+                "median": 0.954677442141794,
+                "minimum": 0.9528353777151713,
+                "maximum": 0.9575245530923474
+              },
+              "relative_change_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.5373520130776712,
+                "median": 0.5374371910501355,
+                "minimum": 0.5336521027906385,
+                "maximum": 0.5410833502408499
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 3521.3809413732038,
+              "median": 3509.885529923762,
+              "minimum": 3446.741115568302,
+              "maximum": 3623.6347778066274
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.9547476351632067,
+              "median": 0.954677442141794,
+              "minimum": 0.9528353777151713,
+              "maximum": 0.9575245530923474
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.5112592255707799,
+              "median": 0.5126082756249878,
+              "minimum": 0.49181771502443683,
+              "maximum": 0.5251072664544645
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 256,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 1.0,
+        "both_pair_accuracy": 1.0,
+        "native_retention": {
+          "control_correct": 256,
+          "retained": 256,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "conditional_retention": 1.0
+        }
+      },
+      "common_output_readout": {
+        "moments": {
+          "cases": 640,
+          "mean_l2": 94.12945577002178,
+          "across_case_variance": 281.55318073231354,
+          "effective_rank": 15.074180823734181,
+          "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+        },
+        "variance_ratio_vs_native": 1.0178519813428328,
+        "effective_rank_ratio_vs_native": 0.9140548942762047,
+        "operational_input_distinction_passed": true,
+        "scope": "Across cases, final-normalized last-token readout. Separate from per-case within-feature variance in pass diagnostics."
+      }
+    },
+    "naive_residual": {
+      "arc": {
+        "records": 913,
+        "unanswered": 0,
+        "saved_successful_states": 913,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 227050.47965889177,
+                "median": 227056.99255409284,
+                "minimum": 219173.29764252692,
+                "maximum": 235818.4992565398
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 5074.434012184135,
+                "median": 5074.315775478373,
+                "minimum": 4902.905476052296,
+                "maximum": 5276.279822213981
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 25736860.667913422,
+                "median": 25730702.43376201,
+                "minimum": 24027702.56984641,
+                "maximum": 27820720.429605328
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 4004.044000552381,
+              "median": 4012.0710144451796,
+              "minimum": 3653.464875606448,
+              "maximum": 4419.82555603734
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 370493.5061257501,
+                "median": 370492.7691206306,
+                "minimum": 360389.3080456201,
+                "maximum": 382907.286545536
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 8278.062506857174,
+                "median": 8278.372532096768,
+                "minimum": 8056.887769531814,
+                "maximum": 8556.947138868898
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 68511364.40646301,
+                "median": 68510697.53792877,
+                "minimum": 64901736.39306429,
+                "maximum": 73198381.59319076
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.9533216869861277,
+                "median": 0.9535209887204326,
+                "minimum": 0.9406059933805192,
+                "maximum": 0.9620322917719604
+              },
+              "relative_change_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.7584287889397887,
+                "median": 0.7580870520172496,
+                "minimum": 0.7350421064950647,
+                "maximum": 0.7895624006697115
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 6473.063548954314,
+              "median": 6478.771238280071,
+              "minimum": 5730.718639330406,
+              "maximum": 6923.501597060692
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.9533216869861277,
+              "median": 0.9535209887204326,
+              "minimum": 0.9406059933805192,
+              "maximum": 0.9620322917719604
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.7289934108731702,
+              "median": 0.7287514672291776,
+              "minimum": 0.6558382770186421,
+              "maximum": 0.7865451751589196
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 913,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.2157721796276013,
+        "both_pair_accuracy": 0.2157721796276013,
+        "native_retention": {
+          "control_correct": 235,
+          "retained": 77,
+          "forgotten": 158,
+          "newly_correct": 120,
+          "conditional_retention": 0.3276595744680851
+        }
+      },
+      "memory": {
+        "records": 640,
+        "unanswered": 0,
+        "saved_successful_states": 640,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 200067.113618651,
+                "median": 199358.0024349585,
+                "minimum": 196428.56653433532,
+                "maximum": 204642.64222906512
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 4495.906869035907,
+                "median": 4480.742455797955,
+                "minimum": 4415.708292139723,
+                "maximum": 4596.5423058349625
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 20202495.109233238,
+                "median": 20064342.629571784,
+                "minimum": 19486000.056518756,
+                "maximum": 21114470.06499654
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 3619.5291723566343,
+              "median": 3582.487986851035,
+              "minimum": 3455.5992876089435,
+              "maximum": 3804.955440931037
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 315759.70709470956,
+                "median": 314916.79311684525,
+                "minimum": 309897.42069036467,
+                "maximum": 323596.25016323815
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 7113.945367326749,
+                "median": 7094.497873992162,
+                "minimum": 6989.347119742417,
+                "maximum": 7276.745448672221
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 50594746.93962107,
+                "median": 50315816.34515639,
+                "minimum": 48828840.33699986,
+                "maximum": 52928467.88300905
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.9386581783155977,
+                "median": 0.939555768368663,
+                "minimum": 0.9329491491498857,
+                "maximum": 0.9432321645917014
+              },
+              "relative_change_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.7141037175295928,
+                "median": 0.7136746838512891,
+                "minimum": 0.7065901470625138,
+                "maximum": 0.7216971269471628
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 5753.477834912284,
+              "median": 5664.244283374017,
+              "minimum": 5416.504941732582,
+              "maximum": 6176.904286133839
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.9386581783155977,
+              "median": 0.939555768368663,
+              "minimum": 0.9329491491498857,
+              "maximum": 0.9432321645917014
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.7361419256146979,
+              "median": 0.7301013418960136,
+              "minimum": 0.6954941612063597,
+              "maximum": 0.7816680913151484
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 640,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.3328125,
+        "both_pair_accuracy": 0.121875,
+        "native_retention": {
+          "control_correct": 332,
+          "retained": 197,
+          "forgotten": 135,
+          "newly_correct": 16,
+          "conditional_retention": 0.5933734939759037
+        }
+      },
+      "updates": {
+        "records": 256,
+        "unanswered": 0,
+        "saved_successful_states": 256,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 198145.29509136494,
+                "median": 197244.81913639625,
+                "minimum": 194784.2945187581,
+                "maximum": 202633.83659080704
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 4448.579871390635,
+                "median": 4431.658863081865,
+                "minimum": 4375.497685277181,
+                "maximum": 4546.855539107372
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 19780466.39687644,
+                "median": 19627555.328034505,
+                "minimum": 19134970.391855042,
+                "maximum": 20660432.190107577
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 3537.0934368607113,
+              "median": 3535.160300202526,
+              "minimum": 3463.6653947688055,
+              "maximum": 3612.6944014019705
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 311875.0319422111,
+                "median": 310255.9654069389,
+                "minimum": 306384.95589572925,
+                "maximum": 319510.19358988386
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 7026.173034870599,
+                "median": 6999.157636089943,
+                "minimum": 6909.126159637643,
+                "maximum": 7187.472719319608
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 49356105.446019456,
+                "median": 48974044.13593428,
+                "minimum": 47723594.87774004,
+                "maximum": 51638279.36543135
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.9434907753920838,
+                "median": 0.9432142033471358,
+                "minimum": 0.9417152968578467,
+                "maximum": 0.9469804011027104
+              },
+              "relative_change_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.7108588770846336,
+                "median": 0.7107412740882662,
+                "minimum": 0.7029073004253084,
+                "maximum": 0.7175522951817646
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 5561.422756124679,
+              "median": 5557.938159264764,
+              "minimum": 5389.83125657615,
+              "maximum": 5736.337915807102
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.9434907753920838,
+              "median": 0.9432142033471358,
+              "minimum": 0.9417152968578467,
+              "maximum": 0.9469804011027104
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.7107317902649607,
+              "median": 0.7123312244537878,
+              "minimum": 0.6848530936974186,
+              "maximum": 0.7317841528521568
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 256,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.85546875,
+        "both_pair_accuracy": 0.71875,
+        "native_retention": {
+          "control_correct": 256,
+          "retained": 219,
+          "forgotten": 37,
+          "newly_correct": 0,
+          "conditional_retention": 0.85546875
+        }
+      },
+      "common_output_readout": {
+        "moments": {
+          "cases": 640,
+          "mean_l2": 94.80966121826418,
+          "across_case_variance": 223.98317652164815,
+          "effective_rank": 10.54540315934918,
+          "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+        },
+        "variance_ratio_vs_native": 0.8097288029815386,
+        "effective_rank_ratio_vs_native": 0.6394428647653089,
+        "operational_input_distinction_passed": true,
+        "scope": "Across cases, final-normalized last-token readout. Separate from per-case within-feature variance in pass diagnostics."
+      }
+    },
+    "physical": {
+      "arc": {
+        "records": 913,
+        "unanswered": 0,
+        "saved_successful_states": 913,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 132636.89244946407,
+                "median": 132664.2248381042,
+                "minimum": 128979.81874154341,
+                "maximum": 136864.02617049572
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 3015.511929713321,
+                "median": 3016.700544802781,
+                "minimum": 2938.8095818882734,
+                "maximum": 3105.5266171902604
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 9088989.634089224,
+                "median": 9095736.824826226,
+                "minimum": 8631780.519833393,
+                "maximum": 9638393.343291368
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 2024.4214166275333,
+              "median": 2016.0549441544063,
+              "minimum": 1877.5537457327912,
+              "maximum": 2280.719487784065
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 188395.33856868817,
+                "median": 188488.42685082607,
+                "minimum": 182747.93394367653,
+                "maximum": 194559.47921341629
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 4257.913562650527,
+                "median": 4259.150744988158,
+                "minimum": 4141.28815812788,
+                "maximum": 4390.055813064509
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 18125140.91227348,
+                "median": 18134409.449871153,
+                "minimum": 17144454.18617513,
+                "maximum": 19266155.971534006
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.9252943898979706,
+                "median": 0.9255841577283224,
+                "minimum": 0.9130516044469785,
+                "maximum": 0.9336112267798763
+              },
+              "relative_change_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.575944909669234,
+                "median": 0.5756123563986866,
+                "minimum": 0.5574415876955666,
+                "maximum": 0.6035228839690896
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 2981.128834058988,
+              "median": 2975.44559390687,
+              "minimum": 2765.0776665980534,
+              "maximum": 3392.4273809387028
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.9252943898979706,
+              "median": 0.9255841577283224,
+              "minimum": 0.9130516044469785,
+              "maximum": 0.9336112267798763
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.6658882252928382,
+              "median": 0.6645836893718376,
+              "minimum": 0.605901175015658,
+              "maximum": 0.7388483882728779
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 913,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.2322015334063527,
+        "both_pair_accuracy": 0.2322015334063527,
+        "native_retention": {
+          "control_correct": 235,
+          "retained": 118,
+          "forgotten": 117,
+          "newly_correct": 94,
+          "conditional_retention": 0.502127659574468
+        }
+      },
+      "memory": {
+        "records": 640,
+        "unanswered": 0,
+        "saved_successful_states": 640,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 127887.04278643154,
+                "median": 127138.27396940204,
+                "minimum": 125989.13245434231,
+                "maximum": 130982.34244825887
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 2893.178731419971,
+                "median": 2878.0163172843513,
+                "minimum": 2853.3951302033165,
+                "maximum": 2958.204702271691
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 8367179.635251716,
+                "median": 8278641.1055704225,
+                "minimum": 8137614.942817033,
+                "maximum": 8746265.647024706
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 2399.466494319907,
+              "median": 2368.626107241929,
+              "minimum": 2342.070421725411,
+              "maximum": 2508.1364241247893
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 175275.92383752944,
+                "median": 174287.72805855752,
+                "minimum": 172522.6336897912,
+                "maximum": 179857.9407059708
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 3957.661490096826,
+                "median": 3936.5682204231634,
+                "minimum": 3898.9297542234276,
+                "maximum": 4052.719238041315
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 15659978.92505299,
+                "median": 15491634.323764475,
+                "minimum": 15196779.195736049,
+                "maximum": 16418461.853264302
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.9375459126458849,
+                "median": 0.937295208714342,
+                "minimum": 0.9348645423968784,
+                "maximum": 0.9401211515898996
+              },
+              "relative_change_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.5367589745181075,
+                "median": 0.5358493401877255,
+                "minimum": 0.5299807297054908,
+                "maximum": 0.5447669819934503
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 3182.9465877753005,
+              "median": 3138.028009870877,
+              "minimum": 3105.299320692572,
+              "maximum": 3338.2082331340075
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.9375459126458849,
+              "median": 0.937295208714342,
+              "minimum": 0.9348645423968784,
+              "maximum": 0.9401211515898996
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.5217903102504072,
+              "median": 0.5213739067152804,
+              "minimum": 0.5107169375338411,
+              "maximum": 0.532594423086927
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 640,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.4921875,
+        "both_pair_accuracy": 0.315625,
+        "native_retention": {
+          "control_correct": 332,
+          "retained": 284,
+          "forgotten": 48,
+          "newly_correct": 31,
+          "conditional_retention": 0.8554216867469879
+        }
+      },
+      "updates": {
+        "records": 256,
+        "unanswered": 0,
+        "saved_successful_states": 256,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 127016.20132444499,
+                "median": 126500.7132498784,
+                "minimum": 125236.07645240829,
+                "maximum": 129567.85012878074
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 2873.317602899264,
+                "median": 2863.218401864331,
+                "minimum": 2833.6591558030614,
+                "maximum": 2928.5634369789536
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 8252719.774032999,
+                "median": 8194115.182054976,
+                "minimum": 8026370.199231006,
+                "maximum": 8571752.704353523
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 2390.693922255432,
+              "median": 2372.617049080879,
+              "minimum": 2353.024232596122,
+              "maximum": 2466.724726231121
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 174750.11387359045,
+                "median": 173828.11357673307,
+                "minimum": 172140.8653526608,
+                "maximum": 178737.1029205882
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 3946.040261726029,
+                "median": 3927.9648709094354,
+                "minimum": 3889.3315224212292,
+                "maximum": 4030.280017305483
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 15568737.599013366,
+                "median": 15424246.249488737,
+                "minimum": 15123241.878209416,
+                "maximum": 16237758.794787126
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.9397712916708508,
+                "median": 0.939387247096372,
+                "minimum": 0.937049101668153,
+                "maximum": 0.9432231653912332
+              },
+              "relative_change_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.5425831538362683,
+                "median": 0.5425751194918621,
+                "minimum": 0.5374638303446136,
+                "maximum": 0.5467403700929153
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 3171.7541786445263,
+              "median": 3146.4801998952917,
+              "minimum": 3116.0385359366296,
+              "maximum": 3275.7914279791817
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.9397712916708508,
+              "median": 0.939387247096372,
+              "minimum": 0.937049101668153,
+              "maximum": 0.9432231653912332
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.5162607532956462,
+              "median": 0.5153940165921147,
+              "minimum": 0.5095369508352293,
+              "maximum": 0.527641735324554
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 256,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 1.0,
+        "both_pair_accuracy": 1.0,
+        "native_retention": {
+          "control_correct": 256,
+          "retained": 256,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "conditional_retention": 1.0
+        }
+      },
+      "common_output_readout": {
+        "moments": {
+          "cases": 640,
+          "mean_l2": 94.47116847041649,
+          "across_case_variance": 384.9807539331341,
+          "effective_rank": 15.525132729191872,
+          "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+        },
+        "variance_ratio_vs_native": 1.391756335874083,
+        "effective_rank_ratio_vs_native": 0.9413993185660994,
+        "operational_input_distinction_passed": true,
+        "scope": "Across cases, final-normalized last-token readout. Separate from per-case within-feature variance in pass diagnostics."
+      }
+    },
+    "naive_physical": {
+      "arc": {
+        "records": 913,
+        "unanswered": 0,
+        "saved_successful_states": 913,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 230463.31810506713,
+                "median": 230348.50063449278,
+                "minimum": 223490.1814685049,
+                "maximum": 237739.23912913032
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 5171.85629082236,
+                "median": 5170.584312038919,
+                "minimum": 5019.249889142924,
+                "maximum": 5321.484174010416
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 26742766.389676407,
+                "median": 26728764.08412363,
+                "minimum": 25188148.516453736,
+                "maximum": 28309762.51858292
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 4021.5192531046173,
+              "median": 4016.0937023401934,
+              "minimum": 3779.8012691512426,
+              "maximum": 4479.681884642888
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 913,
+            "records_with_this_diagnostic": 913,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 913,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 332330.26459563954,
+                "median": 332277.9577884952,
+                "minimum": 319894.6947306158,
+                "maximum": 345313.7340976
+              },
+              "rms": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 7432.908670022476,
+                "median": 7431.717820504549,
+                "minimum": 7173.482789333844,
+                "maximum": 7721.602229237211
+              },
+              "feature_variance": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 55245352.891933866,
+                "median": 55220176.76459956,
+                "minimum": 51447476.37849515,
+                "maximum": 59611718.02448481
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.9284755614148779,
+                "median": 0.928574063197796,
+                "minimum": 0.9152043582891171,
+                "maximum": 0.9344469916282828
+              },
+              "relative_change_previous": {
+                "n": 913,
+                "finite_n": 913,
+                "mean": 0.5970079280025001,
+                "median": 0.5967672036693924,
+                "minimum": 0.5767716043292008,
+                "maximum": 0.627787424673847
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 5793.3331120401845,
+              "median": 5784.754172767886,
+              "minimum": 5389.666677316708,
+              "maximum": 6499.348127468727
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.9284755614148779,
+              "median": 0.928574063197796,
+              "minimum": 0.9152043582891171,
+              "maximum": 0.9344469916282828
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 913,
+              "finite_n": 913,
+              "mean": 0.6326441929355862,
+              "median": 0.6298623911510579,
+              "minimum": 0.5914498995853604,
+              "maximum": 0.7144477954547326
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 913,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.23110624315443593,
+        "both_pair_accuracy": 0.23110624315443593,
+        "native_retention": {
+          "control_correct": 235,
+          "retained": 111,
+          "forgotten": 124,
+          "newly_correct": 100,
+          "conditional_retention": 0.4723404255319149
+        }
+      },
+      "memory": {
+        "records": 640,
+        "unanswered": 0,
+        "saved_successful_states": 640,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 212265.24588654694,
+                "median": 211509.1694760703,
+                "minimum": 208567.92765018585,
+                "maximum": 217152.30214219243
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 4782.815398857338,
+                "median": 4765.192704330866,
+                "minimum": 4702.6803718175115,
+                "maximum": 4885.750125860609
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 22871092.90936361,
+                "median": 22700733.979524173,
+                "minimum": 22109322.908257104,
+                "maximum": 23863116.454049733
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 3733.957732120466,
+              "median": 3684.269501299902,
+              "minimum": 3610.136877720692,
+              "maximum": 3942.019577527409
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 640,
+            "records_with_this_diagnostic": 640,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 640,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 300613.81316933926,
+                "median": 299017.4941867341,
+                "minimum": 295835.5779425234,
+                "maximum": 307979.20989173464
+              },
+              "rms": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 6776.452002951682,
+                "median": 6740.709496508409,
+                "minimum": 6672.986352171133,
+                "maximum": 6938.463458522823
+              },
+              "feature_variance": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 45917388.01602968,
+                "median": 45430180.825874195,
+                "minimum": 44521196.904741265,
+                "maximum": 48129787.22303675
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.9326946633309078,
+                "median": 0.9329669647706282,
+                "minimum": 0.9291544926983408,
+                "maximum": 0.9353364062212249
+              },
+              "relative_change_previous": {
+                "n": 640,
+                "finite_n": 640,
+                "mean": 0.5807692075335807,
+                "median": 0.5809428484316355,
+                "minimum": 0.5740500501207256,
+                "maximum": 0.587406759498939
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 5284.173855900315,
+              "median": 5210.015071751884,
+              "minimum": 5138.72005017089,
+              "maximum": 5564.360417546096
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.9326946633309078,
+              "median": 0.9329669647706282,
+              "minimum": 0.9291544926983408,
+              "maximum": 0.9353364062212249
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 640,
+              "finite_n": 640,
+              "mean": 0.6024109395780255,
+              "median": 0.5998820589440939,
+              "minimum": 0.5896486546756448,
+              "maximum": 0.6212648365679452
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 640,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.3515625,
+        "both_pair_accuracy": 0.1,
+        "native_retention": {
+          "control_correct": 332,
+          "retained": 200,
+          "forgotten": 132,
+          "newly_correct": 25,
+          "conditional_retention": 0.6024096385542169
+        }
+      },
+      "updates": {
+        "records": 256,
+        "unanswered": 0,
+        "saved_successful_states": 256,
+        "capture_steps_observed": 2,
+        "steps": [
+          {
+            "step_index": 1,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 210971.6958790533,
+                "median": 210140.56267745342,
+                "minimum": 208813.87475364725,
+                "maximum": 214800.008210778
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 4751.198086992673,
+                "median": 4734.92001749289,
+                "minimum": 4702.436699963956,
+                "maximum": 4834.970551164704
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 22569313.33226484,
+                "median": 22413466.879736617,
+                "minimum": 22106903.900536545,
+                "maximum": 23370356.975374945
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              },
+              "relative_change_previous": {
+                "n": 0,
+                "finite_n": 0,
+                "mean": null,
+                "median": null,
+                "minimum": null,
+                "maximum": null
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 3732.917405114277,
+              "median": 3716.1976021053542,
+              "minimum": 3636.1264133111627,
+              "maximum": 3839.3493644095724
+            }
+          },
+          {
+            "step_index": 2,
+            "records_total": 256,
+            "records_with_this_diagnostic": 256,
+            "diagnostic_coverage_complete": true,
+            "finite_flag_true_n": 256,
+            "finite_flag_true_fraction_of_all_cases": 1.0,
+            "diagnostic_aggregates": {
+              "mean_token_l2": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 299064.2606463215,
+                "median": 297585.57113367214,
+                "minimum": 295117.7064446844,
+                "maximum": 305685.8593979898
+              },
+              "rms": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 6746.9041358500435,
+                "median": 6716.931121117781,
+                "minimum": 6663.695113612958,
+                "maximum": 6892.626081570967
+              },
+              "feature_variance": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 45519202.16001013,
+                "median": 45111278.54575239,
+                "minimum": 44399267.70934054,
+                "maximum": 47499782.08612383
+              },
+              "mean_last_token_cosine_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.9350853083437414,
+                "median": 0.9350217642814077,
+                "minimum": 0.9326586689529252,
+                "maximum": 0.9374872964919289
+              },
+              "relative_change_previous": {
+                "n": 256,
+                "finite_n": 256,
+                "mean": 0.5837455051362581,
+                "median": 0.5838679631702718,
+                "minimum": 0.5779442103599272,
+                "maximum": 0.5894915504753716
+              }
+            },
+            "saved_last_token_rms": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 5235.000335053868,
+              "median": 5210.181551303369,
+              "minimum": 5109.563764219624,
+              "maximum": 5393.350227561648
+            },
+            "independently_derived_last_token_cosine": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.9350853083437414,
+              "median": 0.9350217642814077,
+              "minimum": 0.9326586689529252,
+              "maximum": 0.9374872964919289
+            },
+            "independently_derived_last_token_relative_change": {
+              "n": 256,
+              "finite_n": 256,
+              "mean": 0.586497179932191,
+              "median": 0.5857748796356672,
+              "minimum": 0.5770502408350013,
+              "maximum": 0.5988119460814288
+            }
+          }
+        ],
+        "cosine_recalculation_cases": 256,
+        "cosine_max_abs_recalculation_error": 0.0,
+        "task_accuracy": 0.75390625,
+        "both_pair_accuracy": 0.515625,
+        "native_retention": {
+          "control_correct": 256,
+          "retained": 193,
+          "forgotten": 63,
+          "newly_correct": 0,
+          "conditional_retention": 0.75390625
+        }
+      },
+      "common_output_readout": {
+        "moments": {
+          "cases": 640,
+          "mean_l2": 94.27368174305671,
+          "across_case_variance": 256.79651051269565,
+          "effective_rank": 9.446657840517199,
+          "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+        },
+        "variance_ratio_vs_native": 0.9283533446414178,
+        "effective_rank_ratio_vs_native": 0.5728181142740479,
+        "operational_input_distinction_passed": true,
+        "scope": "Across cases, final-normalized last-token readout. Separate from per-case within-feature variance in pass diagnostics."
+      }
+    }
+  },
+  "matched_comparisons": {
+    "residual_vs_naive_residual": {
+      "window": [
+        8,
+        10
+      ],
+      "passes": 2,
+      "nominal_layers_each": 26,
+      "task_accuracy_difference": {
+        "arc": 0.03614457831325302,
+        "memory": 0.16249999999999998,
+        "updates": 0.14453125
+      },
+      "interpretation": "Matched window/depth/work, different update operators. Descriptive point differences; no additional adjusted claim."
+    },
+    "physical_vs_naive_physical": {
+      "window": [
+        8,
+        12
+      ],
+      "passes": 2,
+      "nominal_layers_each": 28,
+      "task_accuracy_difference": {
+        "arc": 0.001095290251916764,
+        "memory": 0.140625,
+        "updates": 0.24609375
+      },
+      "interpretation": "Matched window/depth/work, different update operators. Descriptive point differences; no additional adjusted claim."
+    }
+  },
+  "metric_scope": {
+    "mean_token_l2_and_rms": "Per-case raw window state over captured last up-to-eight sequence positions; summarize the recorded per-case values. Means of case RMS values are not a pooled/global RMS.",
+    "feature_variance": "Within-case across-hidden-coordinate variance over captured positions, not between-input information retention.",
+    "mean_last_token_cosine_previous": "Adjacent saved window steps at the final sequence position; independently recomputed from raw saved last-token states.",
+    "relative_change_previous": "Recorded Frobenius change over captured last up-to-eight positions; independent last-token-only change is separately labeled.",
+    "saved_last_token_rms": "Independently derived over2048coordinates at one final sequence position only.",
+    "finite_flags": "Finite captured positions and saved states, not a proof that every activation in the model is finite. Missing diagnostics/errors are not treated as finite successes.",
+    "common_output_readout": "Across-case variance and effective rank are operational input distinction checks on comparable final output representations."
+  },
+  "interpretation_limits": [
+    "High successive cosine or small update alone can describe an input-independent attractor; consult accuracy, conditional retention and input distinction together.",
+    "An operational variance/rank guard is not proof of semantic memory preservation or interpretable neurons/circuits.",
+    "Residual and physical-step operators have different nonlinear computation and nominal integration geometry.",
+    "No global contraction, asymptotic convergence, monotonic depth improvement or persistent cross-request memory claim.",
+    "No new inference, candidate tuning or acceptance promotion was performed; point summaries are descriptive and do not create a fourth formal claim."
+  ],
+  "source_hashes": {
+    "research/residual-open1b/trials/R048/observations/arc-final.jsonl": "ef8124e271e28f73ce94c97c0679a97f8fafe43e6a59d251c0b12e0ffb54ccbf",
+    "research/residual-open1b/trials/R048/observations/arc-final.states.npz": "63050c720980dcbd8926a9e713dfcf26da999677fa6c0ccf84fd77b009c4b86b",
+    "research/residual-open1b/trials/R048/observations/memory-final.jsonl": "5897dd66336256697fdf09b87b4310093fd178ef650b3b2befcaea2405469084",
+    "research/residual-open1b/trials/R048/observations/memory-final.states.npz": "99fdd472f2e361085bff79e4d446d38498139932fbf8cca105a471c6e453ed0b",
+    "research/residual-open1b/trials/R048/observations/updates-final.jsonl": "c5f31cc3ced1a28ff55b4f2a6006416163bfc2b92253393a0a79a56096554459",
+    "research/residual-open1b/trials/R048/observations/updates-final.states.npz": "09150354d99a6a32d78411f77398c76e6545fa95e1dbbd74512187c631aafcc8",
+    "research/residual-open1b/trials/R050/observations/arc-final.jsonl": "27adc65fc4f0f044154347fc31751c631e05a27fb8e65dbf254f8a63a54829c4",
+    "research/residual-open1b/trials/R050/observations/arc-final.states.npz": "0698d40d8e0556456281615a67f5cf06b373201dc356b39accd7437cdfca656f",
+    "research/residual-open1b/trials/R050/observations/memory-final.jsonl": "d9dd90ce3c55c0cc333d88e9cac7df369a3287099726b692c3ed59ddb822ea47",
+    "research/residual-open1b/trials/R050/observations/memory-final.states.npz": "df0ab54b4a4c8d98ac0c689d9794062a849fcf2b6f96eec4006f7562ece59d97",
+    "research/residual-open1b/trials/R050/observations/updates-final.jsonl": "c84f1141688753dbdad72ea526d847ec1601fb3853c30e1018578fe65abdbbcd",
+    "research/residual-open1b/trials/R050/observations/updates-final.states.npz": "93c14d19b5f1b7de2e9e15c9d2caa122c2a11f80fb9dcbe15933a69b95afa231",
+    "research/residual-open1b/trials/R049/observations/arc-final.jsonl": "b810a29d524f3b64083d5f0be76db156e99acfb9c21587dfdd2208355ef15fc4",
+    "research/residual-open1b/trials/R049/observations/arc-final.states.npz": "8d99e1d7de4e49ad2f9201874838ae2d0fb1f0e8b721686b08d2d0e625cb25aa",
+    "research/residual-open1b/trials/R049/observations/memory-final.jsonl": "7d7a186f2ec87123606d53cabbb2c78f65ca8c882eec02c75027210b20b54bee",
+    "research/residual-open1b/trials/R049/observations/memory-final.states.npz": "83eeb24b30ed0bc2451e72664b918824e77ac9c6a5f76d66501895a88da9d27d",
+    "research/residual-open1b/trials/R049/observations/updates-final.jsonl": "b8d8f9f70e0f7dcfe8aaf267f1fdfedbacc203fdb43115d08c89f3f95fd1c0e5",
+    "research/residual-open1b/trials/R049/observations/updates-final.states.npz": "2bfc84c2fda83a55826c02cc10c7c6f71a7b3f0b53ec455f458be7fe804293eb",
+    "research/residual-open1b/trials/R051/observations/arc-final.jsonl": "2f57c26a9e598796c105cf59185f578109995d102771671d2ffafd70082ce8fc",
+    "research/residual-open1b/trials/R051/observations/arc-final.states.npz": "08e30e523c3ade115844be60af2043101682120c824302407a3c708cef81ca14",
+    "research/residual-open1b/trials/R051/observations/memory-final.jsonl": "599e6b74385c9dbe927226dd10ac28d9bd647eda64d91125ac3b582b0f514fe0",
+    "research/residual-open1b/trials/R051/observations/memory-final.states.npz": "ec563d11c42857cd6d2631cde46f787636f51c7d89896d89ca0276621f8cdd0d",
+    "research/residual-open1b/trials/R051/observations/updates-final.jsonl": "5f12ec4d06bbcb90b67de736219beb69591d4e0c7c0a3f40aa2669bb572d38d4",
+    "research/residual-open1b/trials/R051/observations/updates-final.states.npz": "194380e8edb7f1839b9c058b86b971be6727c3c3f4ce9bf3eaf112502cc23d3f",
+    "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+    "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+    "research/residual-open1b/final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9"
+  },
+  "generator_sha256": "276f02a2e5b18a43e0b2749bc32cf24c220d2cae338423e7d7375199563efca0"
+}

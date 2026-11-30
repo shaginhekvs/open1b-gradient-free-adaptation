@@ -1,0 +1,216 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,url,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gradient-Free Adaptation of OPEN-1B: Loop Refinement and Decision Readouts},pdfauthor={},pdfsubject={Research draft; experiments on a pinned small language model}}
+\input{numbers.tex}
+\title{Gradient-Free Adaptation of OPEN-1B:\\Loop Refinement and Decision Readouts}
+\author{}
+\date{Research draft --- November 30, 2026}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Can a small pretrained language model be improved without new gradient updates, and which part of its computation should change? We compare repeated transformer windows, literal programs that edit existing output weights, and a numerically fitted decision readout on one pinned OPEN-1B-SFT checkpoint. Separate final sets contain 913 ARC questions, 640 synthetic recall cases and 256 late corrections. A supervised ridge readout is the sole method to pass its registered capability criterion: recall rises from 332/640 to 409/640, a \HeadGain{} percentage-point gain with a predeclared 96.6667\% paired component interval of [\HeadLo{}, \HeadHi{}], while all 256 correction answers remain correct. Fitting uses 96 labeled calibration cases and no gradients; it remains supervised learning. A four-coefficient program that edits eight existing vocabulary-head rows reaches 366/640 recall as a descriptive control. Both selected looping variants fail their primary criteria and score below the original model on ARC. They repair failures relative to naive repetition but do not improve the unchanged baseline. Fact interventions reveal mixed behavioral selectivity. These findings support task-specific readout adaptation on this workload, not improved internal memory storage, general reasoning, or whole-model interpretability.
+\end{abstract}
+
+\section{Introduction}
+A pretrained language model offers several places to intervene. Its internal layers can run more than once, selected matrices can be rescaled, existing vocabulary rows can be edited, or a new readout can reinterpret the final hidden state. These interventions affect different objects and require different evidence. A repeated layer changes latent computation. An output-row edit can change an answer while preserving every hidden state. A closed-form fitted readout avoids backpropagation while still learning from data.
+
+Consider a prompt that assigns Ada red and Ben blue, then corrects Ada's assignment to green. A useful four-color decision returns green. Changing the current correction to yellow should change the answer; changing an obsolete or different person's assignment should not. Better performance could arise because the model stores the facts more reliably, retrieves them differently, or simply stops favoring certain answer words. An accuracy gain alone does not identify which explanation holds.
+
+We investigate these distinctions in OPEN-1B-SFT, using a source-supported BF16 branch as the primary baseline. The experiment compares internal loop refinement with two output interventions: a literal coefficient program compiled into existing weights and a fitted semantic-logit correction. It includes original, repeated, compute-control and numerical-readout baselines. Candidate construction and selection precede a separate final evaluation; the study does not revise its candidates after final outcomes.
+
+The paper makes three scoped contributions. First, it gives an executable comparison of interventions that alter different parts of the same model, without additional gradient updates. Second, it demonstrates a held-out synthetic readout gain while showing why loop repair is insufficient evidence of improvement over the original model. Third, it accounts for per-class regressions, fact sensitivity and actual weight serialization, separating a useful output correction from an unsupported claim of improved internal memory. These are observations from one controlled study, not a new general adaptation algorithm.
+
+\section{Background and Related Work}
+\subsection{Model Body, Readout and Decision}
+A decoder transformer maps a tokenized prompt to hidden states and then to vocabulary logits. A constrained-choice evaluator aggregates selected answer-token aliases and normalizes their masses. Here ARC uses answer letters; synthetic tasks use four color words. This is decision readout under a fixed protocol, not unrestricted text generation or a sequential policy with rewards and consequences.
+
+The checkpoint has 24 transformer layers and hidden width 2048. Its source exposes both learned-scale W8A8 execution and a BF16 mode~\cite{gensyn_sft_source,gensyn_modelcard}. Our primary implementation retains source normalization order, interleaved rotary positions, fused gate/up computation and block-aligned attention. The prompt boundary follows the pinned tokenizer implementation~\cite{gensyn_tokenizer_source}. Existing checkpoint files remain unchanged; adapters apply runtime graphs, matrix overlays or readout corrections.
+
+\subsection{Related Adaptation Mechanisms}
+Interpretable weight-space programming constructs models and features through agent-authored computations without gradient-based training~\cite{mehta2026iwsp}. That work motivates explicit parameter construction. Editing an opaque pretrained transformer is a different problem: a transparent formula for an edited module does not make the whole representation interpretable. We preserve that distinction and do not treat a dense fitted classifier as literal authorship of its numerical entries.
+
+Training-Free Looped Transformers motivates fractional updates of frozen transformer windows~\cite{chen2026trainingfree}. Our composed-residual arm instantiates an Euler-style block update; it is not a reproduction of the complete anchored or Runge--Kutta recipe. The Recursive Self-Improving Loopers repository targets an already-looped mixture-of-experts model with memory/control components, using closed-form alignment before a separate gradient-based improvement stage~\cite{eelbaz2026loopers}. OPEN-1B lacks those dedicated cross-pass gates and routers. We transfer the stability question, not the complete algorithm or its reported benchmark gains.
+
+Contextual calibration estimates answer bias using content-free inputs~\cite{zhao2021calibration}. Our row program instead uses aggregate outputs and a hidden-state mean from actual unlabeled calibration prompts. Both raise the possibility that answer-prior correction can improve decisions without improving fact storage. Our fitted ridge readout is a conventional closed-form learning construction; no methodological novelty or advantage from LLM authorship is asserted.
+
+\section{Problem and Experimental Boundary}
+\subsection{What Counts as an Improvement?}
+The primary question is whether modifying internal computation improves public question answering without materially damaging recall. The secondary question is whether a targeted readout improves recall while preserving correction behavior. These are separate claims: a four-color readout cannot establish improved ARC reasoning, and a stable repeated state need not contain the right answer.
+
+We use ARC-Challenge science questions~\cite{clark2018arc} and two synthetic tasks. Recall prompts assign four distinct names four distinct colors, insert distractor text, and query one assignment. Contrast pairs swap the queried binding while preserving the set of colors. Correction prompts add a later assignment that replaces the queried person's original value; pair members supply different corrections. Synthetic ground truth comes from the deterministic generator, not a teacher LLM.
+
+\input{tables/splits.tex}
+
+Synthetic cases sample four names from a shared twelve-name pool. Distractor schedules use 0, 8, 24 or 48 sentences. Calibration, selection and final prompts are disjoint, with prior campaign IDs and exact prompts excluded; both members of a synthetic pair stay together in uncertainty calculations. Final ARC cases come from the official test split after exposure exclusions. Freshness is relative to this research campaign, not a guarantee about model pretraining. Shared names and templates mean these are new bindings and combinations, not held-out-entity, paraphrase or domain transfer.
+
+The evaluator conditions on a fixed prefix and uses selected original BF16 vocabulary rows cast to FP32. Aliases are aggregated consistently across conditions. ARC scores therefore describe this frozen answer-letter protocol; they are not directly comparable with answer-text-likelihood harnesses or published leaderboards. Generation quality and utility-sensitive action selection are unmeasured.
+
+\subsection{Baseline Fidelity}
+The primary BF16 port passed a numerical-admission gate on three label-free token probes of lengths 32, 128 and 513: relative logit error below 0.05, KL divergence below 0.01, and sufficient top-choice agreement. Passing these bounded probes does not establish universal bitwise equivalence.
+
+The independent MLX learned-scale implementation failed its full-model numerical gate and was excluded from candidate execution. This is not evidence of a defect in the original source model. A separate original-source PyTorch CPU implementation, including its quantized body, matched saved source hidden states exactly on all three probes. It provides a contextual final reference under the common FP32 choice readout. Quantization mode and backend both differ from the primary path, so this comparison does not isolate either an edit effect or a quantization effect. It also does not reproduce complete published BF16 vocabulary-generation logits.
+
+\section{Intervention Design}
+Figure~\ref{fig:mechanism} separates changes to latent computation from changes to output interpretation. Let $h_0$ be the original normalized final-token state and $p_0$ the conditional four-color answer distribution. Output-row and fitted-head interventions leave the transformer body unchanged. Looping instead creates a different hidden state $h_L$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mechanism.pdf}
+\caption{Implemented inference paths. Native, literal-row and fitted-readout decisions share the unchanged transformer body. The fitted branch includes the original alias readout plus a correction; it is not a replacement hidden representation. Internal repetition changes the executed graph and latent state. The schematic depicts functional dependencies, not measured timing or allocation.}
+\label{fig:mechanism}
+\end{figure*}
+
+\subsection{Composed-Residual Refinement}
+Let $B$ compose a half-open window of physical layers and $z_0$ be its input. With $K$ passes, gain $g$ and positive steps $w_j$ summing to one, the residual update is
+\begin{equation}
+z_{j+1}=z_j+g w_j[B(z_j)-z_j].
+\label{eq:residual}
+\end{equation}
+The selected recipe repeats layers $[8,10)$ twice with $g=1$ and $w_0=w_1=1/2$. Subtraction and blending use FP32, followed by a BF16 cast. Prefix and suffix execute once. The one-pass, unit-gain case returns the original block directly. Repetition uses the same positions and masks, with no KV cache shared across passes.
+
+This is a change to integration arithmetic, not a literal edit to the pretrained matrices. Its 26 nominal layer applications per token exceed the native 24 but remain below a two-native-prompt control's 48. Nominal layer work is not an exact FLOP or service-latency measurement. Stability requires more than a high successive-state cosine: a fixed or collapsed state could be stable and useless.
+
+\subsection{Physical Projection Scaling}
+A different operator scales each attention-output and MLP-down matrix in a window by $g/K$, then repeats the modified window. The selected recipe uses layers $[8,12)$, two passes and scale $1/2$, changing eight existing matrices and using 28 nominal layer applications. These edits apply from the first pass. They are not equivalent to scaling the composed residual in Equation~\ref{eq:residual}, because changed attention output also changes the nonlinear MLP input.
+
+Matched naive repeats use the same window and pass count without scaling. A one-pass control uses the same half-scaled matrices without the second traversal. Original arrays are restored when switching conditions. These controls distinguish the effects of repetition, scaling and their combination; none replaces the unchanged model as the primary reference.
+
+\subsection{A Literal Output-Row Program}
+For each answer class $c$, a worker configured as \texttt{gpt-6.1-sol} authored a coefficient $b_c$ from unlabeled calibration-output summaries. The applied color coefficients, in red/blue/green/yellow order, are
+\begin{equation}
+b=(0.19,-0.31,-0.25,0.37).
+\label{eq:coefficients}
+\end{equation}
+Let $u$ be the arithmetic mean of the 96 raw, native, final-normalized calibration states. It is not a mean of unit-L2-normalized features. For each stable alias row $t$ belonging to class $c$, the compiler constructs
+\begin{equation}
+\Delta W_{t,:}=b_c\frac{u}{u^\top u},
+\label{eq:rowdelta}
+\end{equation}
+and stores the updated original row after FP32 addition and BF16 rounding. In the implemented arithmetic the FP64-constructed delta is cast to FP32 for addition; the final row is BF16. The rounded program changes 4576 scalar entries across eight existing rows. It introduces no new head or transformer parameters.
+
+Before rounding, the logit shift at hidden state $h$ is $b_c\rho(h)$, where $\rho(h)=h^\top u/(u^\top u)$. At $h=u$, the yellow-to-blue alias odds multiply by $\exp(0.37-(-0.31))=\OddsMultiplier{}$. This is a worked calculation, not a measured case. It explains why a rank-one row edit can behave like a class-prior correction without adding fact knowledge.
+
+Construction uses no correctness labels, but the overall campaign uses labels for development, selection and evaluation. Only four applied coefficients and the construction were authored; the thousands of entries were mechanically derived from a data-dependent mean and original weights. Configured routing provenance is not independent backend attestation or evidence that an LLM author is better than a human heuristic.
+
+The same edited rows apply globally, without task gating. Unedited raw logits remain unchanged for a fixed hidden state, but full-vocabulary softmax probabilities and later autoregressive trajectories can change. Conditional ARC-letter probabilities remain unaffected by these disjoint color-row edits; that is narrower than general behavioral locality.
+
+\subsection{A Supervised, Gradient-Free Readout}
+The fitted arm uses $x_i=h_i/\max(\|h_i\|_2,10^{-12})$. In semantic color order, a target assigns 0.85 probability to the correct class and 0.05 to each other class. Let $R$ be the row-centered target log probability minus row-centered baseline log probability. With normalized feature matrix $X$, the dual ridge solution is
+\begin{equation}
+C=X^\top(XX^\top+n\lambda I_n)^{-1}R.
+\label{eq:ridge}
+\end{equation}
+The decision readout applies
+\begin{equation}
+p_C=\operatorname{softmax}(\log p_0+\alpha\operatorname{cent}(xC)),
+\label{eq:readout}
+\end{equation}
+where $\operatorname{cent}$ subtracts the mean across four classes. Fitting clips baseline probabilities at $10^{-9}$ for finite log targets; inference preserves the original support. No learned normalization or intercept is added. The 8192-entry matrix is solved in FP64, stored in FP32 and applied numerically in FP64.
+
+Calibration supplies 64 recall and 32 correction labels. Two fixed regularizers and two mixing coefficients produce four candidates. Selection chooses $\lambda=0.001$ and $\alpha=0.75$. Controls use one norm-matched random matrix and one label-shuffled ridge fit with fixed seeds, plus an identity check. A uniform-target fit with no gold labels is a development-only mechanism diagnostic. No gradient updates occur, but the fitted matrix is supervised learning, not direct LLM authorship of every entry.
+
+\section{Evaluation Method}
+The bounded campaign contains 60 charged trials: ten initial setup/diagnostic trials, 34 development trials including baselines and controls, and 16 admission/confirmation/diagnostic/export/audit trials. It ran locally on an Apple M1 Pro with 16 GiB RAM, within a six-hour ceiling. There was no paid compute provisioning; model-token and monetary telemetry are unknown. This manuscript rewrite adds no model inference.
+
+The initial search covers twenty literal internal-window recipes. Primary selection requires at least one additional correct ARC answer on 96 selection cases and a companion recall guard; eligible candidates are ranked by the mean of ARC and recall accuracy, with loss tie-breaking. Secondary selection requires at least one additional correct recall answer on 128 cases and a correction guard, then ranks the task mean. Label-based development choices are not treated as final evidence.
+
+After initial development, a prospective addendum introduces the output-row locus without changing the final tasks or maximum of two primary and one secondary capability claims. The answer-letter program fails the development ARC guard. The color program loses the secondary selection comparison to the fitted readout and is frozen as a descriptive final control, regardless of its eventual score. This expansion was adaptive development, not an initial hypothesis; final outcomes were not used to choose or tune candidates. The internal and output interventions are evaluated separately, not as an untested combined model.
+
+Each primary conjunction requires ARC superiority over both native and the two-prompt ensemble, recall noninferiority within five percentage points, a conservative pair-loss guard, complete finite observations, retained input variation, and no more nominal layer work than the ensemble. The secondary conjunction requires recall superiority over native, random and shuffled-label readouts, plus correction noninferiority and its pair-loss guard. Saved normalized-readout variance and effective-rank ratios must each remain at least 0.1 of native; these are operational collapse checks, not semantic proofs.
+
+The three registered conjunctions receive a nominal error allocation of $0.05/3$ each. Mandatory components use paired percentile bootstrap bounds from 10,000 resamples and central 96.6667\% intervals. ARC resamples questions; synthetic tasks resample complete pairs. The pair-loss guard uses a one-sided Clopper--Pearson construction~\cite{clopper1934binomial}, requiring an upper bound below 0.05 on the probability of a net-loss pair and conservatively ignoring offsetting gains. Its independent, exchangeable-pair model is qualified by balanced synthetic strata. Bootstrap coverage is approximate; this procedure is conditional evidence, not a universal finite-sample guarantee. Descriptive 95\% intervals are reported separately and unused claim slots are not recycled.
+
+\section{Experimental Analysis}
+\subsection{Does Repetition Improve the Original Model?}
+\input{tables/outcomes.tex}
+Neither selected internal intervention passes its registered conjunction. Residual refinement answers 230/913 ARC questions and 317/640 recall cases correctly, versus native 235/913 and 332/640. Physical scaling plus repetition answers 212 and 315 respectively. Both retain 256/256 correction answers, but neither establishes ARC superiority; the pair-loss guards also fail, and the physical arm fails its bootstrap recall-noninferiority component.
+
+The matched controls change the interpretation. Naive two-layer repetition reaches only 213/640 recall answers; residual substeps repair 104 of that aggregate deficit, reaching 317. Naive four-layer repetition reaches 225; physical refinement reaches 315. A half-scaled single traversal reaches only 174, so repetition partly repairs the altered computation. None of these comparisons turns recovery from a damaged execution path into improvement over the original 332.
+
+State diagnostics are consistent with milder dynamics, not a successful memory conversion. Mean final-step last-token cosine on recall is approximately 0.952 versus 0.939 for residual versus its naive control, and 0.938 versus 0.933 for the physical pair. Recorded relative changes decrease from 0.714 to 0.540 and from 0.581 to 0.537. Normalized-readout rank ratios remain higher than the matched naive variants. These summaries concern captured positions and across-case readouts, not a proven contraction of the full computation or preserved semantic content.
+
+\subsection{Can the Same Hidden State Support Better Decisions?}
+The fitted readout answers 409/640 recall cases correctly, compared with native 332, random 336 and shuffled-label 332. Its registered conjunction passes. The native comparison is a \HeadGain{} percentage-point gain with the predeclared component interval [\HeadLo{}, \HeadHi{}]. All correction answers remain correct; zero net losses among 128 correction pairs give a one-sided loss upper bound of 3.1481\%, below the 5\% guard. A degenerate all-correct bootstrap difference is therefore not the sole preservation check.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/recall-effects.pdf}
+\caption{Recall contrasts against the unchanged BF16 model on 640 cases, with paired descriptive 95\% intervals. The fitted readout is the sole registered success; its formal component intervals use 96.6667\% and additional mandatory controls. The literal-row contrast is descriptive even though its interval is positive.}
+\label{fig:effects}
+\end{figure}
+
+Figure~\ref{fig:effects} separates the output gain from the internal interventions. The fitted head uses exactly the native features, so it cannot demonstrate better storage in the transformer body. It shows that the original features and output masses support a better task-specific decoder after a small supervised fit.
+
+Aggregate gain also does not mean per-item preservation. The fitted readout retains 293 of the 332 previously correct recall answers, forgets 39 and repairs 116 errors. Corrections satisfy the preservation criterion; recall has a different, superiority-based criterion. Reporting only the net 77 additional correct recall cases would conceal that tradeoff.
+
+\subsection{What Does the Literal Weight Program Achieve?}
+The actual existing-row program answers 366/640 recall cases correctly, versus 332 native: a descriptive \RowGain{} percentage-point difference with 95\% interval [\RowLo{}, \RowHi{}]. ARC remains 235/913 and corrections remain 256/256. The result does not acquire an extra registered capability claim after evaluation. It demonstrates a useful diagnostic output change in this fixed setting, not a general weight-programming solution.
+
+The final program is applied to the model before the vocabulary rows are extracted for scoring. Its hidden readouts are bit-identical to native across all final tasks, while an independent FP64 probability reconstruction differs from the recorded FP32 route by less than $8.1\times10^{-7}$ with no near-tie ambiguities. The observed gain therefore belongs to the output edit, not a newly improved latent representation or a substitute symbolic answer parser.
+
+Development diagnostics support a bias-like explanation. On 128 selection recall cases, the same literal coefficients as a direct logit bias score 81, compared with 77 after actual BF16 row editing and 65 native. The row program's actual-versus-intended shift RMSE is about 0.049 on those features; rounding can attenuate small edits. A uniform-target fitted correction reaches 72/128 without gold labels in fitting. These are development-only observations, not additional held-out wins or evidence that authored coefficients are superior to ordinary calibration.
+
+\subsection{Which Decisions Improve, and Which Regress?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/class-shifts.pdf}
+\caption{Descriptive recall accuracy by true color for the unchanged model, fitted readout and literal rows. Improvements concentrate on red and yellow, while blue and green regress. The body is unchanged for both output interventions; this redistribution is compatible with output-prior rebalancing, not a whole-model memory improvement.}
+\label{fig:classes}
+\end{figure}
+
+Figure~\ref{fig:classes} exposes a material limitation of the aggregate result. The original model predicts blue or green on 542 of 640 recall cases, despite only 297 true blue/green answers. The fitted readout increases red correct answers from 36 to 75 and yellow from 57 to 123, while blue falls from 101 to 96 and green from 138 to 115. The literal program is more conservative: it repairs 52 native errors and forgets 18, yielding a smaller net gain. Neither preserves every existing correct decision.
+
+This pattern is consistent with class-prior rebalancing. It does not isolate every learned feature used by the fitted head, whose latent coordinates remain opaque. The structured row formula is traceable at the level of four named class coefficients, a calibration-mean direction and rounding behavior. That local traceability is narrower than neuron-level or whole-transformer interpretability.
+
+\subsection{Are Responses Selective to the Right Facts?}
+\input{tables/behavior.tex}
+A fixed diagnostic takes the first 16 final recall and 16 correction cases, creates a current-fact color change and a nuisance change, and runs each of five frozen conditions on all three variants. This gives 96 inferences per condition. Recall nuisance edits change a different person's binding; correction nuisance edits change the queried person's obsolete binding. Expected labels follow the literal assignments, and errors count as failures.
+
+The fitted readout increases joint original/relevant recall correctness from 6/16 to 12/16, but reduces nuisance prediction invariance from 12/16 to 10/16. Literal rows reach 9/16 and 11/16 respectively. On corrections, the fitted and literal variants are invariant to all 16 stale-binding changes, versus 15/16 native. The result is mixed: better response to a current fact does not imply universal resistance to nuisance facts.
+
+These originals comprise eight contrast pairs per task, and their variants are correlated. Recall perturbations may duplicate colors, extending outside the original bijective generator. We report counts without a new significance or general interpretability claim. Input-fact interventions test behavior; they do not identify an internal circuit or prove that a representation is transparent.
+
+\section{Discussion and Future Research}
+\subsection{Choose an Edit Locus with an Observable Contract}
+The most useful locus in this study is the decision interface. Its output classes are known, its mapping can be inspected, and the body can be held fixed. That makes it possible to attribute an observed change to a decoder rather than infer improved memory from accuracy alone. The literal program has especially few authored coefficients, but its 2048-dimensional calibration mean is still data-dependent, and the dense fitted readout is still learned.
+
+Internal recurrence is harder to interpret because each repeated layer consumes states produced at a different physical depth. Damping and projection scaling reduce some failures relative to naive repetition, but the trained block's original behavior is not an ODE accuracy target or a guaranteed fixed-point computation. Our negative results constrain these tested windows and steps. They do not refute all anchored loops, trained recurrence or the published methods on their original architectures.
+
+\subsection{Limits of Scope and Attribution}
+Only one checkpoint and a small set of task families are studied. The public task is science multiple choice, not a general sequential decision benchmark. Synthetic names and grammar are shared across splits. The output head is calibrated for a four-color interface and cannot establish gains on arbitrary choices. The fitted and loop arms are not composed into a single validated system.
+
+Search budgets also differ across method families: twenty initial internal recipes versus four supervised-readout settings and fixed diagnostic controls. The experiment evaluates selected artifacts, not the sample efficiency of competing optimization algorithms. Only one random and one shuffle seed are used. No matched human-versus-LLM authoring experiment identifies a benefit from the author's model identity.
+
+The source-LSQ CPU reference scores 224/913 ARC, 298/640 recall and 239/256 corrections under the common choice readout, but arithmetic/backend differences limit causal comparison. Captured-state diagnostics and instrumented timings do not establish service latency, throughput, exact FLOPs or physical memory traffic.
+
+\subsection{Next Discriminating Tests}
+A useful next study would freeze the four-coefficient row program as a primary hypothesis and confirm it on new entities, paraphrases and class distributions, with matched coefficient controls. This would distinguish reusable output correction from a known-template prior adjustment. Further testing should vary label budgets and control seeds, and evaluate calibration or utility-sensitive losses alongside accuracy and per-item retention.
+
+For loops, a separate campaign should evaluate anchor or state-alignment mechanisms with a fixed original-model reference and explicit noncollapse and fact-preservation criteria. Any combined loop-plus-readout system needs its own held-out evaluation.
+
+\section{Conclusion}
+Gradient-free changes have different meanings depending on where they act. In this OPEN-1B study, a small supervised closed-form readout improves held-out synthetic decisions and passes its registered comparison, while literal existing-row edits provide a smaller descriptive gain. Neither selected internal-loop conversion improves the original model on ARC or satisfies its primary criterion. State refinement can repair naive-loop failures without surpassing the unlooped baseline. The defensible result is a task-specific readout improvement with visible regressions and mixed behavioral selectivity, not a demonstrated improvement in internal memory, broad reasoning or whole-model interpretability.
+
+\clearpage
+\onecolumn
+\appendix
+\section{Complete Statistical and Reproduction Record}
+\input{tables/formal.tex}
+\input{tables/color-counts.tex}
+Table~\ref{tab:formal} reports all mandatory bootstrap components. A passing bootstrap interval alone is insufficient when a conjunction also requires pair-loss and feasibility guards. The literal-row result remains descriptive; unused formal slots do not provide a post hoc route to promotion.
+
+The original campaign ran on November 29, 2026, and this reader-facing rewrite was prepared on November 30. The completed artifact archive retains candidate construction, data/evaluator versions, exact source and output hashes, every charged outcome, and all negative results. The source checkpoint is pinned to commit \texttt{f478f330f171dc5fa30bb772e48c1b9e7507ddc2}; checkpoint and report hashes are in the companion provenance rather than repeated in the argument.
+
+Independent CPU checking recomputed raw scores, intervals, gates, serialized-head probabilities, row construction and source lineage. It found no arithmetic mismatches. This is an independent checking code path, not an independent full-model benchmark rerun. Actual exports include residual graph recipes, scaled-matrix overlays, a fitted sidecar and original-row replacements. Fresh model reloads reproduced pre-export probabilities exactly on eleven case pairs: three each for residual, physical and row adapters and two for the color-only fitted readout. One example per supported task is not exhaustive functional equivalence or a generation benchmark.
+
+The companion evidence ledger maps claims to reports; generated figures and tables retain their source hashes and generators. The earlier audit-oriented report is preserved unchanged. LaTeX, BibTeX, vector figures, readable HTML and a compiled, rendered PDF form the manuscript package. No authorship or affiliation is inferred from the style reference, and preparation does not authorize external publication.
+
+\clearpage
+\twocolumn
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

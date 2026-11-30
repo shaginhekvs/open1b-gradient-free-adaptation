@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "conditions": 5,
+  "records_checked": 480,
+  "no_errors": true,
+  "facts_targets_reconstructed_independently": true,
+  "all_prompt_and_token_hashes_match_reconstructed_variants": true,
+  "original_predictions_match_final_archive": true,
+  "maximum_original_probability_differences": {
+    "native": {
+      "memory": 0.0,
+      "updates": 0.0
+    },
+    "residual": {
+      "memory": 0.0,
+      "updates": 0.0
+    },
+    "physical": {
+      "memory": 0.0,
+      "updates": 0.0
+    },
+    "head": {
+      "memory": 0.0,
+      "updates": 0.0
+    },
+    "color_row_control": {
+      "memory": 0.0,
+      "updates": 0.0
+    }
+  },
+  "recomputed": {
+    "native": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.75,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.75,
+        "relevant_correct_switch": 0.375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 0.9375
+        },
+        "irrelevant_prediction_invariance": 0.9375,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "residual": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.625,
+          "relevant": 0.6875,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.75,
+        "relevant_correct_switch": 0.375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "physical": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.875,
+          "irrelevant": 0.5
+        },
+        "irrelevant_prediction_invariance": 0.4375,
+        "relevant_correct_switch": 0.4375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 0.9375
+        },
+        "irrelevant_prediction_invariance": 0.9375,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "head": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.75,
+          "relevant": 1.0,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.625,
+        "relevant_correct_switch": 0.75,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "color_row_control": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.9375,
+          "irrelevant": 0.5
+        },
+        "irrelevant_prediction_invariance": 0.6875,
+        "relevant_correct_switch": 0.5625,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    }
+  },
+  "scope": "CPU arithmetic/input reconstruction only; no modelrerun;16originalcases/task comprise8counterfactualpairs, variants arecorrelated, no inferentialintervalorformalinterpretabilityclaim",
+  "interpretation": "H02 improves recallcorrectswitch6/16to12/16 but worsensother-factpredictioninvariance12/16to10/16. Updatestalenuisance15/16to16/16. Mixedbehavioralresult, notunqualifiedinterpretabilityimprovement. Recallcyclingmakesduplicatecolorsoutsideoriginalbijectivegenerator.",
+  "source_hashes": {
+    "research/residual-open1b/trials/R058/observations/native.jsonl": "f56a883190d562d40876e0a8a91d56737e83bebfc664a31274380acdc2cf42d1",
+    "research/residual-open1b/trials/R058/observations/residual.jsonl": "c887f5911311a653aad77b6de2f28a9fc99fab760751c99d562b54957a85980d",
+    "research/residual-open1b/trials/R058/observations/physical.jsonl": "4fc9f4224dc3c297e7f9a9db34115adfe22487bb86cba2a569154c0a4d4fac0a",
+    "research/residual-open1b/trials/R058/observations/head.jsonl": "27d6acb33ec3a87293f41df7e3541c3fbed391d6844a25f3ab3616112754ad30",
+    "research/residual-open1b/trials/R058/observations/color_row_control.jsonl": "e9a31154ec17ae660bc68d05e214997a782a86ee965ae8cd90682faa28f03788",
+    "research/residual-open1b/intervention-results.json": "fe471a2344306454941a3e2c06ef4a39795c16cfe03c3e1127139cb30153a224"
+  },
+  "generator_sha256": "1903d113e2890444a0c3c43cf1d5f8d4540856f3678ed79d07c021289fafd05b"
+}

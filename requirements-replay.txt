@@ -1,0 +1,13 @@
+# Recorded environment; MLX replay requires an Apple Silicon Mac with Metal.
+mlx==0.32.4
+mlx-lm==0.32.2
+numpy==2.5.4
+scipy==1.18.1
+transformers==5.23.0
+torch==2.15.0
+tokenizers==0.23.3
+safetensors==0.8.0
+pyarrow==26.0.1
+matplotlib==3.11.2
+Jinja2==3.1.6
+datasets==5.2.0

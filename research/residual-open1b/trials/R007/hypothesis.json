@@ -1,0 +1,13 @@
+{
+  "id": "R007",
+  "hypothesis": "Same-token numericalupstreamBF16andLSQPyTorchreference vsoldnative andsource-equivalentMLX; shortandSWA-boundaryprobes",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "Strictweight/sourcehashes andsameIDs; finaltokenlogitsKL<.01andrelativeL2<.05onallprobes andtop1agreement>=2of3; failingpathnotacceptedwithoutnewdiagnostic",
+  "max_probe_seconds": 1800
+}

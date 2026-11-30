@@ -1,0 +1,20 @@
+{
+  "id": "R033",
+  "hypothesis": "Targeted no-gradient semantic head H01",
+  "stage": "development",
+  "parents": [
+    "R004",
+    "R011"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "calibrationlabelsfitonly; selectionranking; nofinaldatafit; separatefromliteralweights",
+  "head_spec": {
+    "id": "H01",
+    "lambda": 0.001,
+    "alpha": 0.25
+  }
+}

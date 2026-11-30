@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "data": "synthetic only; no realfitfeatures/tasklabels/finaldata accessed",
+  "model_calls": 0,
+  "checks": [
+    "dual-ridge normal-equation residual<1e-10",
+    "centeredfouroutputweights",
+    "alpha0 exactchoice-orderprobabilityandtieidentity",
+    "zeroW exactchoice-orderidentity",
+    "float32save/load valueandapplyoutputidentity",
+    "2048Dfeaturecachetransportandsemanticgold/optionmapping",
+    "developmentguard/selectorfallback"
+  ],
+  "known_gap_confirmed": "cached() accepts files without nativeartifact/evaluator metadata; caller needs sourcecachefreeze/validation",
+  "head_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+  "runner_sha256": "d73b2321829c0ac7532b226050935dc3dfc4118db19acd588299280753a5e1cf"
+}

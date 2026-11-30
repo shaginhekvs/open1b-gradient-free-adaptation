@@ -1,0 +1,48 @@
+{
+  "wq": {
+    "different_elements": 0,
+    "elements": 4194304,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "xq": {
+    "different_elements": 0,
+    "elements": 65536,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "product": {
+    "different_elements": 0,
+    "elements": 65536,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "y": {
+    "different_elements": 0,
+    "elements": 65536,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "embedding_norm": {
+    "different_elements": 0,
+    "elements": 65536,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "x": {
+    "different_elements": 0,
+    "elements": 65536,
+    "max_abs_diff": 0.0,
+    "relative_l2": 0.0
+  },
+  "toy_round": [
+    0.0,
+    2.0,
+    2.0,
+    -0.0,
+    -2.0,
+    -2.0
+  ],
+  "source_xscale": 0.12450787425041199,
+  "mlx_xscale": 0.12450787425041199
+}

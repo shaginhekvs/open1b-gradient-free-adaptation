@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "pages": 9,
+  "all_final_pages_visually_inspected": true,
+  "method": "All nine rendered pages inspected individually; updated architecture page re-rendered and reinspected; other eight final page images were pixel-identical to inspected versions",
+  "figure_notes": "Architecture labels fit boxes; no arrow/text overlap; recall interval and class-regression plots readable; table and bibliography layouts legible",
+  "HTML_browser_visual": "Not completed: browser access host is unavailable. Structural checks and embedded vector/math checks passed.",
+  "rendered_page_sha256": {
+    "page-01.png": "3270497c2cf1546de1db6b0d39ed6be1d129ce25c7fa2059d2d59dcc9f288d97",
+    "page-02.png": "6d1c01c960af31ee5b5182795b9263cabb8f1de4a7a4ec34d812cd0ae4fde936",
+    "page-03.png": "fd25de389d759731e941aa34904b7f0df9ab605d407b01cfbba02ca4be7e9503",
+    "page-04.png": "0f896964b71b9fa9cae26b7c5a685f7b5a10074bc83612e2534ef0e0a64ced5f",
+    "page-05.png": "95f745c655b8b2832a88f14af275247186ef89523eececc5e1884f98f082973a",
+    "page-06.png": "ec8a991e871a05a30d9a8315eabfaa1a08f939d41fb2642dd74723a3ee4459ea",
+    "page-07.png": "0fc7b9724083dab65cb9d6aeb81ec2dcfe7abdbe087c63f4cd4013ed9c3cc017",
+    "page-08.png": "619afdff77b0a25deed85f753213b9da76a6c8829bd405c321de37648883b4b5",
+    "page-09.png": "daa53f8f991248bebbe8d6b281db721e0b87f3dda33970c9ef924f86c7f3b68e"
+  }
+}

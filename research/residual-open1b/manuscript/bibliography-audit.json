@@ -1,0 +1,9 @@
+{
+  "basis": "Existing primary-source verifications recorded29Nov2026, preserved without inventing publication metadata",
+  "sources": [
+    "research/residual-open1b/paper/references.json",
+    "research/residual-open1b/paper/references-supplement.json"
+  ],
+  "new_comparative_results": false,
+  "structural_reference": "Sirius used for manuscript workflow, not cited as ML scientific evidence"
+}

@@ -1,0 +1,491 @@
+{
+  "scope": "CPU tokenization only; old exposed calibration visible inputs; no newfinalcases or model calls",
+  "crafted": [
+    {
+      "text": "'A\\n\\nB'",
+      "current": [
+        38,
+        204,
+        204,
+        39
+      ],
+      "original": [
+        38,
+        204,
+        204,
+        39
+      ],
+      "original_sentinel_stripped": null,
+      "match_direct": true,
+      "match_sentinel": false
+    },
+    {
+      "text": "'A\\n\\n'",
+      "current": [
+        38,
+        204,
+        204
+      ],
+      "original": [
+        38,
+        408
+      ],
+      "original_sentinel_stripped": [
+        38,
+        204,
+        204
+      ],
+      "match_direct": false,
+      "match_sentinel": true
+    },
+    {
+      "text": "'\\n\\n'",
+      "current": [
+        204,
+        204
+      ],
+      "original": [
+        408
+      ],
+      "original_sentinel_stripped": [
+        204,
+        204
+      ],
+      "match_direct": false,
+      "match_sentinel": true
+    },
+    {
+      "text": "'\\n\\nB'",
+      "current": [
+        204,
+        204,
+        39
+      ],
+      "original": [
+        204,
+        204,
+        39
+      ],
+      "original_sentinel_stripped": null,
+      "match_direct": true,
+      "match_sentinel": false
+    },
+    {
+      "text": "'A\\n\\n B'",
+      "current": [
+        38,
+        204,
+        204,
+        427
+      ],
+      "original": [
+        38,
+        408,
+        427
+      ],
+      "original_sentinel_stripped": [
+        38,
+        408,
+        427
+      ],
+      "match_direct": false,
+      "match_sentinel": false
+    },
+    {
+      "text": "'A\\n\\n\\nB'",
+      "current": [
+        38,
+        204,
+        204,
+        204,
+        39
+      ],
+      "original": [
+        38,
+        408,
+        204,
+        39
+      ],
+      "original_sentinel_stripped": null,
+      "match_direct": false,
+      "match_sentinel": false
+    },
+    {
+      "text": "'A\\n\\n\\n\\nB'",
+      "current": [
+        38,
+        204,
+        204,
+        204,
+        204,
+        39
+      ],
+      "original": [
+        38,
+        2225,
+        204,
+        39
+      ],
+      "original_sentinel_stripped": null,
+      "match_direct": false,
+      "match_sentinel": false
+    },
+    {
+      "text": "'A\\nB'",
+      "current": [
+        38,
+        204,
+        39
+      ],
+      "original": [
+        38,
+        204,
+        39
+      ],
+      "original_sentinel_stripped": null,
+      "match_direct": true,
+      "match_sentinel": false
+    }
+  ],
+  "old_calibration_prompt_checks": [
+    {
+      "id": "arc:train:MDSA_2007_4_35",
+      "task": "arc",
+      "tokens_current": 80,
+      "tokens_reference": 80,
+      "same": true
+    },
+    {
+      "id": "arc:train:NYSEDREGENTS_2009_8_29",
+      "task": "arc",
+      "tokens_current": 49,
+      "tokens_reference": 49,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_407023",
+      "task": "arc",
+      "tokens_current": 84,
+      "tokens_reference": 84,
+      "same": true
+    },
+    {
+      "id": "arc:train:NYSEDREGENTS_2011_8_43",
+      "task": "arc",
+      "tokens_current": 80,
+      "tokens_reference": 80,
+      "same": true
+    },
+    {
+      "id": "arc:train:NCEOGA_2013_5_10",
+      "task": "arc",
+      "tokens_current": 127,
+      "tokens_reference": 127,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_410136",
+      "task": "arc",
+      "tokens_current": 94,
+      "tokens_reference": 94,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_SC_405724",
+      "task": "arc",
+      "tokens_current": 61,
+      "tokens_reference": 61,
+      "same": true
+    },
+    {
+      "id": "arc:train:MCAS_2005_9_19",
+      "task": "arc",
+      "tokens_current": 124,
+      "tokens_reference": 124,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7081270",
+      "task": "arc",
+      "tokens_current": 125,
+      "tokens_reference": 125,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7133700",
+      "task": "arc",
+      "tokens_current": 83,
+      "tokens_reference": 83,
+      "same": true
+    },
+    {
+      "id": "arc:train:ACTAAP_2008_7_2",
+      "task": "arc",
+      "tokens_current": 50,
+      "tokens_reference": 50,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_SC_400064",
+      "task": "arc",
+      "tokens_current": 61,
+      "tokens_reference": 61,
+      "same": true
+    },
+    {
+      "id": "arc:train:MDSA_2011_8_10",
+      "task": "arc",
+      "tokens_current": 81,
+      "tokens_reference": 81,
+      "same": true
+    },
+    {
+      "id": "arc:train:MCAS_2006_9_20",
+      "task": "arc",
+      "tokens_current": 91,
+      "tokens_reference": 91,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_401790",
+      "task": "arc",
+      "tokens_current": 68,
+      "tokens_reference": 68,
+      "same": true
+    },
+    {
+      "id": "arc:train:NYSEDREGENTS_2006_8_6",
+      "task": "arc",
+      "tokens_current": 61,
+      "tokens_reference": 61,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7085243",
+      "task": "arc",
+      "tokens_current": 54,
+      "tokens_reference": 54,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7267680",
+      "task": "arc",
+      "tokens_current": 92,
+      "tokens_reference": 92,
+      "same": true
+    },
+    {
+      "id": "arc:train:ACTAAP_2007_7_8",
+      "task": "arc",
+      "tokens_current": 97,
+      "tokens_reference": 97,
+      "same": true
+    },
+    {
+      "id": "arc:train:MCAS_2000_4_17",
+      "task": "arc",
+      "tokens_current": 51,
+      "tokens_reference": 51,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7041860",
+      "task": "arc",
+      "tokens_current": 81,
+      "tokens_reference": 81,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_7142713",
+      "task": "arc",
+      "tokens_current": 65,
+      "tokens_reference": 65,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_412527",
+      "task": "arc",
+      "tokens_current": 95,
+      "tokens_reference": 95,
+      "same": true
+    },
+    {
+      "id": "arc:train:Mercury_SC_400986",
+      "task": "arc",
+      "tokens_current": 83,
+      "tokens_reference": 83,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:0:0",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:0:1",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:1:0",
+      "task": "memory",
+      "tokens_current": 127,
+      "tokens_reference": 127,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:1:1",
+      "task": "memory",
+      "tokens_current": 127,
+      "tokens_reference": 127,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:2:0",
+      "task": "memory",
+      "tokens_current": 245,
+      "tokens_reference": 245,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:2:1",
+      "task": "memory",
+      "tokens_current": 245,
+      "tokens_reference": 245,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:3:0",
+      "task": "memory",
+      "tokens_current": 420,
+      "tokens_reference": 420,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:3:1",
+      "task": "memory",
+      "tokens_current": 420,
+      "tokens_reference": 420,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:4:0",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:4:1",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:5:0",
+      "task": "memory",
+      "tokens_current": 127,
+      "tokens_reference": 127,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:5:1",
+      "task": "memory",
+      "tokens_current": 127,
+      "tokens_reference": 127,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:6:0",
+      "task": "memory",
+      "tokens_current": 239,
+      "tokens_reference": 239,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:6:1",
+      "task": "memory",
+      "tokens_current": 239,
+      "tokens_reference": 239,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:7:0",
+      "task": "memory",
+      "tokens_current": 416,
+      "tokens_reference": 416,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:7:1",
+      "task": "memory",
+      "tokens_current": 416,
+      "tokens_reference": 416,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:8:0",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:8:1",
+      "task": "memory",
+      "tokens_current": 69,
+      "tokens_reference": 69,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:9:0",
+      "task": "memory",
+      "tokens_current": 128,
+      "tokens_reference": 128,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:9:1",
+      "task": "memory",
+      "tokens_current": 128,
+      "tokens_reference": 128,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:10:0",
+      "task": "memory",
+      "tokens_current": 241,
+      "tokens_reference": 241,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:10:1",
+      "task": "memory",
+      "tokens_current": 241,
+      "tokens_reference": 241,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:11:0",
+      "task": "memory",
+      "tokens_current": 417,
+      "tokens_reference": 417,
+      "same": true
+    },
+    {
+      "id": "memory:calibration:11:1",
+      "task": "memory",
+      "tokens_current": 417,
+      "tokens_reference": 417,
+      "same": true
+    }
+  ],
+  "matching_reference_sentinel_or_direct": 48,
+  "source_tokenizer_sha256": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+  "local_tokenizer_sha256": "645fe0be2e5b2b0524ef3afd98388fdc47aa4e09a56bc8132c33f43e92147a7e"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "head",
+  "artifact": {
+    "id": "H02",
+    "lambda": 0.001,
+    "alpha": 0.75
+  },
+  "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R034/head-weight.npy",
+  "alpha": 0.75,
+  "kind": "head",
+  "development_eligible": true,
+  "trial": "R053"
+}

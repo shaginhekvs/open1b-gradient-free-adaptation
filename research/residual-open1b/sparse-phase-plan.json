@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "status": "frozen_before_sparse_row_scores",
+  "program": "sparse-row-proposal.json",
+  "separate_artifacts": [
+    "color_only",
+    "arc_letter_only"
+  ],
+  "global_row_semantics": "A-D existing rows change in every input using this model, including non-four-option cases. E+ rows unchanged. No casefiltering/gating.",
+  "bias_controls": "Exactly same literal b and aliases, direct logit shift with no hidden projection; calibration+selection only; descriptive mechanism control, no new formal claim",
+  "selection": "Keep at most1 residual primary; at most1 direct-weight primary from L01-L20 physical_step+letter-only row program under same selection accuracy/NI/rank policy; at most1 secondary chosen among H01-H04 and color-only using existing head selection. Uniformtarget diagnostic not contender.",
+  "secondary_comparators": "Existing head_random and head_shuffle mandatory regardless secondarywinner, matched only if fittedheadwins. No matched-row randomized causality claim.",
+  "no_final_adaptation": true
+}

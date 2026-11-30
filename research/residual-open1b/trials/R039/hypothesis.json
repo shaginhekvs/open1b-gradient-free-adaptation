@@ -1,0 +1,16 @@
+{
+  "id": "R039",
+  "hypothesis": "Diagnose semantic colour-prior calibration on native CALIBRATION outputs only; GPT-authored literal rank-one correction design",
+  "stage": "development",
+  "parents": [
+    "R004",
+    "R011",
+    "R034"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "No selection/final rows toauthor; no newgradientfit; prospective coefficients andmethodfrozenbeforeevaluation"
+}

@@ -1,0 +1,9 @@
+{
+  "observation": "Uniform-target no-label calibration improves selection recall65 to72/128, below supervisedH02 87/128; provisional mechanismcontrol",
+  "suspected_cause": "Some outputprior correction contributes",
+  "alternative_explanations": [
+    "feature-conditioned numerical calibration",
+    "selection noise"
+  ],
+  "next_test": "Frozen final H02 against random/shuffled reference controls"
+}

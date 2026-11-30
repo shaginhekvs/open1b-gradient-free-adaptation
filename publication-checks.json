@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "git_scientific_files_hashed": 1146,
+  "archive_files_hashed": 180,
+  "accuracy_cells_recomputed": 33,
+  "prediction_rows_checked": 18969,
+  "credential_pattern_scan_matches": 0,
+  "oversize_git_files": 0,
+  "new_model_inference": false,
+  "limitations": [
+    "Credential scan is pattern-based, not proof of absence.",
+    "Accuracy verification does not repeat inference or independently recompute paired uncertainty."
+  ]
+}

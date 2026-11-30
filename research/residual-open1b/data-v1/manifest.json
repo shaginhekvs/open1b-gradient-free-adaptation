@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "evaluator_version": "residual-v1_readoutv2fixed",
+  "arc": {
+    "repo": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "subset": "ARC-Challenge",
+    "license": "CC-BY-SA4.0",
+    "samples": {
+      "calibration": {
+        "source_split": "train",
+        "source_rows": 1119,
+        "n": 48,
+        "seed": 2026112901,
+        "excluded_while_sampling": 0,
+        "source_sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb"
+      },
+      "selection": {
+        "source_split": "validation",
+        "source_rows": 299,
+        "n": 96,
+        "seed": 2026112902,
+        "excluded_while_sampling": 17,
+        "source_sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+      },
+      "final": {
+        "source_split": "test",
+        "source_rows": 1172,
+        "n": 512,
+        "seed": 2026112903,
+        "excluded_while_sampling": 148,
+        "source_sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+      }
+    },
+    "selection_ids_location": "private/arc-selected-ids.json; notprovidedtoproposer",
+    "scope": "publicscienceMCQ; no pretrainingcontaminationguarantee"
+  },
+  "memory": {
+    "provenance": "newsynthetic pairedcolourassignment",
+    "entity_pool": [
+      "Ada",
+      "Ben",
+      "Cora",
+      "Drew",
+      "Eli",
+      "Faye",
+      "Gina",
+      "Hugo",
+      "Iris",
+      "Jack",
+      "Lena",
+      "Maya"
+    ],
+    "entity_sampling": "4distinct names from12 perpair;expanded beforemeasurements toensurefreshness",
+    "samples": {
+      "calibration": {
+        "n": 64,
+        "groups": 32,
+        "seed": 2026112911,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      },
+      "selection": {
+        "n": 128,
+        "groups": 64,
+        "seed": 2026112912,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      },
+      "final": {
+        "n": 320,
+        "groups": 160,
+        "seed": 2026112913,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      }
+    },
+    "pairmeaning": "queried binding swap changes correctanswer"
+  },
+  "updates": {
+    "provenance": "newsynthetic pairedlatecorrections",
+    "entity_pool": [
+      "Ada",
+      "Ben",
+      "Cora",
+      "Drew",
+      "Eli",
+      "Faye",
+      "Gina",
+      "Hugo",
+      "Iris",
+      "Jack",
+      "Lena",
+      "Maya"
+    ],
+    "entity_sampling": "4distinct names from12 perpair;expanded beforemeasurements toensurefreshness",
+    "samples": {
+      "calibration": {
+        "n": 32,
+        "groups": 16,
+        "seed": 2026112931,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      },
+      "selection": {
+        "n": 64,
+        "groups": 32,
+        "seed": 2026112932,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      },
+      "final": {
+        "n": 64,
+        "groups": 32,
+        "seed": 2026112933,
+        "rejected_duplicate_pairs": 0,
+        "distractor_sentences": [
+          0,
+          8,
+          24,
+          48
+        ]
+      }
+    },
+    "pairmeaning": "sameinitialassignments, twodifferentlatercorrections change correctanswer"
+  },
+  "old_exposure_scan": {
+    "jsonl_files": 325,
+    "arc_ids": 648,
+    "prompt_hashes": 575,
+    "paths_sha256": "a995c63f889edd7c06ece0b5fc9f3cd81d43a9a6ab2005cd9f230a1aa9894376"
+  },
+  "model_visible_fields": [
+    "id",
+    "prompt",
+    "options"
+  ],
+  "evaluator_only": [
+    "gold",
+    "group",
+    "source_id",
+    "member",
+    "query_name",
+    "distractor_sentences"
+  ],
+  "final_boundary": "finalrows/labels withheldfromproposalworkers; rootownsfinalscoring",
+  "files": {
+    "arc/calibration.evaluator.jsonl": {
+      "sha256": "be1c3c76b8d5b1b5d401318d6b82377feefa960901bd0bbbc814d1d84f9e5372",
+      "rows": 48
+    },
+    "arc/calibration.visible.jsonl": {
+      "sha256": "33e91c41e4ff8e0570a9a845576bdcbb1784f4c4345fe4459d1d8280f6b37cb3",
+      "rows": 48
+    },
+    "arc/final.evaluator.jsonl": {
+      "sha256": "1efde259e0d42caf9e8c95cbb2c0631dde24b0da232e1a48f1880cc475ca0bdd",
+      "rows": 512
+    },
+    "arc/final.visible.jsonl": {
+      "sha256": "c8b4507e8a2cc611e8fc69d1ee883790bed31deb293ef41997dc5952c6113094",
+      "rows": 512
+    },
+    "arc/selection.evaluator.jsonl": {
+      "sha256": "b02d332b7c37d84e767311468dab80837212d5d7ba1e6121a58266633273a0de",
+      "rows": 96
+    },
+    "arc/selection.visible.jsonl": {
+      "sha256": "878ee0493c1c0e054a7b33b266cafb22b17683a0ae790055e46f4b71990658f0",
+      "rows": 96
+    },
+    "memory/calibration.evaluator.jsonl": {
+      "sha256": "47be0dda71896f9e97f3e5aa2346ccd674b3a75f790ee76cc151862d816f2744",
+      "rows": 64
+    },
+    "memory/calibration.visible.jsonl": {
+      "sha256": "cbf9a9d435e870385897e78e38954478fdf1728447f19783274b695c786aa724",
+      "rows": 64
+    },
+    "memory/final.evaluator.jsonl": {
+      "sha256": "ab4ae6dfcc434c6c01fe01f1d972d4634d99d6a974f30448ed896b463198468f",
+      "rows": 320
+    },
+    "memory/final.visible.jsonl": {
+      "sha256": "d7d04992f2b6a54897a4e04f80efa236175c14549590940b1341474253e0e3a3",
+      "rows": 320
+    },
+    "memory/selection.evaluator.jsonl": {
+      "sha256": "5a167ff20370969bb871df7db015cd4bbdc965c6a028d560af25d20be075f1a9",
+      "rows": 128
+    },
+    "memory/selection.visible.jsonl": {
+      "sha256": "d4aac887610ad0c9aa9d56f47474547674bdc9ac2b2a26e552f06abcfa82f3ab",
+      "rows": 128
+    },
+    "updates/calibration.evaluator.jsonl": {
+      "sha256": "c6c163ca82f6df4042c77939e62e1cd49bb5d7df7e21dc8b9ad19fd8a2475077",
+      "rows": 32
+    },
+    "updates/calibration.visible.jsonl": {
+      "sha256": "44d8a7c81427fc155b62f89de2b16a69fddd10f436d2ba6ff629c90ff7bc07ce",
+      "rows": 32
+    },
+    "updates/final.evaluator.jsonl": {
+      "sha256": "35f007124c4b37513280a35ab6792b6e4467fc17d8fd007dd048ea3035609394",
+      "rows": 64
+    },
+    "updates/final.visible.jsonl": {
+      "sha256": "c44a5306519e385a462ebe174cf9541dd948cfc5c4e95ec4b24f5e2be1b5ab09",
+      "rows": 64
+    },
+    "updates/selection.evaluator.jsonl": {
+      "sha256": "a0aec1b404dede84a5c176d648c131b0d458ccd483c5cc4face4e3756037cbdc",
+      "rows": 64
+    },
+    "updates/selection.visible.jsonl": {
+      "sha256": "0bc56a3796470f2d14f7207b11af80bdae36b01d48a1c157cdd4314d0c60fe7f",
+      "rows": 64
+    }
+  },
+  "isolation_checks": {
+    "unique_ids": 1328,
+    "unique_prompt_hashes": 1328,
+    "exact_old_prompt_overlap": 0,
+    "exact_within_new_prompt_overlap": 0,
+    "arc_old_id_overlap": 0,
+    "counts": {
+      "arc/calibration": 48,
+      "arc/selection": 96,
+      "arc/final": 512,
+      "memory/calibration": 64,
+      "memory/selection": 128,
+      "memory/final": 320,
+      "updates/calibration": 32,
+      "updates/selection": 64,
+      "updates/final": 64
+    },
+    "scope": "exactprompt/ID isolation, notsemanticindependence orpretrainingisolation"
+  }
+}

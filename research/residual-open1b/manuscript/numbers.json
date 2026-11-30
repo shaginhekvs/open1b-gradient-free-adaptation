@@ -1,0 +1,12 @@
+{
+  "NativeRecall": 51.87500000000001,
+  "HeadRecall": 63.90625,
+  "RowRecall": 57.1875,
+  "HeadGain": 12.03125,
+  "HeadLo": 8.125,
+  "HeadHi": 15.937499999999998,
+  "RowGain": 5.3125,
+  "RowLo": 2.96875,
+  "RowHi": 7.656250000000001,
+  "OddsMultiplier": 1.9738777322304475
+}

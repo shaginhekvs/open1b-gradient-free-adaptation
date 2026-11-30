@@ -1,0 +1,9 @@
+{
+  "observation": "Fixed descriptive intervention diagnostic complete; no candidate adaptation",
+  "suspected_cause": null,
+  "alternative_explanations": [
+    "Small fixed sample",
+    "Counterfactuals differ from bijective generator"
+  ],
+  "next_test": null
+}

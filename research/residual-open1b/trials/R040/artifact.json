@@ -1,0 +1,13 @@
+{
+  "id": "head_uniform",
+  "kind": "uniform_target_label_free_fit",
+  "lambda": 0.001,
+  "alpha": 0.75,
+  "matched_setting": "H02",
+  "target_probabilities": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ]
+}

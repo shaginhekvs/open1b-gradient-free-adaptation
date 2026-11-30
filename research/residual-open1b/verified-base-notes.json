@@ -1,0 +1,74 @@
+{
+  "trial": "R006",
+  "status": "implementationonly; notnumericallyvalidated",
+  "implementation": "residual_open1b/verified_base.py",
+  "sha256": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+  "upstream_source_hashes": {
+    "modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+    "configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+    "config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863",
+    "tokenization_open1b.py": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+    "tokenizer.json": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+    "tokenizer_config.json": "f759b8a50c5cc049a68252650b7432319c6f15cd9deaed0de3f6e0cd79185572",
+    "chat_template.jinja": "9f03587c5edf98d543c12ac7a88de475ee839f8c23da61a31685831365313d16"
+  },
+  "api": {
+    "load_verified": "load_verified(quantized_forward=True,path=SOURCE_PATH,cache_quantized_weights=False)->(SourceCausalLM,officialassetsAutoTokenizer)",
+    "clear_quant_cache": "Clears optional external per-linear int8 weight grids; mandatory after arbitrary in-placeelementassignment",
+    "model": "m.model.body andm.lm_head; m.model.layers contain .self_attn.o_proj and.mlp.down_proj; m.model.embed_tokens combines lookupwithruntimeembeddingnorm",
+    "masks": "body.make_masks(h)->(fullBool[T,T],slidingBool[T,T]); coordinator mustwiregenericresidualadaptertouseit",
+    "native_forward": "m(tokens,cache=None) full logits; m.model(tokens,cache=None) full normalizedhidden",
+    "cache": "NoKVcache; anynonNonecache rejected"
+  },
+  "semantic_matches": {
+    "rmsnorm": "FP32 x\u00b2mean+eps,rsqrt,multiply; caststreamdtype BEFORE gain multiply",
+    "embedding": "Original unbaked lookup plus runtimelearnedembeddingRMSNorm exactlyonce",
+    "rope": "F32 absolutepositions/arangeinversefreq, interleavedpairs, F32cos/sinmixedproducts theninterleavedBF16output",
+    "masks": "causal AND exactwindow AND floor(key/32)>=floor(query/32)-(window/32-1); plain512 windowalone isnotused",
+    "attention": "Q/KsourcegainfreeRMS, explicitrepeat_interleaveKVvia mx.repeat, MLXfastSDPA backend",
+    "mlp": "Original fusedgate_up linearthenchunk, BF16roundedSiLUthenmultiplyup; originaldownmatrixalias",
+    "lsq": "Allruntimeweights/scalescastBF16; abslearnedperchannelscaleF32clamp1e-12; Wqround(clampW/s), Xqclamp(roundX/xscale); dynamicglobalactivationamaxclamp1e-12/127; F32GEMM anddequantproduct; caststreamdtype",
+    "head": "OriginaluntiedBF16fullprecisionhead, noLSQ",
+    "source_master": "mx.loadoriginalsafetensors, pop+cast+eval onetensorattime, rejectunconsumedkeys; noconvertedcheckpointwritten",
+    "quantized_false": "Sourceinactivelearnedscalesaredeletedwithoutmaterialization; directmasterBF16GEMMs; sourceTrueconsumesall340expectedkeys",
+    "positions": "Everyprefill/virtualpassuses0..T-1; nooffsetorKVmutation"
+  },
+  "optional_quant_cache": {
+    "default": "False untilrootR007cacheparitycheck; caller canenableTruewithoutcodechanges",
+    "format": "exactroundedweightgridstoredint8outsideNNmodule, castF32onGEMMuse; noextraquantization",
+    "identitychecks": "Everylinearcall checks current.weight and.weight_scale with is; wholearrayassignment invalidates",
+    "weakrefs": "Cachesremovedwhenlinearownerfreed; clear_quant_cacheexplicitcleanupavailable",
+    "inplace_limit": "arrayelementassignment maypreserveidentity; mustclearcache; parentphysicaleditswholearrayassign",
+    "parameter_integrity": "No cachearrayisregisteredNNparameter; learnedscaleandweightattributesremainactualsourceparameters"
+  },
+  "tokenizer": {
+    "assets": "exactpinnedtokenizer.json/config/template; no BPEmerge removed",
+    "loader": "installedAutoTokenizer trust_remote_code=False,local_files_only=True; no downloadedPythonexecuted",
+    "healing": "remoteOpen1BTokenizerFast subclassnotexecuted; rootexplicitformatter reproducesauditedsourcehealing",
+    "newline_diagnosis": "ParentactualcodepointtestfoundrealLFs andzeroliteralbackslashn; earlierliteral-escapeobservationwasdisplaymisreading, notactualassetbug"
+  },
+  "remaining_parity_tests": [
+    "Compare componentRMSgainrounding,RoPE,maskedgequeries511/512/543, fusedMLP vs reviewedtorchsource",
+    "Check mx.round usesPyTorchtie-to-evenexamples -2.5,-1.5,-0.5,0.5,1.5,2.5",
+    "LoadmasterwithquantizedFalse/True andassertsourcekeycounts/rawtensorhashownership",
+    "Compare sourceTorch andMLX logitsshortprefixes inbothforwardmodes; recordbackenddifferences, notbitwiseauditclaim",
+    "Enableint8gridcache onlyaftercachedvsuncached logitparity; testweight+scale wholearrayassignment invalidates",
+    "Verify residualK1 usingbody.make_masks exactsourceparityincluding>512tokens",
+    "Verify officialassetapply_chat_template render+normativehealedencode boundary, outsideverifiedcore"
+  ],
+  "limitations": [
+    "IndependentMLXsourceimplementation requiresR007numericalparity; noexecutionperformedhere",
+    "fastSDPAandGEMM backenddifferences preventassumingcrossframeworkbitidentity",
+    "SourceHFportitself isnottrainingkernelbit-exactreplay",
+    "No paddedbatching,positionoffset,KVcache, orincrementaldecodesupported",
+    "Componentandendtoendcorrectness notestablishedbysyntaxcompile"
+  ],
+  "checks": {
+    "py_compile": "passed",
+    "ASTparse": "passed",
+    "MLX_import_or_execution": false,
+    "Torch_import_or_execution": false,
+    "newfinaldata_accessed": false,
+    "ledger_modified": false
+  }
+}

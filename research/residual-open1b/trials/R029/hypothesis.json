@@ -1,0 +1,45 @@
+{
+  "id": "R029",
+  "hypothesis": "Frozen literal recipe L17",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L17",
+    "mode": "physical_step",
+    "start": 10,
+    "end": 14,
+    "passes": 2,
+    "gain": 1.0,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "Literal half-scaling of physical output projections may produce useful distinct recurrent dynamics.",
+    "mechanism": "Set each window O/down matrix to original*0.5 and repeat the four physical layers twice; within-layer attention/MLP conditioning differs from whole-block blending.",
+    "counterexample": "The MLP sees the attention-updated state under altered scaling, so physical half-steps need not preserve useful block behavior.",
+    "parent": "L01",
+    "factorchanged": "mode_residual_to_physical_step",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 28,
+    "literal_matrix_scale": 0.5,
+    "edited_matrix_paths": [
+      "model.layers.10.self_attn.o_proj.weight",
+      "model.layers.10.mlp.down_proj.weight",
+      "model.layers.11.self_attn.o_proj.weight",
+      "model.layers.11.mlp.down_proj.weight",
+      "model.layers.12.self_attn.o_proj.weight",
+      "model.layers.12.mlp.down_proj.weight",
+      "model.layers.13.self_attn.o_proj.weight",
+      "model.layers.13.mlp.down_proj.weight"
+    ]
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

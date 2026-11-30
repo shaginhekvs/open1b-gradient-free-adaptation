@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-29T17:04:30.559943+00:00",
+  "status": "implemented_and_synthetic_CPU_checks_passed_no_task_fit",
+  "implementation": "residual_open1b/head.py",
+  "api": {
+    "fit": "fit(features[N,2048], baseline_p_semantic[N,4], gold_semantic[N], lambda_) -> (W[2048,4], metadata)",
+    "apply": "apply(features[N,2048], p_semantic[N,4], W[2048,4], alpha) -> probabilities[N,4]",
+    "options": "FROZEN_OPTIONS: H01 lambda=.001 alpha=.25; H02 .001/.75; H03 .01/.25; H04 .01/.75"
+  },
+  "probability_transport": "center4(log(p)) equals centered baseline logits for positive p. Fit clips p to at least 1e-9, then centers log(p), and uses the frozen smoothed logq residual target. Application does not clip p, adds the centered correction to log(p), then softmaxes.",
+  "identity": "alpha=0 returns the original baseline ndarray before reading features or W. W=0 also returns that ndarray before features or log/softmax. Dtype, exact probabilities and ties are preserved.",
+  "numerics": "Float64 NumPy CPU only; unit per-row L2 normalization with 1e-12 norm floor; no bias or learned normalization; dual ridge XX.T+N*lambda*I; Cholesky two-solves, with np.linalg.solve of the identical system on Cholesky failure. Center each feature row across the four W output columns.",
+  "fit_metadata": "JSON-safe method/solver/objective and SHA256 of normalized features, original float64 baseline probabilities, integer gold labels and fitted weights. Hashes are created only when the caller supplies permitted fit rows; they are not cached task contents.",
+  "authorship": "The literal algorithm and fixed options were authored by the configured worker. Matrix entries returned by fit are numerical estimates; no LLM-authored-entry claim.",
+  "scope": "Secondary synthetic memory/late-update arm only; no ARC or global-reasoning claim.",
+  "parent_reported_campaign_update": {
+    "source": "Root implementation task message; not independently audited by this authorblind worker.",
+    "baseline_choice": "baseline-choice-v2: source-supported BF16False accepted numerically; default LSQ failed cross-backend gate and is excluded.",
+    "calibration": {
+      "memory": 64,
+      "late_updates": 32,
+      "total": 96
+    },
+    "selection": {
+      "memory": 128,
+      "late_updates": 64,
+      "total": 192
+    },
+    "sealed_final": {
+      "memory": 640,
+      "late_updates": 64,
+      "total": 704
+    },
+    "final_change": "Root reports expansion from memory320 to memory640 before measurement. Original authored design is preserved; runtime code hardcodes no split sizes."
+  },
+  "boundaries": [
+    "No task rows, labels, metrics, calibration cache or final data were read.",
+    "No MLX/Torch imports or model/inference/GPU calls.",
+    "No optimizer, gradient updates or task numerical fitting performed by this worker.",
+    "Synthetic random-array ridge fits were executed solely as CPU implementation checks, not capability measurements.",
+    "Root must reserve a campaign trial before real-data fitting and owns split validation, evaluation, selection and ledger/state."
+  ],
+  "checks": [
+    "regularized_normal_equations_and_centered_outputs",
+    "alpha_zero_and_W_zero_exact_dtype_object_and_ties_identity",
+    "per_row_positive_feature_scale_invariance",
+    "semantic_permutation_equivariance",
+    "finite_fit_probability_floor_and_unclipped_inference_support",
+    "fallback_preserves_identical_regularized_system",
+    "zero_features_have_no_bias_or_learned_mean",
+    "invalid_inputs_rejected",
+    "four_options_unchanged_from_frozen_design"
+  ],
+  "preserved_original_inputs": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/task-head-fit-design.json",
+      "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/weight-proposals.provenance.json",
+      "sha256": "3d06212d8d24de44baa9efb761dcf058e9e914e2d6e21788081773648309637a"
+    }
+  ]
+}

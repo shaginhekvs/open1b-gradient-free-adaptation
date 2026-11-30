@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "trial": "R039",
+  "created_at_utc": "2026-11-29T18:07:17.573548+00:00",
+  "status": "frozen_design_only_no_execution_or_scores",
+  "configured_model_id": "gpt-6.1-sol",
+  "model_identity_source": "Parent orchestration routing configuration statement.",
+  "independent_backend_attestation": false,
+  "read_inputs_for_this_construction": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/calibration-packet-v2.json",
+      "sha256": "5e759e163ff65ba74421387cd5417a7f434c50de4dee3de4e5877e46d5a3c0cd"
+    }
+  ],
+  "packet_referenced_sources_followed": false,
+  "external_sources_accessed": false,
+  "unread_conceptual_reference_supplied_by_parent": "https://proceedings.mlr.press/v139/zhao21c.html",
+  "coefficient_selection": "One manual one-shot centered coefficient vector per family, total eight literal scalars, using only packet output-prior summaries. No optimizer, numerical fitting, candidate search, model calls, correctness labels or measured selection/final score.",
+  "label_boundary": "Labels did not enter parameter construction. Subsequent root-owned validation uses labels; this is not a label-free whole-campaign claim.",
+  "access_boundaries": {
+    "source_paths_directories": false,
+    "task_data_or_cache": false,
+    "gold_labels": false,
+    "selection_or_final_metrics": false,
+    "head_results": false,
+    "other_campaign_outcomes_for_this_construction": false,
+    "raw_mean_arrays": false,
+    "original_weight_arrays": false,
+    "token_alias_arrays": false
+  },
+  "executed": {
+    "static_literal_constraint_checks": true,
+    "model_or_inference_calls": false,
+    "optimizer_or_numeric_fitting": false,
+    "gpu": false,
+    "weight_edit": false,
+    "sourcecode_or_core_edit": false,
+    "ledger_or_state_edit": false
+  },
+  "static_checks": {
+    "exactly_one_program": true,
+    "exactly_eight_coefficients": true,
+    "color_decimal_sum_zero": true,
+    "arc_letter_decimal_sum_zero": true,
+    "max_abs_at_most_2": true
+  },
+  "mechanical_entries_not_individually_authored": true,
+  "proposal": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/sparse-row-proposal.json",
+    "sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f"
+  },
+  "budget_and_accounting": "R039 was durably reserved by root according to the task message. Root owns accounting and completion; this worker has not read or modified the ledger.",
+  "telemetry": "No independent backend identity, token or dollar usage telemetry is available. No paid provisioning.",
+  "limits": [
+    "Unmeasured proposal; no performance gain claim.",
+    "Original feature means and aliases are supplied and validated by root, not inspected here.",
+    "Only original raw means may be used; previous unit-L2 sidecar direction is excluded.",
+    "Never revise these coefficients after first scoring."
+  ]
+}

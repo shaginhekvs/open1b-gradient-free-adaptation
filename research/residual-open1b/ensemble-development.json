@@ -1,0 +1,92 @@
+{
+  "artifact": {
+    "id": "B01_ensemble",
+    "mode": "native",
+    "start": 10,
+    "end": 14,
+    "passes": 1,
+    "gain": 1.0
+  },
+  "results": {
+    "arc": {
+      "calibration": {
+        "n": 48,
+        "correct": 14,
+        "accuracy": 0.2916666666666667,
+        "pair_accuracy": 0.2916666666666667,
+        "groups": 48,
+        "unanswered": 0,
+        "log_loss": 1.382826330467908,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 9.567142503568903,
+        "token_layer_applications": 190752
+      },
+      "selection": {
+        "n": 96,
+        "correct": 27,
+        "accuracy": 0.28125,
+        "pair_accuracy": 0.28125,
+        "groups": 96,
+        "unanswered": 0,
+        "log_loss": 1.367477254273816,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 18.864614780060947,
+        "token_layer_applications": 378144
+      }
+    },
+    "memory": {
+      "calibration": {
+        "n": 64,
+        "correct": 28,
+        "accuracy": 0.4375,
+        "pair_accuracy": 0.1875,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 1.1417050515211002,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 26.76935462304391,
+        "token_layer_applications": 657696
+      },
+      "selection": {
+        "n": 128,
+        "correct": 68,
+        "accuracy": 0.53125,
+        "pair_accuracy": 0.265625,
+        "groups": 64,
+        "unanswered": 0,
+        "log_loss": 1.0551725613878222,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 56.02498380106408,
+        "token_layer_applications": 1313088
+      }
+    },
+    "updates": {
+      "calibration": {
+        "n": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 16,
+        "unanswered": 0,
+        "log_loss": 0.2185257918223072,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 21.807577044470236,
+        "token_layer_applications": 358944
+      },
+      "selection": {
+        "n": 64,
+        "correct": 64,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 0.22271160554365646,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 29.872382250032388,
+        "token_layer_applications": 717120
+      }
+    }
+  },
+  "trial": "R012",
+  "ensemble": true
+}

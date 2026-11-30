@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "residual": {
+      "exact_fresh_reload": true,
+      "tested_case_pairs": 3,
+      "max_probability_difference": 0.0,
+      "adapter_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/residual"
+    },
+    "physical": {
+      "exact_fresh_reload": true,
+      "tested_case_pairs": 3,
+      "max_probability_difference": 0.0,
+      "adapter_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/physical"
+    },
+    "head": {
+      "exact_fresh_reload": true,
+      "tested_case_pairs": 2,
+      "max_probability_difference": 0.0,
+      "adapter_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/head"
+    },
+    "color_row_control": {
+      "exact_fresh_reload": true,
+      "tested_case_pairs": 3,
+      "max_probability_difference": 0.0,
+      "adapter_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/color_row_control"
+    }
+  },
+  "total_case_pairs": 11,
+  "source": "artifact-verification.json"
+}

@@ -1,0 +1,10 @@
+{
+  "manifest": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v3/manifest.json",
+  "updates_final": {
+    "n": 256,
+    "min_tokens": 88,
+    "max_tokens": 443
+  },
+  "amendment": "data-v3-amendment.json",
+  "scope": "premeasurementpowerandmetadataamendment; no scores"
+}

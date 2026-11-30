@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.env
+.env.*
+*.safetensors
+*.safetensors.part
+*.states.npz
+*.aux
+*.log
+*.out
+*.blg
+.DS_Store

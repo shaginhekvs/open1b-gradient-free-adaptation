@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "created_at": "2026-11-29T19:35:10.265654+00:00",
+  "scope": "Independent numerical/prose verification of abstract, nine claims, HTML tables, diagnostic scope, and evidence lineage; raw benchmark arithmetic previously audited independently; no model rerun or claim promotion.",
+  "scientific_blockers": [],
+  "checks": {
+    "heldout_table_exact_counts_and_rounding": 33,
+    "gate_table_registered_three_only": true,
+    "formal_component_table_exact_rounding": 10,
+    "retention_table_exact": true,
+    "raw_color_subgroup_reconciliation": 16,
+    "color_subgroup_table_exact": 12,
+    "loop_diagnostic_table_exact": 4,
+    "manifest_inputs_current": 23,
+    "manifest_outputs_current": 5,
+    "nine_claim_statuses_and_evidence_hashes_preserved": true,
+    "local_links_resolve": true,
+    "resource_snapshot_60_complete_within_6h_exact": true,
+    "formal_success_is_secondary_supervised_readout_only": true,
+    "nonleaderboard_ARC_scope_explicit": true,
+    "sparse_rows_descriptive_not_formal_despite_positive_interval": true,
+    "mixed_behavior_not_general_interpretability_claim": true,
+    "unchanged_body_no_storage_improvement_claim": true,
+    "96_supervised_labels_8192_fitted_entries_distinguished_from_four_literal_coefficients": true,
+    "independent_arithmetic_provenance_audit_not_independent_model_rerun": true,
+    "replay_11_cases_scope_and_no_general_generation_equivalence_claim": true
+  },
+  "registered_claims": {
+    "primary_residual": false,
+    "primary_direct_weight": false,
+    "secondary_memory": true,
+    "maximum_claims": 3,
+    "other_claims": "descriptive/exploratory or artifact/provenance, not additional capability tests"
+  },
+  "notes": [
+    "Final resource accounting checked against resources.json at this audit snapshot; completion metadata does not change scientific outcomes.",
+    "Figure values originate from the same audited aggregate table; PNG visual inspection performed by writer/coordinator, not this CPU-only reviewer. HTML browser-rendered inspection unavailable and disclosed.",
+    "No independent verification of the remote backend identity or replication of external related-work results is claimed.",
+    "The phrase No tested primary capability gain was established is interpreted with its explicit one-checkpoint/selected-candidate scope; the abstract already uses Neither selected looping candidate.",
+    "Final document wording was reviewed for no promotion of exploratory findings and no independent full-model rerun claim."
+  ],
+  "reviewed_hashes": {
+    "index.html": "d0e237497a316949a7574b363079640ab5acb7feb7cbbd996bd179a665cfa5aa",
+    "claims.json": "e47e085db136d1c55d01bc95bca652ae3c0630bcef4e4654139afbf24aae90fc",
+    "evidence-packet.json": "13e43270abe033fce34cb170e804304edf025fe942cb2769351f090328ea8497",
+    "manifest.json": "d640d1fc2e8ad3a3c53995605cc5ed79a766c20db4a0f19fac6d77793f96bc66",
+    "independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c"
+  },
+  "R060_status": "Coordinator reports complete; reviewer did not mutate ledger"
+}

@@ -1,0 +1,25 @@
+{
+  "artifact": {
+    "id": "scaled_single_pass",
+    "mode": "physical_step",
+    "start": 8,
+    "end": 12,
+    "passes": 1,
+    "gain": 0.5,
+    "step_weights": [
+      1.0
+    ]
+  },
+  "task": "updates",
+  "split": "final",
+  "n": 256,
+  "ensemble": false,
+  "wall_seconds": 69.20156229194254,
+  "source_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+  "evaluator_version": "residual-v1_readoutv2fixed_officialhealing",
+  "cache_mode": "none",
+  "aliases": "fixedstablebare/spacedletterARC orcolourwordmemory masses; previousreadoutv2family",
+  "labels_in_input": false,
+  "states_scope": "lastmiddle-state token acrosscases; readout is normalizedlasttoken; ensemble features from firstprompt only",
+  "timing_scope": "instrumentedforward+headreadout+physicaleditreset; NumPyfeaturecopy/storageexcluded; not service latency or FLOPexact"
+}

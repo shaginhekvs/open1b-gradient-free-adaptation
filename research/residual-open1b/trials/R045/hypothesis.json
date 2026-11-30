@@ -1,0 +1,14 @@
+{
+  "id": "R045",
+  "hypothesis": "Admit exact original CPU LSQ default control against saved fixed-token hidden references",
+  "stage": "confirmation",
+  "parents": [
+    "R007"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "three exact hidden references; no benchmarklabels; max900sec"
+}

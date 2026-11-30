@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "data": "synthetic only; no realfitfeatures/tasklabels/finaldata accessed",
+  "model_calls": 0,
+  "checks": [
+    "dual-ridge normal-equation residual<1e-10",
+    "centeredfouroutputweights",
+    "alpha0 exactchoice-orderprobabilityandtieidentity",
+    "zeroW exactchoice-orderidentity",
+    "float32save/load valueandapplyoutputidentity",
+    "2048Dfeaturecachetransportandsemanticgold/optionmapping",
+    "developmentguard/selectorfallback",
+    "native/nonensemble/evaluator provenanceguards",
+    "headphase hashdriftrejects",
+    "labelsFalsecachetransport doesnotreadgold"
+  ],
+  "provenance_guard_status": "currentpatchrejects mismatchednative/nonensemble/evaluator provenance andphasehashdrift; actualfreezecontents remainrootowned",
+  "head_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+  "runner_sha256": "36889228767cea4b523b4bde54ddd5164c0007118d92b935fbe76593694836dd"
+}

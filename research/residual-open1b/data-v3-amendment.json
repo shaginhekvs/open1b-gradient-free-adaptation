@@ -1,0 +1,59 @@
+{
+  "trial": "R010",
+  "premeasurement": true,
+  "no_taskmetrics_used": true,
+  "active_data_path": "data-v3",
+  "counts": {
+    "arc/calibration": 48,
+    "arc/selection": 96,
+    "arc/final": 913,
+    "memory/calibration": 64,
+    "memory/selection": 128,
+    "memory/final": 640,
+    "updates/calibration": 32,
+    "updates/selection": 64,
+    "updates/final": 256
+  },
+  "unchanged_file_hashes": {
+    "arc/calibration.evaluator.jsonl": "be1c3c76b8d5b1b5d401318d6b82377feefa960901bd0bbbc814d1d84f9e5372",
+    "arc/calibration.visible.jsonl": "33e91c41e4ff8e0570a9a845576bdcbb1784f4c4345fe4459d1d8280f6b37cb3",
+    "arc/final.evaluator.jsonl": "76a4fb06d93ff3857cbe5b7e25d3957c63445efaa843c7f8cc55c9d10437bb51",
+    "arc/final.visible.jsonl": "d2969d2de62a8e56c6e5adf5e520e3fc75d2af842bcad27b374628b61222d05c",
+    "arc/selection.evaluator.jsonl": "b02d332b7c37d84e767311468dab80837212d5d7ba1e6121a58266633273a0de",
+    "arc/selection.visible.jsonl": "878ee0493c1c0e054a7b33b266cafb22b17683a0ae790055e46f4b71990658f0",
+    "memory/calibration.evaluator.jsonl": "47be0dda71896f9e97f3e5aa2346ccd674b3a75f790ee76cc151862d816f2744",
+    "memory/calibration.visible.jsonl": "cbf9a9d435e870385897e78e38954478fdf1728447f19783274b695c786aa724",
+    "memory/final.evaluator.jsonl": "7019f9a036d56e40be442634944352b6e08a220343215d2c8e1ee8fef13600e0",
+    "memory/final.visible.jsonl": "305d1a5d49709d4764dd72c9138989b569f406bf7a914a7503507e852f8687fc",
+    "memory/selection.evaluator.jsonl": "5a167ff20370969bb871df7db015cd4bbdc965c6a028d560af25d20be075f1a9",
+    "memory/selection.visible.jsonl": "d4aac887610ad0c9aa9d56f47474547674bdc9ac2b2a26e552f06abcfa82f3ab",
+    "updates/calibration.evaluator.jsonl": "c6c163ca82f6df4042c77939e62e1cd49bb5d7df7e21dc8b9ad19fd8a2475077",
+    "updates/calibration.visible.jsonl": "44d8a7c81427fc155b62f89de2b16a69fddd10f436d2ba6ff629c90ff7bc07ce",
+    "updates/selection.evaluator.jsonl": "a0aec1b404dede84a5c176d648c131b0d458ccd483c5cc4face4e3756037cbdc",
+    "updates/selection.visible.jsonl": "0bc56a3796470f2d14f7207b11af80bdae36b01d48a1c157cdd4314d0c60fe7f"
+  },
+  "updates_final_previous64_preserved_exactprefix": true,
+  "new_updates_final_groups": 128,
+  "checks": {
+    "unique_ids": 2241,
+    "unique_prompt_hashes": 2241,
+    "exact_old_prompt_overlap": 0,
+    "exact_within_new_prompt_overlap": 0,
+    "arc_old_id_overlap": 0,
+    "counts": {
+      "arc/calibration": 48,
+      "arc/selection": 96,
+      "arc/final": 913,
+      "memory/calibration": 64,
+      "memory/selection": 128,
+      "memory/final": 640,
+      "updates/calibration": 32,
+      "updates/selection": 64,
+      "updates/final": 256
+    },
+    "scope": "exactprompt/ID isolation, notsemanticindependence orpretrainingisolation"
+  },
+  "manifest_sha256": "92d17d1cca66de00fd5944cc274564c5af106503f4731998496623f0bb71252d",
+  "data_py_sha256": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13",
+  "reason": "increaseupdateNIprecisionbeforetaskmeasurements; notoutcomebased"
+}

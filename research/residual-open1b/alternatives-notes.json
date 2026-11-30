@@ -1,0 +1,160 @@
+{
+  "status": "designonly; no proposalsmeasuredortrialsallocated",
+  "budget_context": "ExistingR002/R006sourceanalysis; rootmayadmit2-4newtrials onlyafterstagnationunder60cap",
+  "source": {
+    "title": "Training-Free Looped Transformers",
+    "version": "arXiv:2605.23872v1",
+    "url": "https://arxiv.org/html/2605.23872v1",
+    "method_locations": [
+      "Sec2.3 Eq10,Eq13-16 andAlgorithm3",
+      "AppendixB.2",
+      "AppendixE.2/E.3",
+      "AppendixG.5",
+      "AppendixP"
+    ],
+    "source_summary": "Equation16 blends the original window output with its fractional Euler endpoint. Layer-mode applies each layer repeatedly before advancing. Polynomial blends are tabulated without a complete operator definition. PrintedAlgorithm3 hasK-1updates, conflicting withEquation16. Fixed-recipe language conflicts withAppendixP per-cell search. Reported gains are unreplicated here.",
+    "quotation_words": 0,
+    "pdf_url": "https://arxiv.org/pdf/2605.23872v1"
+  },
+  "current_implementation_review": {
+    "module": "residual_open1b/model.py",
+    "sha256": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+    "baseline": "load_verified(quantized_forward=False,cache_quantized_weights=False)",
+    "mask": "body.make_masks preferred; source exact blockalignedmaskused",
+    "physical_reset": "all24layers tracked, nonphysicalrecipes restoreoriginalarrays; movingwindow cannotleaveoldprojectionsscaled",
+    "gain1_K1": "Defaultresidual/physicalrecipeexactuneditedbodywhen captureFalse; manualcaptureTrueusesembeddingnorm+exactmask+layers+finalnorm once",
+    "captures": "exactKpostupdate windowstates, anchorseparate; no extraanchorentry",
+    "review_execution": "staticonly; previousrootnumericalK1/resetchecksnotrerun"
+  },
+  "definitions": {
+    "B": "composedhalfopenwindowL_end-1 o ... o L_start",
+    "R": "B-I",
+    "F_K": "I+R/K",
+    "E_K": "F_K composedKtimes",
+    "current": "E_K(x0); currentlyonlyblockmode, nofinalanchorblend"
+  },
+  "alternatives": [
+    {
+      "id": "A1_block_anchor_eq16",
+      "priority": 1,
+      "precise_formula": "y=beta*B(x0)+(1-beta)*E_K(x0); K=2,beta=1/2 first; optionalK=3,beta=1/2",
+      "implementation_cost": "Kwindowevaluations: computeB(x0)once, saveasanchorandreuseasfirstEulerproposal; continueK-1Eulersubsteps; finalFP32blendcastBF16",
+      "difference_from_current": "CurrentEulerisbeta=0; beta=.5keepsoriginaltrainedendpointinmixture",
+      "data_free_parameters": {
+        "K": 2,
+        "beta": 0.5,
+        "window": "samepreregistered4layerwindoworrootdevelopmentselectedparentwindow; nofinalfeedback"
+      },
+      "invariants": [
+        "K=1 yieldsB exactly foranybeta",
+        "beta=0 yieldscurrentE_K exactly",
+        "beta=1 originalB identitycontrolnoteligiblecapabilitygain",
+        "No originalweightmatriceschanged; graphchangeonly",
+        "Pureblendandsubstepsnooptimizer orlabelsfit"
+      ],
+      "mechanistic_hypothesis": "Originalendpointanchor maylimit harmfulrepresentationdrift whileallowingpartialrefinement. Itcanalsodiluteanybenefitorjustrestorebaseline; noqualityguarantee.",
+      "counterexample": "IfEuleralreadywrongdirection,convexanchorcanonlyattenuateerror; willnotnecessarilyrepairbasewronganswers.",
+      "source": "Eq16+AppendixB.2, notliteralprintedAlgorithm3",
+      "required_checks": [
+        "Exactbeta0/currentandbeta1/nativeparitywithinBF16operationorder",
+        "Reusefirstproposalwithoutaddingunreportedwindowcall",
+        "Comparecaselevelgains/lossesvsnativeandEuler, notjustnorms"
+      ]
+    },
+    {
+      "id": "A2_layerwise_K2",
+      "priority": 2,
+      "precise_formula": "For i=start..end-1, setu0=currentstate; repeat j=0,1: u_(j+1)=u_j+(L_i(u_j)-u_j)/2; passu2tonextlayer",
+      "optional_anchor_variant": "At eachlayerretainv=L_i(u0), outputbeta*v+(1-beta)*u2, beta=.5; reusevfirstproposal",
+      "implementation_cost": "Eachwindowlayercalledtwice; same24+Wnominal layerworkasblockEulerK2",
+      "difference_from_current": "BlockEulerrecomputesalllayersbeforeeachsubstep; layerEulercompletesbothstepsforeachlayerbeforeadvancing. Nonlinearoperatorsdonotcommute.",
+      "data_free_parameters": {
+        "K": 2,
+        "beta": 0.0,
+        "window": "sameasA1",
+        "optional_beta": 0.5
+      },
+      "mechanistic_hypothesis": "Localrefinementcouldavoidapplyingcomposedblockresidualoffmanifold; denseOPEN1BhasnoMoEroutingreasonforautomaticadvantage.",
+      "counterexample": "Within-layerstatesmaystillbedistribution-shifted; extraattentiondoesnotguaranteeusefulnewreasoning.",
+      "source": "Sec2.2/Sec2.3, AppendixE.3;K2chosenbeforeoutcomes",
+      "required_checks": [
+        "K1fullwindowidenticalbaseline",
+        "PhysicalO/downscalingisNOTthesameasthisL_iresidualformula: MLPseesdifferentpostattentioninput",
+        "Clearcapturesemantics: couldcaptureeachlayerendpointnotKglobalpasses; evaluatorstatecountmustbedocumented",
+        "Do notexpandK>=3merelybecauseoneK2screenwins"
+      ]
+    },
+    {
+      "id": "A3_defined_polynomial_rawtrajectory",
+      "priority": 3,
+      "precise_formula": "u0=x0; u1=B(u0); u2=B(u1); y=.25*u0+.5*u1+.25*u2",
+      "implementation_cost": "2windowevaluations; retain3states; same24+WnominalworkasK2Euler",
+      "difference_from_current": "MixesrawBtrajectory; E_2(x0)=F_2(F_2(x0))evaluatesBatanintermediatemixture. ForaffineB,theseareequal; nonlinearBcanseparatethem.",
+      "data_free_parameters": {
+        "raw_B_calls": 2,
+        "weights": [
+          0.25,
+          0.5,
+          0.25
+        ]
+      },
+      "mechanistic_hypothesis": "Conservativeconvexpolynomialcanexposenonlineardifferencebetweeninterleavedrefinementandtrajectoryaveraging. Sumweights1andsum(i*wi)=1preservefirst-orderresidualbudgetforB=I+R.",
+      "source_attribution_limit": "Thisisexplicitlyourspecifiedcandidate, motivatedbyAppendixE.2; paperdoesnotdefinewhichstatesitspoly_blendweightsmultiply, so DONOTcallitexactpublishedpoly_blendreproduction.",
+      "counterexample": "B\u00b2maybeamplifyingoroffmanifold; averagingrawstatescancancelusefulfeatures; sourcepolysweepdoesnotestablishsuperiority.",
+      "required_checks": [
+        "AffineBtoyidentityE2versuspolynomialinCPUfloat64",
+        "B=Iidentitycontrol",
+        "FP32weightedblendcastonce;nominalworkcount2calls",
+        "Noextrachoiceofweightsafterfinalfeedback"
+      ]
+    }
+  ],
+  "algorithm3_ambiguity": {
+    "as_printed": "anchor=B(x0); z=x0; K-1times z=F_K(z); y=beta*anchor+(1-beta)*z",
+    "equation16": "anchor=B(x0); z=F_K^K(x0); y=beta*anchor+(1-beta)*z",
+    "why_different": "WithB(x)=x+c, printedversion returnsx+[beta+(1-beta)*(K-1)/K]*c, whileEq16returnsx+c;K2beta.5gives.75cversusc.",
+    "decision": "UseEq16asexplicitnormativeformulaifA1admitted; documentoff-by-oneambiguity. LiteralAlg3wouldbeaseparatecandidate, nothiddenfix.",
+    "optional_cheapest_check": "CPUaffineB(x)=x+c,K2,beta.5isolatesoff-by-onewithoutGPUortaskdata",
+    "crossformat_confirmation": "PDFtextp5 Algorithm3 line5 also saysK-1; PDFp6 Eq16 statesF^K. ThisisnotonlyHTMLextraction. NoPDFimagevisualinspectionclaimed."
+  },
+  "smallest_followup_design": {
+    "2_trials": [
+      "A1blockanchorK2beta.5",
+      "A2layerwiseK2beta0"
+    ],
+    "3_trials": [
+      "A1blockanchorK2beta.5",
+      "A2layerwiseK2beta0",
+      "A2layerwiseK2beta.5"
+    ],
+    "4_trials": [
+      "A1blockanchorK2beta.5",
+      "A2layerwiseK2beta0",
+      "A2layerwiseK2beta.5",
+      "A3explicitpolynomialK2w.25/.5/.25"
+    ],
+    "window_rule": "Chooseonewindowbeforetheseoutcomesusingpapercenterbandorrootselectiononlyparent. AvoidCartesianwindowresweep.",
+    "promotion_rule": "Samefrozenprimaryaccuracy/recallguardandmultiplicitypolicy; newrawprotocolversionifcaptures/modesadded; no finalcasesused",
+    "diagnosis": "Recordtaskaccuracyandpairedflipgains/lossesasprimaryscreen. Norm/cosinerestorationnotpromotion. A1costmustreusefirstBcall.",
+    "negative_stop": "Ifnoneimprovesdevelopmentqualitybeyondnativewithguard,donotaddhigher-orderRK/Andersontrialsjustforcomplexity; preserveconfirmationreserve"
+  },
+  "nonclaims": [
+    "No newbenchmarkorcalibrationoutcomesread",
+    "No upstreambenchmarkwinsreplicated",
+    "No assumptionthatnumericalODEfidelitymeanslearnedmodelaccuracy",
+    "No hiddengradienttraining ornumericalfitinA1/A2/A3",
+    "No LSQmodeperformanceclaim; parentR008firstlinearexactresultweakensmydivisionhypothesis, fullLSQgateunchangedfailed"
+  ],
+  "preservation": {
+    "source_code_edited": false,
+    "GPU_calls": 0,
+    "trials_reserved": 0,
+    "ledger_changes": false
+  },
+  "implementation_notes": {
+    "A1_captures": "EitherretainK Eulerstatesplusseparatefinalblend orreplacefinalstatewithactualblendedwindowexitanddocument; do notsilentlycallmixedcapturespureEulerdynamics. Evaluatorneedsactualwindowexitfornoncollapse/retentiondiagnostics.",
+    "A2_captures": "Layerwiseendpoints naturallycountwindowwidth, notK. Newmodeprotocolmustdeclaresnapshotcount; oldassumptionlenpasses==artifactpasses cannotcarrysilently.",
+    "K1_branch": "ReturnBdirectlyforEq16K1 toavoidneedlessrounding; do notrelyonBF16weightedblendofidenticalarraysbeingbitwiseidentity.",
+    "activation_count": "reuseB(x0)atfirstEulerstep; otherwiseanchorevaluationaddsoneextraBcallandinvalidatesmatchednominalcost."
+  }
+}

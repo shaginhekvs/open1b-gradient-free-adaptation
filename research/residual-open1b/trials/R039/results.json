@@ -1,0 +1,6 @@
+{
+  "proposal": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/sparse-row-proposal.json",
+  "proposal_sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+  "packet": "calibration-packet-v2.json",
+  "status": "one-shot configured GPT6.1 literal coefficients frozen; no outcome score"
+}

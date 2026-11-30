@@ -1,0 +1,13 @@
+{
+  "status": "prepared; finalmodeunrun",
+  "created_at": "2026-11-29T17:31:02.773953+00:00",
+  "script": "research/residual-open1b/scripts/independent_final_audit.py",
+  "sha256": "dcff8f5fdd64c82f2e4791987e55ef65b13c53370eb478587548f9259dfddd31",
+  "self_test": "passed synthetic only",
+  "actual_final_reads": false,
+  "model_calls": 0,
+  "ledger_changes": false,
+  "required_authorization": "root declaresfinalcomplete andreservesindependentconfirmationtrial before --authorize-final-read",
+  "strict_metadata_schema": "head .meta mustproveimmutablefreshnativefeatures; unknownschemafailsratherthansilentlyaccepted",
+  "version_handling": "knowncontractv2/data-v3/evaluatorofficialhealing/checkpointa0fb...; unknownversionscountsfail; unrecognizedartifactmodeswarnandcapturecountobservednotinferred"
+}

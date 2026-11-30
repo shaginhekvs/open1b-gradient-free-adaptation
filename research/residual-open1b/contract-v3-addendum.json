@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "kind": "prospective artifact-dimension addendum",
+  "status": "authoredbeforefirstsparse-rowfitnessmeasurement; rootratificationandphasefreeze required",
+  "created_at": "2026-11-29T18:11:58.106233+00:00",
+  "extends": "contract-v2.json",
+  "preserves": [
+    "Originalv2contract/coredevelopmentfreeze andallpriorrawresults",
+    "60totaltrials,6hourdeadline22:44:23UTC,noadditionalgradienttraining,no paidprovisioning",
+    "MAX3conjunctionclaims,alpha=.05/3 perclaim,central96.666667componentintervals,unusedalpha notrecycled",
+    "913ARC/640recall/256updatesfinaldata-v3, originalsourceBF16baseline andofficialhealedreadout",
+    "Allsuperiority/noninferiority/CP-loss/finite/inputdistinction/ensemble/nominalworkgates",
+    "Finalsealedness: no finalperformance hasinformedproposal/selection/controlconstruction"
+  ],
+  "adaptation_disclosure": "This amendment follows initial residual/physical-step andfittedhead development work. It prospectively adds an output-row edit locus beforeevaluating the newprogram. It is not partof the original premeasurementhypothesis and doesnotretroactivelypromote identity oroldcontrol recipes.",
+  "rationale": "Campaign question includes directweightprogramming withoutadditionalgradienttraining. R039 supplies a frozenliteral sparseprogram builtfromunlabeled nativecalibration priors/features, with a falsifiable fixedbias mechanismcontrol.",
+  "frozen_program": {
+    "proposal": "sparse-row-proposal.json",
+    "sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+    "program_id": "S01",
+    "coefficient_vectors": {
+      "color": [
+        0.19,
+        -0.31,
+        -0.25,
+        0.37
+      ],
+      "arc_letter": [
+        -0.02,
+        0.08,
+        -0.055,
+        -0.005
+      ]
+    },
+    "mean_direction": "Perfamily raw native calibrationfinaltokenmean, notunitnormalizedfeaturemean; exactpacketmean hashes required",
+    "weight_program": "PerstablealiasrowdeltaW=b_class*u/(u@u); addtooriginalF32row thenoneBF16cast; restoreoriginalrowsbetweenfamilies",
+    "parameter_construction_labels": "No correctnesslabels usedinR039 construction; subsequentrootfitness/selection useslabels",
+    "authorship_scope": "Eight classcoefficients/construction authored; actualthousandsofentries mechanicallycomputed fromcalibrationmean andoriginalrows; notindividuallyauthoredentries"
+  },
+  "primary_pools": {
+    "residual": {
+      "maximum_finalists": 1,
+      "candidates": "Existing frozen residualpool/refinements admittedbyv2; existingK>=2,gain>0constraintsunchanged"
+    },
+    "direct_weight": {
+      "maximum_finalists": 1,
+      "candidates": [
+        "Previouslyfrozenphysical_step recipes",
+        "R042 S01 ARC-letter-only actualrowprogram"
+      ],
+      "new_admission_rule": "Existingoutput-rowprogram mayhaveonepass ONLYwhen actualstoredoriginal lm_head rows differnontrivially afterBF16rounding; recordnonzeroentrycount,rowIDs,original/editedhashes andnonzeroFrobeniusdelta. Zero/identityrowprogram remainsineligible. No unregisteredcombinationwithresidualorcolourprogram.",
+      "global_semantics": "A-D rowedits applyglobally toallinputs, including3-/5-choiceARC questions; E+rowsunchanged. Evaluateentireunchanged913questionbenchmark, nofour-optionfilter orcaseconditionalweightgating.",
+      "conditional_locality": "Aliasfamilies mustbedisjoint. Sincebody andcolourrows unchanged, memory/updateconditionalcolourprobabilities shouldmatchnative exactly atfixedhiddenstates; verifythis oncal/selection. Thisdoesnotpreservefullvocabsoftmax orgenerationtrajectories."
+    }
+  },
+  "primary_selection": {
+    "guard": "Samev2 ARCselection>=native+1/96, recallselection>=native-.05, completefinitecal/selection; direct-weightcandidate alsohasnonzeroactualmatrixdelta",
+    "rank": "MaxequalmeanARC+recall, thenlowermeanloss, thenstableoriginalorder. Direct-weightpool stableorder: oldphysical_step declarationorder thenR042.",
+    "fallback": "Ifnopoolcandidateeligible, reportbestexploratoryfallbackwithclaimeligibilityfalse; neverforcepromotion",
+    "claim_gates": "Exactlyv2primaryconjunction againstnativeANDtwo-nativeensemble plusrecallNI+CP, finite/inputdistinction andnominalwork<=ensemble. Onepassdoesnot waiveanygate."
+  },
+  "secondary_pool": {
+    "maximum_finalists": 1,
+    "candidates": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "R041 S01 color-only actualrowprogram"
+    ],
+    "selection_guard": "memoryselection>=native+1/128 andupdatesselection>=native-.05, completefiniteobservations; rowcandidateactualnonzerostoredmatrixdelta",
+    "rank": "Equalmeanmemory+updates accuracy, thenlowermeanloss, stableorderH01,H02,H03,H04,R041",
+    "fallback": "Bestexploratoryfallback allowedbutclaimeligibilityfalse",
+    "claim_gates": "Unchangedv2secondary: memoryadjustedlower>0 againstnativeANDexistinghead_randomANDexistinghead_shuffle; updatesadjustedlower>-.05 ANDCPpairlossupper<.05vsnative; completefinite/inputdistinction/identityguards. Selectedmechanism determinesreportwording, notstatisticalthresholds.",
+    "control_interpretation": "Existinghead_random/head_shuffle arefixedperformance-referencecompetitors ifrowprogramwins; they arematchedcontrols onlyforthespecifiedfittedhead construction, notrandomizedrowprogramcausality. Do notclaimmatchedrandomrowediting superiority."
+  },
+  "fixed_development_controls": {
+    "R040": {
+      "method": "Uniform-targetH02 ridge control",
+      "lambda": 0.001,
+      "alpha": 0.75,
+      "fit": "Nativecalibrationfeatures/probabilities only; targetuniform4colours; no goldfit",
+      "purpose": "Distinguishlabel-supervisedsemantic fit fromlabel-freeprior correction underH02spec",
+      "contender": false,
+      "formal_claim": false
+    },
+    "R043": {
+      "method": "Color fixedbias control",
+      "coefficients": "ExactlyS01colorb; p_new proportionalp_native*exp(b) insemanticcolourorder; nohiddenprojection",
+      "purpose": "Comparebias-like calibration withraw-mean-directionrowconstruction",
+      "contender": false,
+      "formal_claim": false
+    },
+    "R044": {
+      "method": "ARC-letter fixedbias control",
+      "coefficients": "ExactlyS01A-Db; zeroextra coefficientforE+; sameconditionalansweraliaspolicy/allquestions",
+      "purpose": "Samecoefficient priorcorrection withoutfeatureprojection/physicalrowcast",
+      "contender": false,
+      "formal_claim": false
+    }
+  },
+  "mechanistic_interpretation": "Matchedfixedbias comparisonsareprespecifieddescriptivemechanismdiagnostics, notadditionalformalclaims. Arowgainovernative canstillbeclass-priorcalibration; equivalenceorfailuretobeatfixedbiasdoesnotestablishnewsemanticreasoning orweightedit-specificadvantage. BF16roundingmaydistorttheintendedshift andmustbemeasured.",
+  "admission_before_scores": [
+    "Pinproposal/packet/rawmean/aliasmap andconstructioncode hashes; finaltokenizer/checkpoint unchanged",
+    "Freeze8coefficients; no extra scaling/alternatevectors/means afterscores",
+    "Requirefinitepositiveu@u; invalidmeans failwithoutsubstitution",
+    "Rejectcross-class/cross-familyaliastokenoverlap; fixedaliasmapsbefore scores; no finalcase-dependentaliassearch",
+    "RecordactualBF16nonzeroedits andhashallunchangedbody/headrows; zeroeditsidentityineligible",
+    "Restoreoriginalheadrows foreachfamily/control; nocolor+lettercombination",
+    "Cachedfeaturederivedscores mustbematchedwithactualfreshforward+serializedrowreload beforeusableeditedmodelclaim"
+  ],
+  "interpretability_diagnostics": {
+    "method": "interventions.py prospectivecurrentfact/stalefact tests",
+    "sample": "Fixedfirst16finalrecall andfirst16finalupdates, original/relevant/irrelevant variants,96inferencespercondition",
+    "status": "Descriptiveonly; no parameterselection, acceptancepromotion ornewformalclaim",
+    "target_labels": "Parserderivedfromvisiblefactstructure; originalandirrelevanttargets checkedagainstheldoutevaluator afterpredictionsclose",
+    "limits": [
+      "Theseareinput-factbehavioralinterventions, notneuron/circuitattribution",
+      "Recallcolourcycling introducesduplicatecolourbindings outsidetheoriginalbijectivegenerator support; semanticallyvalidbutadistributionshift",
+      "Missing/errorpredictions mustcountasfailures, notinvariantNone==None"
+    ]
+  },
+  "budget": {
+    "new_development_slots": "R040-R044 only, eachalreadyreservedorcoordinatorreservedbeforeexecution",
+    "discovery_stop_charged": 44,
+    "confirmation_reserve": 16,
+    "maximum_total": 60,
+    "deadline": "2026-11-29T22:44:23.784172+00:00",
+    "no_new_budget": true
+  },
+  "required_final_metadata": "Recordmechanism separatelyfromclaimslot: atmostprimary_residual,primary_direct_weight,secondary_memory; otherconditionscontrols/exploratory. Rowtypesmustproveoriginalmatrixrowdelta, fixedaliasmap/rawmean origin, rawreadoutunchangedandserializedheadrowtransport. Auditor mustnot assumeallprimarycandidatesK>=2 oncev3active.",
+  "hashes": {
+    "contract-v2.json": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+    "sparse-phase-plan.json": "3ef91710898e5fc3a187de6b94de41f492f8d929964649794a6683a9af12fdff",
+    "sparse-row-provenance.json": "d18bf4d639f283f93e23275069b850ad7269fa0900295f13b9cf96dbffc1a104"
+  },
+  "coordinator_authority": "Rootownsratification/executionfreeze,sourcechanges,selection,ledger/trialcompletion. Thisaddendum doesnotmodifyv2contractoroldfreezes."
+}

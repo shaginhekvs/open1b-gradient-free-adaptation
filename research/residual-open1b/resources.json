@@ -1,0 +1,20 @@
+{
+  "accounting_snapshot_utc": "2026-11-29T19:34:18.279835+00:00",
+  "started_at": "2026-11-29T16:44:23.784172+00:00",
+  "deadline": "2026-11-29T22:44:23.784172+00:00",
+  "wall_seconds_at_snapshot": 10194.495663,
+  "wall_seconds_cap": 21600,
+  "trials_charged": 60,
+  "trials_cap": 60,
+  "trial_scope": "10 initial setup/diagnostic trials; 34 development trials including baselines and a proposal diagnostic; 16 confirmation/admission/control/behavior/export/audit trials. These are not60distinctcandidate models.",
+  "completed_trial_decisions": 60,
+  "pending": null,
+  "hardware": "Apple M1 Pro;16GiBRAM",
+  "compute": "localMLXMetal and original-sourceTorchCPU; no paid provisioning",
+  "token_usage": null,
+  "monetary_usage": null,
+  "cost_scope": "LLM token/dollar telemetry unknown; no cloud resources provisioned",
+  "CPU_reference_seconds": 1983.210734,
+  "campaign_status": "complete",
+  "finished_at": "2026-11-29T19:34:18.279835+00:00"
+}

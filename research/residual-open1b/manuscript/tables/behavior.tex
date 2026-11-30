@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & Recall switch & Recall invariant & Stale update invariant \\
+\midrule
+Unchanged BF16 & 6 & 12 & 15 \\
+Fitted readout & 12 & 10 & 16 \\
+Literal output rows & 9 & 11 & 16 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed behavioral diagnostics: each cell has denominator 16. Switch requires both the original and relevant-fact variant to be correct; invariance alone can include consistent mistakes. Current-fact changes and other/stale-fact changes are different interventions. These correlated, small-sample rates are descriptive.}
+\label{tab:behavior}
+\end{table*}

@@ -1,0 +1,147 @@
+[
+  {
+    "id": "primary_residual",
+    "statement": "L06 failed the registered conjunction: ARC 230/913 and recall 317/640, compared with native 235/913 and 332/640. No tested primary capability gain was established.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "One source-supported BF16 checkpoint; custom answer-letter ARC protocol and fixed synthetic templates; not proof all looping methods fail.",
+    "evidence": [
+      "final-results.json",
+      "independent-final-audit.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c"
+    }
+  },
+  {
+    "id": "primary_direct_weight",
+    "statement": "L19 failed the registered conjunction: ARC 212/913 and recall 315/640. Actual original-matrix scaling plus recurrence did not improve the unchanged baseline.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "The selected four-layer, two-pass physical-step recipe; not every possible weight edit.",
+    "evidence": [
+      "final-results.json",
+      "independent-final-audit.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c"
+    }
+  },
+  {
+    "id": "secondary_memory",
+    "statement": "H02 passed the registered secondary conjunction: recall 409/640 versus native 332, random 336 and shuffled-label 332; updates 256/256, with zero lost update pairs and a one-sided pair-loss upper bound of 3.1481%.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "Four-color synthetic recall and corrections on native BF16 features; paired bootstrap and pair-loss assumptions as declared; no ARC/global-policy claim.",
+    "evidence": [
+      "final-results.json",
+      "independent-final-audit.json",
+      "trials/R034/fit.json",
+      "residual_open1b/head.py"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+      "research/residual-open1b/trials/R034/fit.json": "4b448d4c97f7ff142dda77ab7946f48091f3f6e2d45d42902dde9f30de3b71d4",
+      "residual_open1b/head.py": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31"
+    }
+  },
+  {
+    "id": "literal_color_rows",
+    "statement": "The actual existing-row edit scored 366/640 recall versus 332/640 native (+5.3125 percentage points; descriptive 95% paired interval [2.96875,7.65625]), with unchanged 235/913 ARC and 256/256 update accuracy.",
+    "kind": "observed",
+    "status": "exploratory",
+    "scope": "Fixed descriptive control chosen after development and before final; no formal claim slot, promotion, or alpha recycling.",
+    "evidence": [
+      "final-results.json",
+      "independent-final-audit.json",
+      "trials/R041/row-program.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+      "research/residual-open1b/trials/R041/row-program.json": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458"
+    }
+  },
+  {
+    "id": "literal_authorship_scope",
+    "statement": "A worker configured as gpt-6.1-sol authored four applied color coefficients in an eight-coefficient program; a compiler derived the actual BF16 row entries from a 2048-dimensional unlabeled calibration mean and original rows.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "Configured routing provenance is not independent backend attestation; thousands of matrix entries were mechanically derived, not individually authored.",
+    "evidence": [
+      "sparse-row-proposal.json",
+      "sparse-row-provenance.json",
+      "trials/R041/row-program.json",
+      "independent-final-audit.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/sparse-row-proposal.json": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+      "research/residual-open1b/sparse-row-provenance.json": "d18bf4d639f283f93e23275069b850ad7269fa0900295f13b9cf96dbffc1a104",
+      "research/residual-open1b/trials/R041/row-program.json": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458",
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c"
+    }
+  },
+  {
+    "id": "readout_not_storage",
+    "statement": "The H02 and color-row interventions leave the transformer body unchanged. Their recall gains are consistent with better output readout/calibration; they do not establish improved memory storage.",
+    "kind": "interpretation",
+    "status": "exploratory",
+    "scope": "For H02, native features are reused; row-control readouts were bit-identical to native on all final tasks. No whole-model transparency claim.",
+    "evidence": [
+      "independent-final-audit.json",
+      "color-decision-analysis.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+      "research/residual-open1b/color-decision-analysis.json": "7c8c6983e5063ceda20ca32487a25575e64fe0d54d7060c9538f0d6f3a7bf1ee"
+    }
+  },
+  {
+    "id": "loop_repair_vs_improvement",
+    "statement": "Residual and physical refinement repaired recall failures relative to matched naive loops (317 versus 213 and 315 versus 225), while remaining below the unlooped native 332/640.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "Descriptive matched comparisons; state cosine/RMS and readout rank are not contraction or semantic-preservation proofs.",
+    "evidence": [
+      "loop-dynamics-summary.json",
+      "final-results.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/loop-dynamics-summary.json": "9d09a7090d8b8e1ea4ad863a62d370074fab79cab7e77e0a195befe8b227f21d",
+      "research/residual-open1b/final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5"
+    }
+  },
+  {
+    "id": "behavioral_selectivity",
+    "statement": "On 16 fixed recall cases, H02 increased joint original/relevant correct decisions from 6 to 12 while nuisance prediction invariance decreased from 12 to 10. The diagnostic shows mixed selectivity, not a broad robustness or interpretability win.",
+    "kind": "observed",
+    "status": "exploratory",
+    "scope": "First16 per task; counterfactual duplicate colors extend beyond the original bijective generator; no new formal test.",
+    "evidence": [
+      "intervention-results.json",
+      "intervention-audit.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/intervention-results.json": "fe471a2344306454941a3e2c06ef4a39795c16cfe03c3e1127139cb30153a224",
+      "research/residual-open1b/intervention-audit.json": "3e376e794457cb33620a1f6db1bb4299ebe14247d90af79a29fd3e25b28a0b3d"
+    }
+  },
+  {
+    "id": "artifact_replay",
+    "statement": "Four serialized local adapters reproduced their pre-export decision probabilities exactly after fresh base-model reloads on 11 case pairs in total.",
+    "kind": "observed",
+    "status": "independently-verified",
+    "scope": "One case per supported task: 3 residual, 3 physical, 2 head and 3 row cases; no exhaustive functional equivalence or generation-quality claim.",
+    "evidence": [
+      "artifact-verification.json",
+      "artifact-audit.json"
+    ],
+    "evidence_sha256": {
+      "research/residual-open1b/artifact-verification.json": "65939d6351a0595e087be633a8119f3ff1cf0de33b2e2ca6067319bfddd7681c",
+      "research/residual-open1b/artifact-audit.json": "67b793a5eda195788dc2c72868d682d9f5a5184800d08699d9cfa5d4e5963a6c"
+    }
+  }
+]

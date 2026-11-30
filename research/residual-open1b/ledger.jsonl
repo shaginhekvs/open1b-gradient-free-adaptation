@@ -1,0 +1,121 @@
+{"timestamp": "2026-11-29T16:44:23.937897+00:00", "trial_id": "R001", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:44:23.938911+00:00", "trial_id": "R002", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:44:23.939521+00:00", "trial_id": "R003", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:44:23.940005+00:00", "trial_id": "R004", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:48:04.340715+00:00", "trial_id": "R005", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:50:46.305525+00:00", "trial_id": "R002", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R002"}
+{"timestamp": "2026-11-29T16:50:46.306423+00:00", "trial_id": "R003", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R003"}
+{"timestamp": "2026-11-29T16:50:46.306883+00:00", "trial_id": "R004", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R004"}
+{"timestamp": "2026-11-29T16:50:46.307347+00:00", "trial_id": "R006", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:54:22.082638+00:00", "trial_id": "R001", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R001"}
+{"timestamp": "2026-11-29T16:54:22.083431+00:00", "trial_id": "R005", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R005"}
+{"timestamp": "2026-11-29T16:54:22.083835+00:00", "trial_id": "R007", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T16:54:22.103762+00:00", "trial_id": "R001", "event": "correction", "note": "Literalbackslashhypothesisdisprovedbycodepoints; sourceandlocalrenderrealLF; no newlinefixadmitted"}
+{"timestamp": "2026-11-29T16:58:07.785909+00:00", "trial_id": "R007", "event": "completed", "decision": "rejected", "evidence": "research/residual-open1b/trials/R007"}
+{"timestamp": "2026-11-29T16:58:07.786777+00:00", "trial_id": "R006", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R006"}
+{"timestamp": "2026-11-29T16:59:20.590487+00:00", "trial_id": "R008", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:01:26.063928+00:00", "trial_id": "R008", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R008"}
+{"timestamp": "2026-11-29T17:01:26.064402+00:00", "trial_id": "R009", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:02:12.004105+00:00", "trial_id": "R009", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R009"}
+{"timestamp": "2026-11-29T17:04:55.801419+00:00", "trial_id": "R010", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:09:05.830210+00:00", "trial_id": "R010", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R010"}
+{"timestamp": "2026-11-29T17:09:39.774131+00:00", "trial_id": "R011", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:11:10.355756+00:00", "trial_id": "R011", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R011"}
+{"timestamp": "2026-11-29T17:11:16.279884+00:00", "trial_id": "R012", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:14:05.555974+00:00", "trial_id": "R012", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R012"}
+{"timestamp": "2026-11-29T17:14:11.662052+00:00", "trial_id": "R013", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:15:55.033924+00:00", "trial_id": "R013", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R013"}
+{"timestamp": "2026-11-29T17:15:55.432603+00:00", "trial_id": "R014", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:17:46.246092+00:00", "trial_id": "R014", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R014"}
+{"timestamp": "2026-11-29T17:17:46.666135+00:00", "trial_id": "R015", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:19:24.370523+00:00", "trial_id": "R015", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R015"}
+{"timestamp": "2026-11-29T17:19:24.798287+00:00", "trial_id": "R016", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:21:01.630854+00:00", "trial_id": "R016", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R016"}
+{"timestamp": "2026-11-29T17:21:02.060617+00:00", "trial_id": "R017", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:22:38.540687+00:00", "trial_id": "R017", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R017"}
+{"timestamp": "2026-11-29T17:22:38.982496+00:00", "trial_id": "R018", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:24:09.416455+00:00", "trial_id": "R018", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R018"}
+{"timestamp": "2026-11-29T17:24:09.856202+00:00", "trial_id": "R019", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:25:41.247919+00:00", "trial_id": "R019", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R019"}
+{"timestamp": "2026-11-29T17:25:41.674931+00:00", "trial_id": "R020", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:27:16.890012+00:00", "trial_id": "R020", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R020"}
+{"timestamp": "2026-11-29T17:27:17.392713+00:00", "trial_id": "R021", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:29:11.358022+00:00", "trial_id": "R021", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R021"}
+{"timestamp": "2026-11-29T17:29:11.837750+00:00", "trial_id": "R022", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:31:04.952781+00:00", "trial_id": "R022", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R022"}
+{"timestamp": "2026-11-29T17:31:05.445770+00:00", "trial_id": "R023", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:32:42.708351+00:00", "trial_id": "R023", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R023"}
+{"timestamp": "2026-11-29T17:32:43.163915+00:00", "trial_id": "R024", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:34:22.458162+00:00", "trial_id": "R024", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R024"}
+{"timestamp": "2026-11-29T17:34:22.920251+00:00", "trial_id": "R025", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:36:16.398752+00:00", "trial_id": "R025", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R025"}
+{"timestamp": "2026-11-29T17:36:16.878085+00:00", "trial_id": "R026", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:38:13.802542+00:00", "trial_id": "R026", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R026"}
+{"timestamp": "2026-11-29T17:38:14.284587+00:00", "trial_id": "R027", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:40:02.586235+00:00", "trial_id": "R027", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R027"}
+{"timestamp": "2026-11-29T17:40:03.013957+00:00", "trial_id": "R028", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:41:45.101623+00:00", "trial_id": "R028", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R028"}
+{"timestamp": "2026-11-29T17:41:45.575398+00:00", "trial_id": "R029", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:43:23.203654+00:00", "trial_id": "R029", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R029"}
+{"timestamp": "2026-11-29T17:43:23.649618+00:00", "trial_id": "R030", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:45:15.640049+00:00", "trial_id": "R030", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R030"}
+{"timestamp": "2026-11-29T17:45:16.107046+00:00", "trial_id": "R031", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:46:55.883877+00:00", "trial_id": "R031", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R031"}
+{"timestamp": "2026-11-29T17:46:56.311293+00:00", "trial_id": "R032", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:48:33.903650+00:00", "trial_id": "R032", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R032"}
+{"timestamp": "2026-11-29T17:51:12.273744+00:00", "trial_id": "R033", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.322805+00:00", "trial_id": "R033", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R033"}
+{"timestamp": "2026-11-29T17:51:12.326400+00:00", "trial_id": "R034", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.370755+00:00", "trial_id": "R034", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R034"}
+{"timestamp": "2026-11-29T17:51:12.374447+00:00", "trial_id": "R035", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.412036+00:00", "trial_id": "R035", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R035"}
+{"timestamp": "2026-11-29T17:51:12.415791+00:00", "trial_id": "R036", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.454406+00:00", "trial_id": "R036", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R036"}
+{"timestamp": "2026-11-29T17:51:12.562597+00:00", "trial_id": "R037", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.616811+00:00", "trial_id": "R037", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R037"}
+{"timestamp": "2026-11-29T17:51:12.620267+00:00", "trial_id": "R038", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T17:51:12.657280+00:00", "trial_id": "R038", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R038"}
+{"timestamp": "2026-11-29T17:54:47.481876+00:00", "trial_id": "R039", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:08:42.668366+00:00", "trial_id": "R039", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R039"}
+{"timestamp": "2026-11-29T18:08:42.668858+00:00", "trial_id": "R040", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:09:54.769364+00:00", "trial_id": "R041", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:09:54.770204+00:00", "trial_id": "R042", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:09:54.770827+00:00", "trial_id": "R043", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:09:54.771395+00:00", "trial_id": "R044", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:10:17.658570+00:00", "trial_id": "R045", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:11:27.387246+00:00", "trial_id": "R045", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R045"}
+{"timestamp": "2026-11-29T18:12:17.411655+00:00", "trial_id": "R040", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R040"}
+{"timestamp": "2026-11-29T18:15:15.376682+00:00", "trial_id": "R041", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R041"}
+{"timestamp": "2026-11-29T18:15:15.377427+00:00", "trial_id": "R042", "event": "completed", "decision": "rejected", "evidence": "research/residual-open1b/trials/R042"}
+{"timestamp": "2026-11-29T18:15:15.378016+00:00", "trial_id": "R043", "event": "completed", "decision": "archived-promising", "evidence": "research/residual-open1b/trials/R043"}
+{"timestamp": "2026-11-29T18:15:15.378586+00:00", "trial_id": "R044", "event": "completed", "decision": "rejected", "evidence": "research/residual-open1b/trials/R044"}
+{"timestamp": "2026-11-29T18:16:16.205530+00:00", "trial_id": "R046", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.206438+00:00", "trial_id": "R047", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.207093+00:00", "trial_id": "R048", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.207665+00:00", "trial_id": "R049", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.208237+00:00", "trial_id": "R050", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.208801+00:00", "trial_id": "R051", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.209393+00:00", "trial_id": "R052", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.210229+00:00", "trial_id": "R053", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.210851+00:00", "trial_id": "R054", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.211379+00:00", "trial_id": "R055", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.211939+00:00", "trial_id": "R056", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.212464+00:00", "trial_id": "R057", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.213275+00:00", "trial_id": "R058", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.213844+00:00", "trial_id": "R059", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:16:16.214424+00:00", "trial_id": "R060", "event": "reserved", "budget_charge": 1}
+{"timestamp": "2026-11-29T18:28:07.576954+00:00", "trial_id": "R046", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R046"}
+{"timestamp": "2026-11-29T18:41:26.557828+00:00", "trial_id": "R047", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R047"}
+{"timestamp": "2026-11-29T18:52:12.749486+00:00", "trial_id": "R048", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R048"}
+{"timestamp": "2026-11-29T18:59:20.315060+00:00", "trial_id": "R049", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R049"}
+{"timestamp": "2026-11-29T19:05:32.976767+00:00", "trial_id": "R050", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R050"}
+{"timestamp": "2026-11-29T19:12:08.223864+00:00", "trial_id": "R051", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R051"}
+{"timestamp": "2026-11-29T19:17:44.070333+00:00", "trial_id": "R052", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R052"}
+{"timestamp": "2026-11-29T19:17:45.346937+00:00", "trial_id": "R053", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R053"}
+{"timestamp": "2026-11-29T19:17:45.456858+00:00", "trial_id": "R054", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R054"}
+{"timestamp": "2026-11-29T19:17:45.576351+00:00", "trial_id": "R055", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R055"}
+{"timestamp": "2026-11-29T19:23:27.275203+00:00", "trial_id": "R056", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R056"}
+{"timestamp": "2026-11-29T19:23:49.136880+00:00", "trial_id": "R057", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R057"}
+{"timestamp": "2026-11-29T19:26:16.712288+00:00", "trial_id": "R058", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R058"}
+{"timestamp": "2026-11-29T19:27:14.136539+00:00", "trial_id": "R059", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R059"}
+{"timestamp": "2026-11-29T19:34:18.279140+00:00", "trial_id": "R060", "event": "completed", "decision": "verified", "evidence": "research/residual-open1b/trials/R060"}

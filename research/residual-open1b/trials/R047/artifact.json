@@ -1,0 +1,8 @@
+{
+  "id": "B00_native",
+  "mode": "native",
+  "start": 10,
+  "end": 14,
+  "passes": 1,
+  "gain": 1.0
+}

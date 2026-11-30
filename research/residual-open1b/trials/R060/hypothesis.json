@@ -1,0 +1,12 @@
+{
+  "id": "R060",
+  "hypothesis": "Independent raw arithmetic, provenance, claims and final manuscript verification",
+  "stage": "confirmation",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "No additional candidate proposals; evidence audit or fixed replay only"
+}

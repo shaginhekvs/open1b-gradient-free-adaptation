@@ -1,0 +1,87 @@
+{
+  "trial": "R039",
+  "scope": "CALIBRATIONONLY96nativeunlabeledoutputs; no labels, no selection/final rows/metrics",
+  "semantic_color_order": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+  ],
+  "statistics": {
+    "memory": {
+      "n": 64,
+      "mean_probability": [
+        0.13668891816632822,
+        0.36082406830973923,
+        0.35870292282197624,
+        0.14378409215714782
+      ],
+      "mean_centered_logp": [
+        -0.49652527388724066,
+        0.5204805682783502,
+        0.526640028620949,
+        -0.5505953230120585
+      ],
+      "prediction_fraction": [
+        2.0,
+        32.0,
+        26.0,
+        4.0
+      ]
+    },
+    "updates": {
+      "n": 32,
+      "mean_probability": [
+        0.20871888019610196,
+        0.3494507580471691,
+        0.2605081948568113,
+        0.1813221680931747
+      ],
+      "mean_centered_logp": [
+        -0.13609787597822715,
+        0.7974204119147789,
+        0.4682697520657598,
+        -1.1295922880023115
+      ],
+      "prediction_fraction": [
+        8.0,
+        10.0,
+        7.0,
+        7.0
+      ]
+    },
+    "combined": {
+      "n": 96,
+      "mean_probability": [
+        0.16069890550958613,
+        0.35703296488888253,
+        0.3259713468335879,
+        0.15629678413582346
+      ],
+      "mean_centered_logp": [
+        -0.3763828079175695,
+        0.6127938494904932,
+        0.5071832697692192,
+        -0.7435943113421427
+      ],
+      "negative_mean_centered_logp_formula": [
+        0.3763828079175695,
+        -0.6127938494904932,
+        -0.5071832697692192,
+        0.7435943113421427
+      ],
+      "common_feature_norm": 0.9750288724899292,
+      "relative_common_projection_mean": 1.0,
+      "relative_common_projection_min": 0.9605175852775574,
+      "relative_common_projection_max": 1.0148940086364746
+    }
+  },
+  "candidate_construction": "Author4literalcenteredbiascoefficients b; W=u[:,None]*b[None,:]/(u@u), alpha1; actualfeaturemap sameunitL2head0; no supervisedfit, matricesderivedfromunlabeledmeanandliteralcoeffs",
+  "coefficient_limits": "finite4values,sum0 within1e-9,maxabs<=3; prefermoderatebias,nohyperparametersearchbyworker",
+  "assumptions": "targetcolorsuniformbygenerator, not factualknowledge or generalreasoning",
+  "model": "admittedsourceBF16False",
+  "source_paths": [
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R011/observations"
+  ],
+  "feature_mean_sha256": "fcd4d2feeebec946cef8690b6b34d9b08720f8ee44d2b0fbfc76c934332b91d5"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "original_default_CPU_LSQ",
+  "mode": "native",
+  "passes": 1,
+  "gain": 1.0,
+  "backend": "torch_cpu_originalLSQTrue"
+}

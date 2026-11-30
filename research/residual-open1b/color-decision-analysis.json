@@ -1,0 +1,2758 @@
+{
+  "analysis": "post-hoc descriptive accounting of already-frozen final decisions",
+  "created_at": "2026-11-29T19:25:25.797501+00:00",
+  "conditions": [
+    "native",
+    "head",
+    "color_row_control",
+    "head_shuffle"
+  ],
+  "tasks": {
+    "memory": {
+      "native": {
+        "totals": {
+          "n": 640,
+          "correct": 332,
+          "unanswered": 0,
+          "native_correct": 332,
+          "retained": 332,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "both_wrong": 308,
+          "prediction_changed": 0,
+          "accuracy": 0.51875,
+          "native_correct_retention": 1.0,
+          "accuracy_difference_vs_native": 0.0
+        },
+        "per_true_color": {
+          "red": {
+            "n": 170,
+            "correct": 36,
+            "unanswered": 0,
+            "native_correct": 36,
+            "retained": 36,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 134,
+            "prediction_changed": 0,
+            "accuracy": 0.21176470588235294,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "blue": {
+            "n": 149,
+            "correct": 101,
+            "unanswered": 0,
+            "native_correct": 101,
+            "retained": 101,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 48,
+            "prediction_changed": 0,
+            "accuracy": 0.6778523489932886,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "green": {
+            "n": 148,
+            "correct": 138,
+            "unanswered": 0,
+            "native_correct": 138,
+            "retained": 138,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 10,
+            "prediction_changed": 0,
+            "accuracy": 0.9324324324324325,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "yellow": {
+            "n": 173,
+            "correct": 57,
+            "unanswered": 0,
+            "native_correct": 57,
+            "retained": 57,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 116,
+            "prediction_changed": 0,
+            "accuracy": 0.32947976878612717,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              36,
+              60,
+              69,
+              5,
+              0
+            ],
+            [
+              0,
+              101,
+              48,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              138,
+              0,
+              0
+            ],
+            [
+              0,
+              43,
+              73,
+              57,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              36,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              214,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              328,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              62,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                36,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                69,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                101,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                48,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                138,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                43,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                73,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                57,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "head": {
+        "totals": {
+          "n": 640,
+          "correct": 409,
+          "unanswered": 0,
+          "native_correct": 332,
+          "retained": 293,
+          "forgotten": 39,
+          "newly_correct": 116,
+          "both_wrong": 192,
+          "prediction_changed": 199,
+          "accuracy": 0.6390625,
+          "native_correct_retention": 0.8825301204819277,
+          "accuracy_difference_vs_native": 0.1203125
+        },
+        "per_true_color": {
+          "red": {
+            "n": 170,
+            "correct": 75,
+            "unanswered": 0,
+            "native_correct": 36,
+            "retained": 36,
+            "forgotten": 0,
+            "newly_correct": 39,
+            "both_wrong": 95,
+            "prediction_changed": 67,
+            "accuracy": 0.4411764705882353,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.22941176470588234
+          },
+          "blue": {
+            "n": 149,
+            "correct": 96,
+            "unanswered": 0,
+            "native_correct": 101,
+            "retained": 86,
+            "forgotten": 15,
+            "newly_correct": 10,
+            "both_wrong": 38,
+            "prediction_changed": 31,
+            "accuracy": 0.6442953020134228,
+            "native_correct_retention": 0.8514851485148515,
+            "accuracy_difference_vs_native": -0.03355704697986577
+          },
+          "green": {
+            "n": 148,
+            "correct": 115,
+            "unanswered": 0,
+            "native_correct": 138,
+            "retained": 114,
+            "forgotten": 24,
+            "newly_correct": 1,
+            "both_wrong": 9,
+            "prediction_changed": 28,
+            "accuracy": 0.777027027027027,
+            "native_correct_retention": 0.8260869565217391,
+            "accuracy_difference_vs_native": -0.1554054054054054
+          },
+          "yellow": {
+            "n": 173,
+            "correct": 123,
+            "unanswered": 0,
+            "native_correct": 57,
+            "retained": 57,
+            "forgotten": 0,
+            "newly_correct": 66,
+            "both_wrong": 50,
+            "prediction_changed": 73,
+            "accuracy": 0.7109826589595376,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.3815028901734104
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              75,
+              26,
+              39,
+              30,
+              0
+            ],
+            [
+              7,
+              96,
+              34,
+              12,
+              0
+            ],
+            [
+              4,
+              8,
+              115,
+              21,
+              0
+            ],
+            [
+              3,
+              12,
+              35,
+              123,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              36,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              124,
+              4,
+              58,
+              0
+            ],
+            [
+              25,
+              18,
+              219,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              62,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                36,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                21,
+                24,
+                1,
+                14,
+                0
+              ],
+              [
+                18,
+                2,
+                38,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                86,
+                2,
+                8,
+                0
+              ],
+              [
+                2,
+                10,
+                32,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                1,
+                3,
+                0
+              ],
+              [
+                4,
+                2,
+                114,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                8,
+                0,
+                33,
+                0
+              ],
+              [
+                1,
+                4,
+                35,
+                33,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                57,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "color_row_control": {
+        "totals": {
+          "n": 640,
+          "correct": 366,
+          "unanswered": 0,
+          "native_correct": 332,
+          "retained": 314,
+          "forgotten": 18,
+          "newly_correct": 52,
+          "both_wrong": 256,
+          "prediction_changed": 93,
+          "accuracy": 0.571875,
+          "native_correct_retention": 0.9457831325301205,
+          "accuracy_difference_vs_native": 0.053125
+        },
+        "per_true_color": {
+          "red": {
+            "n": 170,
+            "correct": 42,
+            "unanswered": 0,
+            "native_correct": 36,
+            "retained": 34,
+            "forgotten": 2,
+            "newly_correct": 8,
+            "both_wrong": 126,
+            "prediction_changed": 30,
+            "accuracy": 0.24705882352941178,
+            "native_correct_retention": 0.9444444444444444,
+            "accuracy_difference_vs_native": 0.03529411764705882
+          },
+          "blue": {
+            "n": 149,
+            "correct": 91,
+            "unanswered": 0,
+            "native_correct": 101,
+            "retained": 91,
+            "forgotten": 10,
+            "newly_correct": 0,
+            "both_wrong": 48,
+            "prediction_changed": 11,
+            "accuracy": 0.610738255033557,
+            "native_correct_retention": 0.900990099009901,
+            "accuracy_difference_vs_native": -0.06711409395973154
+          },
+          "green": {
+            "n": 148,
+            "correct": 134,
+            "unanswered": 0,
+            "native_correct": 138,
+            "retained": 132,
+            "forgotten": 6,
+            "newly_correct": 2,
+            "both_wrong": 8,
+            "prediction_changed": 8,
+            "accuracy": 0.9054054054054054,
+            "native_correct_retention": 0.9565217391304348,
+            "accuracy_difference_vs_native": -0.02702702702702703
+          },
+          "yellow": {
+            "n": 173,
+            "correct": 99,
+            "unanswered": 0,
+            "native_correct": 57,
+            "retained": 57,
+            "forgotten": 0,
+            "newly_correct": 42,
+            "both_wrong": 74,
+            "prediction_changed": 44,
+            "accuracy": 0.5722543352601156,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.24277456647398843
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              42,
+              39,
+              68,
+              21,
+              0
+            ],
+            [
+              1,
+              91,
+              51,
+              6,
+              0
+            ],
+            [
+              0,
+              8,
+              134,
+              6,
+              0
+            ],
+            [
+              1,
+              14,
+              59,
+              99,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              34,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              9,
+              152,
+              13,
+              40,
+              0
+            ],
+            [
+              1,
+              0,
+              299,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              62,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                34,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                7,
+                39,
+                6,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                62,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                91,
+                4,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                132,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                14,
+                1,
+                27,
+                0
+              ],
+              [
+                0,
+                0,
+                58,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                57,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "head_shuffle": {
+        "totals": {
+          "n": 640,
+          "correct": 332,
+          "unanswered": 0,
+          "native_correct": 332,
+          "retained": 247,
+          "forgotten": 85,
+          "newly_correct": 85,
+          "both_wrong": 223,
+          "prediction_changed": 245,
+          "accuracy": 0.51875,
+          "native_correct_retention": 0.7439759036144579,
+          "accuracy_difference_vs_native": 0.0
+        },
+        "per_true_color": {
+          "red": {
+            "n": 170,
+            "correct": 33,
+            "unanswered": 0,
+            "native_correct": 36,
+            "retained": 18,
+            "forgotten": 18,
+            "newly_correct": 15,
+            "both_wrong": 119,
+            "prediction_changed": 74,
+            "accuracy": 0.19411764705882353,
+            "native_correct_retention": 0.5,
+            "accuracy_difference_vs_native": -0.01764705882352941
+          },
+          "blue": {
+            "n": 149,
+            "correct": 100,
+            "unanswered": 0,
+            "native_correct": 101,
+            "retained": 85,
+            "forgotten": 16,
+            "newly_correct": 15,
+            "both_wrong": 33,
+            "prediction_changed": 40,
+            "accuracy": 0.6711409395973155,
+            "native_correct_retention": 0.8415841584158416,
+            "accuracy_difference_vs_native": -0.006711409395973154
+          },
+          "green": {
+            "n": 148,
+            "correct": 90,
+            "unanswered": 0,
+            "native_correct": 138,
+            "retained": 87,
+            "forgotten": 51,
+            "newly_correct": 3,
+            "both_wrong": 7,
+            "prediction_changed": 56,
+            "accuracy": 0.6081081081081081,
+            "native_correct_retention": 0.6304347826086957,
+            "accuracy_difference_vs_native": -0.32432432432432434
+          },
+          "yellow": {
+            "n": 173,
+            "correct": 109,
+            "unanswered": 0,
+            "native_correct": 57,
+            "retained": 57,
+            "forgotten": 0,
+            "newly_correct": 52,
+            "both_wrong": 64,
+            "prediction_changed": 75,
+            "accuracy": 0.630057803468208,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.30057803468208094
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              33,
+              57,
+              39,
+              41,
+              0
+            ],
+            [
+              6,
+              100,
+              29,
+              14,
+              0
+            ],
+            [
+              8,
+              23,
+              90,
+              27,
+              0
+            ],
+            [
+              3,
+              33,
+              28,
+              109,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              18,
+              8,
+              2,
+              8,
+              0
+            ],
+            [
+              11,
+              139,
+              8,
+              56,
+              0
+            ],
+            [
+              21,
+              66,
+              176,
+              65,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              62,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                18,
+                8,
+                2,
+                8,
+                0
+              ],
+              [
+                7,
+                36,
+                0,
+                17,
+                0
+              ],
+              [
+                8,
+                13,
+                37,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                85,
+                5,
+                8,
+                0
+              ],
+              [
+                3,
+                15,
+                24,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                3,
+                2,
+                0
+              ],
+              [
+                8,
+                18,
+                87,
+                25,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                13,
+                0,
+                29,
+                0
+              ],
+              [
+                2,
+                20,
+                28,
+                23,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                57,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      }
+    },
+    "updates": {
+      "native": {
+        "totals": {
+          "n": 256,
+          "correct": 256,
+          "unanswered": 0,
+          "native_correct": 256,
+          "retained": 256,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "both_wrong": 0,
+          "prediction_changed": 0,
+          "accuracy": 1.0,
+          "native_correct_retention": 1.0,
+          "accuracy_difference_vs_native": 0.0
+        },
+        "per_true_color": {
+          "red": {
+            "n": 68,
+            "correct": 68,
+            "unanswered": 0,
+            "native_correct": 68,
+            "retained": 68,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "blue": {
+            "n": 60,
+            "correct": 60,
+            "unanswered": 0,
+            "native_correct": 60,
+            "retained": 60,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "green": {
+            "n": 70,
+            "correct": 70,
+            "unanswered": 0,
+            "native_correct": 70,
+            "retained": 70,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "yellow": {
+            "n": 58,
+            "correct": 58,
+            "unanswered": 0,
+            "native_correct": 58,
+            "retained": 58,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                68,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                70,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                58,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "head": {
+        "totals": {
+          "n": 256,
+          "correct": 256,
+          "unanswered": 0,
+          "native_correct": 256,
+          "retained": 256,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "both_wrong": 0,
+          "prediction_changed": 0,
+          "accuracy": 1.0,
+          "native_correct_retention": 1.0,
+          "accuracy_difference_vs_native": 0.0
+        },
+        "per_true_color": {
+          "red": {
+            "n": 68,
+            "correct": 68,
+            "unanswered": 0,
+            "native_correct": 68,
+            "retained": 68,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "blue": {
+            "n": 60,
+            "correct": 60,
+            "unanswered": 0,
+            "native_correct": 60,
+            "retained": 60,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "green": {
+            "n": 70,
+            "correct": 70,
+            "unanswered": 0,
+            "native_correct": 70,
+            "retained": 70,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "yellow": {
+            "n": 58,
+            "correct": 58,
+            "unanswered": 0,
+            "native_correct": 58,
+            "retained": 58,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                68,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                70,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                58,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "color_row_control": {
+        "totals": {
+          "n": 256,
+          "correct": 256,
+          "unanswered": 0,
+          "native_correct": 256,
+          "retained": 256,
+          "forgotten": 0,
+          "newly_correct": 0,
+          "both_wrong": 0,
+          "prediction_changed": 0,
+          "accuracy": 1.0,
+          "native_correct_retention": 1.0,
+          "accuracy_difference_vs_native": 0.0
+        },
+        "per_true_color": {
+          "red": {
+            "n": 68,
+            "correct": 68,
+            "unanswered": 0,
+            "native_correct": 68,
+            "retained": 68,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "blue": {
+            "n": 60,
+            "correct": 60,
+            "unanswered": 0,
+            "native_correct": 60,
+            "retained": 60,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "green": {
+            "n": 70,
+            "correct": 70,
+            "unanswered": 0,
+            "native_correct": 70,
+            "retained": 70,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "yellow": {
+            "n": 58,
+            "correct": 58,
+            "unanswered": 0,
+            "native_correct": 58,
+            "retained": 58,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              58,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                68,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                70,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                58,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      },
+      "head_shuffle": {
+        "totals": {
+          "n": 256,
+          "correct": 253,
+          "unanswered": 0,
+          "native_correct": 256,
+          "retained": 253,
+          "forgotten": 3,
+          "newly_correct": 0,
+          "both_wrong": 0,
+          "prediction_changed": 3,
+          "accuracy": 0.98828125,
+          "native_correct_retention": 0.98828125,
+          "accuracy_difference_vs_native": -0.01171875
+        },
+        "per_true_color": {
+          "red": {
+            "n": 68,
+            "correct": 67,
+            "unanswered": 0,
+            "native_correct": 68,
+            "retained": 67,
+            "forgotten": 1,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 1,
+            "accuracy": 0.9852941176470589,
+            "native_correct_retention": 0.9852941176470589,
+            "accuracy_difference_vs_native": -0.014705882352941176
+          },
+          "blue": {
+            "n": 60,
+            "correct": 60,
+            "unanswered": 0,
+            "native_correct": 60,
+            "retained": 60,
+            "forgotten": 0,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 0,
+            "accuracy": 1.0,
+            "native_correct_retention": 1.0,
+            "accuracy_difference_vs_native": 0.0
+          },
+          "green": {
+            "n": 70,
+            "correct": 69,
+            "unanswered": 0,
+            "native_correct": 70,
+            "retained": 69,
+            "forgotten": 1,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 1,
+            "accuracy": 0.9857142857142858,
+            "native_correct_retention": 0.9857142857142858,
+            "accuracy_difference_vs_native": -0.014285714285714285
+          },
+          "yellow": {
+            "n": 58,
+            "correct": 57,
+            "unanswered": 0,
+            "native_correct": 58,
+            "retained": 57,
+            "forgotten": 1,
+            "newly_correct": 0,
+            "both_wrong": 0,
+            "prediction_changed": 1,
+            "accuracy": 0.9827586206896551,
+            "native_correct_retention": 0.9827586206896551,
+            "accuracy_difference_vs_native": -0.017241379310344827
+          }
+        },
+        "prediction_confusion": {
+          "rows_true_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "columns_predicted_color": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              67,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              69,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              57,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_decisions": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": [
+            [
+              67,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              69,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              57,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "native_to_candidate_by_true_color": {
+          "rows_native_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "columns_candidate_prediction": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "unanswered"
+          ],
+          "counts": {
+            "red": [
+              [
+                67,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "blue": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "green": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                69,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "yellow": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                57,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "interpretation": "Prediction transitions alone do not indicate correctness; consult gold-conditioned correction/loss counts."
+      }
+    }
+  },
+  "color_order": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+  ],
+  "input_sha256": {
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v3/memory/final.visible.jsonl": "305d1a5d49709d4764dd72c9138989b569f406bf7a914a7503507e852f8687fc",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v3/memory/final.evaluator.jsonl": "7019f9a036d56e40be442634944352b6e08a220343215d2c8e1ee8fef13600e0",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations/memory-final.jsonl": "4be25b1069feb2c7111ec96ab502128187249786358c97e1ea1a4a6d6b8bbfa4",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R053/observations/memory-final.jsonl": "e317f83e94bb9df56f7ebbb21c5864b9501a8326152e3e7975be790939ab9567",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R056/observations/memory-final.jsonl": "a237361dacd4ba9ba1faaecf6800f5f95095420f1ab74ed33f2992c4003a7c4e",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R055/observations/memory-final.jsonl": "7216cc599cf3e58b32560333298ae0538579a736ef2982accc06cbfacf536504",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v3/updates/final.visible.jsonl": "7cc1b46d51b2f22ff2fe2f5d8a34fe0c44474254dd8c17b26776bf4ffb48f427",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/data-v3/updates/final.evaluator.jsonl": "bc0114a0ca1b743fdc1bd9445242c588c13f15d48bba4cf74479111ce2d25d70",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations/updates-final.jsonl": "4a429f62439ae836e70f5f0448b22cce10fd341d245d23feab2ae8e380899d89",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R053/observations/updates-final.jsonl": "7597b6b262e1c9cced6493af91f93fe5137b4b90a0827ba455d1e04d5c4d4f2b",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R056/observations/updates-final.jsonl": "2a0c6d2d6516e0f1f478436ef2a855669ba35ff4a286025241a629cc52cae013",
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R055/observations/updates-final.jsonl": "d2d1365b910fbf8d9aff4b0883cb5b4932dafb7ff07f19ee33a2176fa34f09ae"
+  },
+  "script_sha256": "eb4894d4e0934fdfa03cc539881246d9fbf4ea681ed30a45dff7aeec2992f511",
+  "authorization": "Coordinator explicitly notified completed inference and raw audit before --authorize-final-read; supplied audit retained by hash",
+  "same_body_caveat": "H02 semantic head, colour-row program, and shuffled-label head modify output decisions on the native transformer body; these counts do not show newly learned hidden reasoning or a weight-edit-specific mechanism. Class-prior rebalancing is a possible explanation, not established from counts alone.",
+  "probability_scope": "Conditional stable-answer-alias probabilities; not full-vocabulary generation or global calibration",
+  "statistical_scope": "Descriptive totals only, no new p-values, confidence intervals, claims, selection or adaptation; paired synthetic rows remain dependent",
+  "no_inference_or_training": true,
+  "no_ledger_or_frozen_source_changes": true,
+  "audit_file_present": true
+}

@@ -1,0 +1,45 @@
+{
+  "arc": {
+    "n": 913,
+    "correct": 211,
+    "accuracy": 0.23110624315443593,
+    "pair_accuracy": 0.23110624315443593,
+    "groups": 913,
+    "unanswered": 0,
+    "log_loss": 1.6318396922418343,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 111.90192083339207,
+    "token_layer_applications": 2170168
+  },
+  "memory": {
+    "n": 640,
+    "correct": 225,
+    "accuracy": 0.3515625,
+    "pair_accuracy": 0.1,
+    "groups": 320,
+    "unanswered": 0,
+    "log_loss": 1.4363440273663524,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 181.0552879042225,
+    "token_layer_applications": 3838856
+  },
+  "updates": {
+    "n": 256,
+    "correct": 193,
+    "accuracy": 0.75390625,
+    "pair_accuracy": 0.515625,
+    "groups": 128,
+    "unanswered": 0,
+    "log_loss": 0.7298523922152743,
+    "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+    "model_seconds": 78.13401521497872,
+    "token_layer_applications": 1671824
+  },
+  "readout_summary": {
+    "cases": 640,
+    "mean_l2": 94.27368174305671,
+    "across_case_variance": 256.79651051269565,
+    "effective_rank": 9.446657840517203,
+    "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+  }
+}

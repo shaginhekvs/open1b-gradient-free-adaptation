@@ -1,0 +1,34 @@
+{
+  "id": "R018",
+  "hypothesis": "Frozen literal recipe L06",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L06",
+    "mode": "residual",
+    "start": 8,
+    "end": 10,
+    "passes": 2,
+    "gain": 1.0,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "A two-layer earlier window may localize the useful recurrence and reduce disruption.",
+    "mechanism": "Narrow [8,12) to [8,10), reducing extra layer applications from four to two.",
+    "counterexample": "The relevant transformation may span all four layers and narrowing can omit it.",
+    "parent": "L03",
+    "factorchanged": "window_end_12_to_10",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 26
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "R015",
+  "hypothesis": "Frozen literal recipe L03",
+  "stage": "development",
+  "parents": [
+    "R004"
+  ],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "proposal": {
+    "id": "L03",
+    "mode": "residual",
+    "start": 8,
+    "end": 12,
+    "passes": 2,
+    "gain": 1.0,
+    "step_weights": [
+      0.5,
+      0.5
+    ],
+    "hypothesis": "A slightly earlier four-layer window may contain a more useful refinable transformation.",
+    "mechanism": "Keep K=2 and uniform unit-time steps while moving the window to [8,12).",
+    "counterexample": "Earlier features may be less task-specific and repeated transformation may damage later composition.",
+    "parent": "L01",
+    "factorchanged": "window_shift_earlier_by_2",
+    "eligible_for_discovery": true,
+    "empirical_status": "frozen_untested",
+    "layer_applications": 28
+  },
+  "acceptance": "developmentonly; no taskfinal feedback"
+}

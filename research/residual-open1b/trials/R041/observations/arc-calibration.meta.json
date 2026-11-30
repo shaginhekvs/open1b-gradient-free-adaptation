@@ -1,0 +1,124 @@
+{
+  "artifact": {
+    "schema_version": 1,
+    "id": "S01_color",
+    "family": "color",
+    "classes": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "aliases": {
+      "red": [
+        569,
+        2943
+      ],
+      "blue": [
+        5295,
+        9849
+      ],
+      "green": [
+        5046,
+        13480
+      ],
+      "yellow": [
+        10152,
+        33319
+      ]
+    },
+    "class_coefficients": [
+      0.19,
+      -0.31,
+      -0.25,
+      0.37
+    ],
+    "token_coefficients": [
+      0.19,
+      0.19,
+      -0.25,
+      -0.31,
+      -0.31,
+      0.37,
+      -0.25,
+      0.37
+    ],
+    "shape": [
+      128256,
+      2048
+    ],
+    "row_count": 8,
+    "authored_coefficient_count": 4,
+    "literal_independent_matrix_entries": false,
+    "original_mean_denominator_f64": 8475.429128631009,
+    "construction": "deltaF64=b*u/(u@u); delta castF32; sum with original BF16-representable row inF32; finalBF16cast",
+    "mean_feature_origin": "raw original native final-normalized token state, before any unitL2 feature normalization",
+    "intended_delta_frobenius": 0.008845887472065416,
+    "realized_delta_frobenius": 0.008510755307366604,
+    "realized_row_relative_frobenius": 0.001840296693021381,
+    "changed_scalar_entries": 4576,
+    "intended_shift_at_mean": [
+      0.19,
+      0.19,
+      -0.25,
+      -0.31,
+      -0.31,
+      0.37,
+      -0.25,
+      0.37
+    ],
+    "actual_shift_at_mean": [
+      0.1433263342055587,
+      0.14031545042386523,
+      -0.19583132517671703,
+      -0.26024017798043064,
+      -0.258849576143651,
+      0.3347547011956825,
+      -0.19405474571730488,
+      0.3283487869845582
+    ],
+    "original_rows_sha256": "2784b54390d09053ce0ef54590fabc5c88af1876b39bd408fc4f4c66e0660932",
+    "edited_rows_sha256": "7033da3b72486fad681f615901d534f913fef2e3cf55c778186168df61f77f26",
+    "raw_mean_bytes_sha256": "c82ba071a2f3551a6cb3e7992b254533bbba9f4d2ecf29d7826f94868d4696df",
+    "source_meta": {
+      "proposal_sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+      "mean_file": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/calibration-unlabeled-rawmean-colour.npy",
+      "mean_file_sha256": "a0256c821ebdd86844b678760a9fb356d366bd935e5b12227fdcceb9c14f9927",
+      "source_checkpoint_stat": {
+        "size": 6432081672,
+        "mtime_ns": 1795971188921177530
+      },
+      "phase_freeze_sha256": "4f7eec95df390342e06eda3292cd59583948292375886121e48fbd902ebb7abb"
+    },
+    "body_unchanged": true,
+    "no_new_head_architecture": true,
+    "no_gradients_or_labels_in_construction": true,
+    "global_row_semantics": "Same physical rows for every input; no task/choice-count gating; other symbols unedited",
+    "locality": "Unedited raw logits unchanged for fixed hidden state; full softmax and generation can change globally",
+    "npz_sha256": "d4c14073ed294f2229ce3f72675139a91dc633cade8ee04c3b4f5082b0820c15"
+  },
+  "bias_control": false,
+  "native_source_jsonl_sha256": "09b014bcf36e03bacc6a6a1eea3b5c9dc62d7b9959a6cc9a301ce3ce529ce16a",
+  "native_source_states_sha256": "bb630d29384cfb4487bd4c0a21432d0b9822755222bb0ab8af5370f6f5438de4",
+  "evaluator_version": "residual-v1_readoutv2fixed_officialhealing",
+  "runner_sha256": "71f525264af9f09231291104710036ff7e8345a5f53b70afdb9e5473e715c182",
+  "program_npz_sha256": "d4c14073ed294f2229ce3f72675139a91dc633cade8ee04c3b4f5082b0820c15",
+  "no_new_backbone_forward": true,
+  "prediction_labels_read": false,
+  "labels_loaded_after_prediction_write": true,
+  "timing_scope": "native recordedforwardtimes reused; cachedheadreadout not service latency",
+  "source_features": "immutable raw native normalized readout; no unitL2 normalization",
+  "native_reconstruction_exact": true,
+  "mechanism": {
+    "rho_min": 0.027088470393322142,
+    "rho_max": 0.12848845492659822,
+    "rho_mean": 0.0832852642413084,
+    "edited_alias_observations": 0,
+    "actual_h_deltaW_vs_desired_RMSE": null,
+    "actual_h_deltaW_vs_desired_max_abs": null,
+    "F32_observed_shift_vs_desired_RMSE": null,
+    "F32_observed_shift_vs_desired_max_abs": null,
+    "unedited_evaluated_alias_raw_logits_exact": true,
+    "not_general_generation_locality": true
+  }
+}

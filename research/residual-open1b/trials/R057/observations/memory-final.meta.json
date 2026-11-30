@@ -1,0 +1,40 @@
+{
+  "artifact": {
+    "id": "original_default_CPU_LSQ",
+    "mode": "native",
+    "passes": 1,
+    "gain": 1.0,
+    "backend": "torch_cpu_originalLSQTrue"
+  },
+  "task": "memory",
+  "split": "final",
+  "n": 640,
+  "ensemble": false,
+  "backend": "torch_cpu_originalLSQTrue",
+  "quantized_forward": true,
+  "runner_sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+  "prompt_evaluator_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+  "pure_evaluator_ast_sha256": "5aac038b84e32a35b138547192bd6c9a49e06dd9db132a76f10559a1e1f1934d",
+  "evaluator_version": "residual-v1_readoutv2fixed_officialhealing",
+  "wall_seconds": 911.5441107079387,
+  "states_scope": "normalizedfinaltokenonly;notrawloopstates",
+  "state_shape": "[N,1,2048] normalizedreadout repeated solelyforcontrolcompatibility",
+  "anchors_scope": "same normalizedfinaltoken, not originalwindowanchor",
+  "readout_scope": "[N,2048] actual source norm_out output",
+  "labels_in_input": false,
+  "labels_loaded_after_complete_task_predictions_written": true,
+  "head_readout": "original untied BF16 head selected rows castFP32, same conditionalalias scoring policy as frozenMLXevaluator",
+  "timing_scope": "CPUforward+cachewarmup/cast+normalizedreadoutcopy+selectedF32head; notservice latency orFLOPexact",
+  "nominal_layer_work": 24,
+  "cache": {
+    "builds": 144,
+    "hits": 223488,
+    "untracked_version_bypasses": 0,
+    "entries": 144,
+    "int8_grid_bytes": 1082130432,
+    "retained_fp32_grid_bytes": 0,
+    "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+    "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+  },
+  "peak_rss_bytes": 2615099392
+}

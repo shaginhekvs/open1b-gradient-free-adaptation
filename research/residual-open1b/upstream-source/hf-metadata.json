@@ -1,0 +1,158 @@
+{
+  "_id": "6aa95007202fee0610119618",
+  "id": "Gensyn/open-1b-sft",
+  "private": false,
+  "pipeline_tag": "text-generation",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "safetensors",
+    "open1b",
+    "text-generation",
+    "gensyn",
+    "verifiable-training",
+    "reproducible-training",
+    "repops",
+    "conversational",
+    "custom_code",
+    "en",
+    "dataset:allenai/tulu-3-sft-olmo-2-mixture-0225",
+    "base_model:Gensyn/open-1b-midtrained-93B",
+    "base_model:finetune:Gensyn/open-1b-midtrained-93B",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 99,
+  "likes": 16,
+  "modelId": "Gensyn/open-1b-sft",
+  "author": "Gensyn",
+  "sha": "f478f330f171dc5fa30bb772e48c1b9e7507ddc2",
+  "lastModified": "2026-09-22T16:43:59.000Z",
+  "gated": false,
+  "disabled": false,
+  "widgetData": [
+    {
+      "text": "Hi, what can you help me with?"
+    },
+    {
+      "text": "What is 84 * 3 / 2?"
+    },
+    {
+      "text": "Tell me an interesting fact about the universe!"
+    },
+    {
+      "text": "Explain quantum computing in simple terms."
+    }
+  ],
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "Open1BForCausalLM"
+    ],
+    "auto_map": {
+      "AutoConfig": "configuration_open1b.Open1BConfig",
+      "AutoModelForCausalLM": "modeling_open1b.Open1BForCausalLM"
+    },
+    "model_type": "open1b",
+    "tokenizer_config": {
+      "bos_token": null,
+      "eos_token": "<|eot|>",
+      "chat_template": "{% for message in messages %}{% if message['role'] == 'system' %}{{ '<|start_header|>system<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'user' %}{{ '<|start_header|>user<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' }}{% endif %}"
+    },
+    "chat_template_jinja": "{% for message in messages %}{% if message['role'] == 'system' %}{{ '<|start_header|>system<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'user' %}{{ '<|start_header|>user<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' }}{% endif %}"
+  },
+  "cardData": {
+    "language": [
+      "en"
+    ],
+    "library_name": "transformers",
+    "pipeline_tag": "text-generation",
+    "license": "apache-2.0",
+    "tags": [
+      "gensyn",
+      "verifiable-training",
+      "reproducible-training",
+      "repops"
+    ],
+    "base_model": "Gensyn/open-1b-midtrained-93B",
+    "datasets": [
+      "allenai/tulu-3-sft-olmo-2-mixture-0225"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForCausalLM",
+    "custom_class": "modeling_open1b.Open1BForCausalLM",
+    "pipeline_tag": "text-generation"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "9dda964553758e20c40a6b4542a855bc30d57a9b",
+      "size": 7592
+    },
+    {
+      "rfilename": "chat_template.jinja",
+      "blobId": "462388ec9d4f4144bc6174f57769180f2e3ef3df",
+      "size": 501
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "81d4be5bae3f0d846acd29a8f45eb263ad68976c",
+      "size": 798
+    },
+    {
+      "rfilename": "configuration_open1b.py",
+      "blobId": "534d5c77a84564a5b052012cd3288aa593feb973",
+      "size": 3759
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "60ec6620548a285b903c1368cdb72232c0b68f0f",
+      "size": 45
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "a893ba94ec9b73fd713c6f840ec31208b8d47868",
+      "size": 6432081672,
+      "lfs": {
+        "sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+        "size": 6432081672,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "modeling_open1b.py",
+      "blobId": "4375f08937663f971e61f4136e5c7c05d3b6eae8",
+      "size": 16164
+    },
+    {
+      "rfilename": "tokenization_open1b.py",
+      "blobId": "4a30a1c4390cd15a92e932b30317c828a212ef96",
+      "size": 4728
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "14be4bbfddecbb817c0c9a7924a6c7bb84420561",
+      "size": 9427042
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "40635c14ac0db58f45523c4bbdae770dbc3bee48",
+      "size": 1846
+    }
+  ],
+  "spaces": [],
+  "createdAt": "2026-09-15T14:02:47.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 1608011776
+    },
+    "total": 1608011776
+  },
+  "usedStorage": 6432081672
+}

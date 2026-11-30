@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "compiler": "Tectonic0.17.0",
+  "only_cached": true,
+  "no_auxiliary_inputs_copied": true,
+  "pages": 9,
+  "text_identical_per_page": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "raster_identical_per_page": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "scope": "Clean manuscript compilation, not a model benchmark replication"
+}

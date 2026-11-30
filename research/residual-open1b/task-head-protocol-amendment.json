@@ -1,0 +1,10 @@
+{
+  "supersedes_metadata_only": "task-head-fit-design.json final320+unseenentities/templategoal",
+  "method_unchanged": true,
+  "actual_final": {
+    "memory": 640,
+    "updates": 256
+  },
+  "supported_generalization": "freshbindings/combinations andexactprompts; same12-namepool/samepromptfamilies; NOheldoutentityorparaphraseclaim",
+  "baseline": "source-supportedBF16False; numericalfiton96cal nativefeatures;selection192; nofinalfitting"
+}

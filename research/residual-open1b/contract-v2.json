@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "status": "frozenbeforefirsttaskmeasurement",
+  "goal": "Test verifiedbaseline, small-window residual refinement and separately targeted no-gradient memory edits for accuracy gain over unchanged localbaseline",
+  "max_trials": 60,
+  "setup_cap": 10,
+  "confirmation_reserve": 16,
+  "started_at": "2026-11-29T16:44:23.784172+00:00",
+  "deadline": "2026-11-29T22:44:23.784172+00:00",
+  "wall_seconds_cap": 21600,
+  "compute": "localMacGPUserial; no paidprovisioning",
+  "personas": "reuse decisionmodeling, validity, weightprogramming specialists",
+  "target": "artifact",
+  "hard_constraint": "no newgradienttraining; numerical datafitting separatelyidentified from literalLLMauthoredweights",
+  "final_data": "data-v3: 913freshARCofficialtest,640recall,256updates; cal/selectiondisjoint; no authorfinalaccess",
+  "selection": "selection.py: perpoolbestmeanARC/memory amongrecallguardandARC>=native+1/96; fallbackexploratoryineligible; targetedheadmemory>=native+1/128andupdates>=native-.05 rankequalmean",
+  "primary_gate": "ARCpositiveadjustedlower vsnativeANDtwo-nativeensemble; memoryadjustedlower>-.05vsnative AND exactpairlossCPupper<.05; finitecompleteobservations; readoutvariance/rankratios>=.1vsnative; nominalwork<=ensemble",
+  "research_only": "no externalpublishing; update localmanuscript; priorcampaignledgersimmutable",
+  "budget_authorization": "user selected startnow,up to6hours,60newtrials",
+  "token_and_dollar_usage": "unknown",
+  "baseline": "pinnedsourceBF16 quantized_forward=False admittedR007/R009; LSQdefaultfailednumericalgateandexcluded",
+  "max_primary_finalists": 2,
+  "primary_pools": [
+    "residual",
+    "physical_step"
+  ],
+  "max_secondary_finalists": 1,
+  "data_version": "data-v3",
+  "final_n": {
+    "arc": 913,
+    "memory": 640,
+    "updates": 256
+  },
+  "calibration_n": {
+    "arc": 48,
+    "memory": 64,
+    "updates": 32
+  },
+  "selection_n": {
+    "arc": 96,
+    "memory": 128,
+    "updates": 64
+  },
+  "max_claims": 3,
+  "alpha_per_conjunction_claim": 0.016666666666666666,
+  "formal_component_central_interval": 0.9666666666666667,
+  "primary_claim": "ARCpositiveadjustedlower vsnativeANDtwo-nativeensemble; memoryadjustedlower>-.05vsnative AND exactpairlossCPupper<.05; finitecompleteobservations; readoutvariance/rankratios>=.1vsnative; nominalwork<=ensemble",
+  "secondary_claim": "Selectedheadmemorypositiveadjustedlower vsnativeANDrandomANDlabelshuffle; updatesNIadjustedlower>-.05andCPguard; eligibilityonselection; no ARC/globalclaim",
+  "statistical_scope": "IUT+Bonferroniacross3conjunctionclaims, conditionalonbootstrap/independentpairassumptions; no mathematicalproof; alphaunusedslotsnotrecycled",
+  "inputdistinction": "Finalnormalizedreadout acrosscases varianceandeffectiverank each>=.1native; noclaimfullactivationsorcontraction",
+  "scope": "Newbindings/combinations; no heldoutnames/paraphrasetransferclaim",
+  "artifact_versions": "residualadapterv1; sourceequivalentBF16baselinev2; fixedreadoutv2+officialhealing"
+}

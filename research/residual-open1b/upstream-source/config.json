@@ -1,0 +1,32 @@
+{
+  "model_type": "open1b",
+  "architectures": [
+    "Open1BForCausalLM"
+  ],
+  "auto_map": {
+    "AutoConfig": "configuration_open1b.Open1BConfig",
+    "AutoModelForCausalLM": "modeling_open1b.Open1BForCausalLM"
+  },
+  "hidden_size": 2048,
+  "num_hidden_layers": 24,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 4,
+  "head_dim": 128,
+  "intermediate_size": 5632,
+  "vocab_size": 128256,
+  "max_position_embeddings": 4096,
+  "rope_theta": 500000.0,
+  "rms_norm_eps": 1e-05,
+  "hidden_act": "silu",
+  "tie_word_embeddings": false,
+  "attention_bias": false,
+  "mlp_bias": false,
+  "qk_norm": true,
+  "qk_norm_gain": false,
+  "embedding_norm": true,
+  "sliding_window": 512,
+  "swa_full_every": 5,
+  "quantized_forward": true,
+  "qat_exempt_first_n_blocks": 0,
+  "torch_dtype": "bfloat16"
+}

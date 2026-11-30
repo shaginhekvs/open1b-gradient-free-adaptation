@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-11-29T16:55:58.811918+00:00",
+  "script_sha256": "ab3863062d1d88ebf64a5f71e747c93e1b259bc69a876551c3cd0942f371eadd",
+  "cases_sha256": "a22af648b5184ac7367aa8062c052caece21cbe421bb16d3e908f38c6c5524a8",
+  "case_count": 3,
+  "time_bound_seconds": 900,
+  "scope": "fixed token-ID parity probes, not public capability evaluation",
+  "gradients_used": false,
+  "route": "current native MLX body and full BF16 lm_head",
+  "model_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/models/open1b-sft-mlx-bf16",
+  "model_sha256": "80edda51cc6a7e8650af69f5550dd82c2de4bb247def3bd4aa8dd34200623ba3",
+  "config_sha256": "ccb6ec8c46f24851574d03e87537b85879abbd66d1f325e42b53b539947c5665",
+  "readout": "BF16 full head, not FP32 sliced benchmark head",
+  "cache": null
+}

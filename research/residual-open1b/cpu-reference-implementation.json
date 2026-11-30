@@ -1,0 +1,57 @@
+{
+  "status": "implementation_prepared_static_checks_only; actualCPUadmission_required",
+  "created_at": "2026-11-29T17:56:33.249270+00:00",
+  "path": "residual_open1b/cpu_reference.py",
+  "sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+  "reservation": "Root must reserve a fresh trial before invoking; writer did not reserve or finish any trial.",
+  "execution_by_writer": {
+    "py_compile": true,
+    "AST_parse": true,
+    "module_import": false,
+    "torch_import": false,
+    "model_construction": false,
+    "inference": false,
+    "GPU": false,
+    "final_data_read": false,
+    "ledger_or_state_edits": false
+  },
+  "cache": {
+    "storage": "weak-key external dictionary; int8 rounded Wq only; sourceParameters remain BF16",
+    "weight_grid": "source FP32 division/clamp/round; exact integer entries cast to int8; FP32 cast only at F.linear use",
+    "activation_math": "unchanged source globalamax/clamp/round and dynamic scale; source dequantization order unchanged",
+    "invalidation": "weight+scale object identity, tensor versions, shape,dtype,device; unavailable versions bypass cache",
+    "unsafe_mutation_limit": "Version-bypassing .data/raw-storage mutations require explicit clear_weight_cache. No claim to detect them automatically.",
+    "no_registered_cache_tensors": true,
+    "runtime_validation": "Not executed; original3-probe exact-hidden admission must establish equivalence and resource cost."
+  },
+  "head_interception": {
+    "scope": "norm_out forward hook clones last normalized token then raises a private exception instance. Only that exact sentinel is caught; handle removed and traceback cleared.",
+    "source_parameters": "All340 original keys strictTrue BF16; root-controlled CPU only;4threads;inference_mode;use_cacheFalse",
+    "readout": "Original output-head alias rows castFP32, matching frozen benchmark conditionalalias scoring. This is not original full-vocabulary BF16 generation.",
+    "source_admission_target": "Saved uncached originalLSQTrue parity-reference-lsq normalizedhidden for fixed32/128/513token probes.",
+    "shape_and_metadata": "readout[N,2048]; states[N,1,2048] andanchors[N,2048] contain the same normalizedfinaltoken only; never described as rawloopstates."
+  },
+  "evaluator_reuse": {
+    "route": "AST-extract prompt/logits_to_p/validate_records/score only; never import evaluate.py or MLX",
+    "source_hashes": "runner_sha256 andprompt_evaluator_sha256 distinct; pureASThash also recorded",
+    "prediction_label_boundary": "Complete each task JSONL,flush/fsync/close before loading evaluator labels or scoring.",
+    "visible_fields": "Onlyid,prompt,options plus task_kind derived from frozen task; metadata-poison token guard retained."
+  },
+  "resource_control": {
+    "hardware_context": "Parent reports M1Pro16GB RAM; actual peak unknown until admission. Run without another loaded model job.",
+    "process_ownership": "runner.json records ownPID,parentPID,trial,UTCstart andhardtimeout",
+    "timeout": "Daemon timer writes timeout.json and exits current ownprocess124; bound clipped to remaining original campaign deadline minus15s",
+    "memory": "BF16model+int8gridcache; transientF32weight only, no fullsequence vocabularylogits",
+    "integrity": "All suppliedfreezehashes checked before/after; freeze itself fixedSHA; originalcheckpoint fullSHA verified atload andstat invariance checked; no masterfile writes",
+    "incomplete_behavior": "Timeout/failure retains rawprogress but does not manufacture completed task/control evidence."
+  },
+  "CLI": {
+    "admit": "PYTHONPATH=. .venv/bin/python -m residual_open1b.cpu_reference admit --trial Rxxx --output research/residual-open1b/trials/Rxxx/admit --freeze <admission-freeze.json> --max-seconds 900",
+    "final": "PYTHONPATH=. .venv/bin/python -m residual_open1b.cpu_reference final --trial Ryyy --output research/residual-open1b/trials/Ryyy/observations --freeze research/residual-open1b/final-freeze.json --max-seconds <boundedseconds>",
+    "output_requirements": "Fresh nonexistent directory inside durablyreserved trial; no precreation bywrapper",
+    "admit_input": "Exactly original parity-cases.json SHAa22af648... andthree original reference cases, no benchmark data",
+    "final_freeze_requirements": "conditions entry with typecpu_reference, matchingtrial,admission_path; admission.json mustbehashedandadmitted_exact_hiddenTrue; cpu_reference.py+evaluate.py mustbehashed; optional frozen tasks defaultsarc,memory,updates",
+    "final_results_shape": "results.json wraps flat task scores in results; measurements.json is flatper-completedtask. No ledger/state mutations."
+  },
+  "paper_limit": "Do not claim implemented control fidelity/performance before root executes admission. If final originalTorch default control is run, distinguish it from failed MLXLSQ crossbackend admission."
+}

@@ -1,0 +1,30 @@
+{
+  "basis": "Frozen final gates plus passed independent raw arithmetic/provenance audit",
+  "primary_residual": {
+    "artifact": "L06",
+    "promoted": false,
+    "reason": "Failed ARC superiority and pair-loss guard"
+  },
+  "primary_direct_weight": {
+    "artifact": "L19",
+    "promoted": false,
+    "reason": "Failed ARC superiority, recall noninferiority and pair-loss guard"
+  },
+  "secondary": {
+    "artifact": "H02",
+    "promoted": true,
+    "scope": "Four-color synthetic recall/corrections using source-supported BF16nativefeatures; supervised no-gradient fittedsidecar"
+  },
+  "literal_color_rows": {
+    "artifact": "S01_color",
+    "promoted_as_formal_claim": false,
+    "role": "Descriptivecontrol only; actualexistingrowedit gained34/640 recallanswers",
+    "scope": "No formalclaim slot or promotion regardlessoutcomes"
+  },
+  "primary_public_benchmark_incumbent": "B00_native",
+  "secondary_readout_incumbent": "H02",
+  "global_reasoning_or_internal_memory_improvement_established": false,
+  "conventional_gradient_updates_used": false,
+  "supervised_numerical_learning_used": true,
+  "artifact_replay": "Four adapters passed exact fresh-instance decision replay on11casepairs; notexhaustiveequivalence"
+}

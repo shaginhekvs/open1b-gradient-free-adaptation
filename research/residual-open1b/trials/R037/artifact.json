@@ -1,0 +1,6 @@
+{
+  "id": "head_random",
+  "kind": "normmatched_random",
+  "lambda": 0.001,
+  "alpha": 0.75
+}

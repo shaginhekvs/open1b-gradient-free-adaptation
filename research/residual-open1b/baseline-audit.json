@@ -1,0 +1,177 @@
+{
+  "trial": "R001",
+  "created_at": "2026-11-29T16:49:00.959933+00:00",
+  "status": "static_audit_complete; numerical_parity_pending_root_R006",
+  "scope": "Read-only filesystem/source and CPU tokenizer audit. No language-model construction, GPU use, PyTorch import, package install, external-source execution, new final-case access or ledger mutation. Root independently reacquired pinned source after initial missing-assets finding.",
+  "baseline_identity": {
+    "local_model_type": "step3p5",
+    "upstream_model_type": "open1b",
+    "source_revision": "f478f330f171dc5fa30bb772e48c1b9e7507ddc2",
+    "upstream_expected_fp32_checkpoint": {
+      "name": "model.safetensors",
+      "bytes": 6432081672,
+      "sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa"
+    },
+    "local_bf16_checkpoint": {
+      "bytes": 3215177448,
+      "sha256": "80edda51cc6a7e8650af69f5550dd82c2de4bb247def3bd4aa8dd34200623ba3",
+      "tensor_count": 267,
+      "scale_tensor_count": 0
+    },
+    "rms_norm_eps_local": 1e-05,
+    "rms_norm_eps_upstream": 1e-05,
+    "epsilon_match": true
+  },
+  "findings": [
+    {
+      "id": "B01",
+      "severity": "material_scope",
+      "finding": "The local baseline deliberately executes plain BF16 master weights; it does not implement the released default LSQ W8A8 inference.144 learned scale tensors were dropped.",
+      "evidence": [
+        "models/open1b-sft-mlx-bf16/config.json",
+        "models/open1b-sft-mlx-bf16/provenance/conversion-manifest.json",
+        "research/residual-open1b/upstream-source/modeling_open1b.py"
+      ],
+      "action": "Compare local against the upstream BF16 configuration first. Evaluate the default quantized configuration separately; a difference from that path is not automatically a conversion defect."
+    },
+    {
+      "id": "B02",
+      "severity": "prerequisite",
+      "finding": "Initial project/HF cache search found no original FP32 master checkpoint, original model Python or torch package in the project venv. Root has now acquired the exact source/config and is acquiring weights/installing torch under R005.",
+      "action": "Do not declare numerical upstream parity until the independent source route is actually executed. The historical unsigned converter manifest reports no converter-run numerical parity."
+    },
+    {
+      "id": "B03",
+      "severity": "material_scope",
+      "finding": "The local native remap bakes embedding normalization, splits fused FFN projections, changes Q/K row layout for rotary encoding, and inserts48 unit gain vectors. These are plausible transformations, not independent evidence of full-model parity.",
+      "action": "Use the original master tensors and pinned source as reference. Reversing only the remap is insufficient to recover original FP32 information or the pre-baked embedding/norm pair."
+    },
+    {
+      "id": "B04",
+      "severity": "expected_longcontext_difference",
+      "finding": "The source sliding mask uses32-token aligned blocks; native MLX uses a plain512-key window. For a fresh contiguous prefill, masks agree through512tokens and first differ at q_idx512 (sequence length513). Source then excludes keys below32; native plain512 still admits keys1..31.",
+      "probe_lengths": [
+        32,
+        128,
+        512,
+        513,
+        544,
+        545
+      ],
+      "action": "Report short-context numerical error separately from the known long-context mask difference; test the boundary explicitly rather than call all long-context differences generic rounding."
+    },
+    {
+      "id": "B05",
+      "severity": "tokenization_scope",
+      "finding": "All48 previously exposed calibration request token sequences match the original tokenizer when ARC trailing newlines use reference sentinel-strip encoding and memory prefixes use ordinary encoding. The removed merge can still change internal whitespace in other strings.",
+      "evidence": "research/residual-open1b/tokenizer-reference-audit.json",
+      "action": "Keep model parity on identical token IDs. Treat source-prompt/tokenizer equivalence as a separate check. A global tokenizer merge removal is not universally identical: constructed indented/triple-newline examples differ."
+    },
+    {
+      "id": "B06",
+      "severity": "numerical_route",
+      "finding": "Source RMSNorm normalizes in FP32, casts to input dtype, then multiplies the gain. Native fused RMSNorm and pre-baked embeddings may differ in rounding. Source readout uses BF16 linear operations; the previous benchmark evaluator intentionally calculated a sliced head in FP32.",
+      "action": "For conversion parity compare the actual full-head BF16 source and native outputs. Report any sliced-FP32 scoring difference independently. Do not silently compare different head arithmetic and blame the body."
+    },
+    {
+      "id": "B07",
+      "severity": "source_static_review",
+      "finding": "The two newly downloaded Python source files contain imports, constant assignments and definitions, with no module-level model construction, subprocess, filesystem/network access, eval/exec, or monkey patching. Constructor initialization and forward operations run only after root invokes them.",
+      "action": "Direct root-controlled loading of these reviewed files is a bounded inference route; it is not a replication of the original training/audit kernels."
+    },
+    {
+      "id": "B08",
+      "severity": "interpretation",
+      "finding": "The official inference source itself documents numerical differences from RepOps training kernels. Model-inference parity cannot certify training-step reproducibility or data provenance.",
+      "action": "Keep wrapper parity, conversion parity, default-quantized compatibility and training audit as four distinct claims."
+    }
+  ],
+  "cpu_tokenizer_audit": {
+    "old_exposed_calibration_requests": 48,
+    "matched_reference_ids": 48,
+    "new_final_cases_accessed": false,
+    "new_model_calls": 0
+  },
+  "static_review": {
+    "modeling_open1b.py": {
+      "sha256": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+      "top_level_nodes": [
+        "Expr",
+        "ImportFrom",
+        "Import",
+        "ImportFrom",
+        "Import",
+        "Import",
+        "Import",
+        "ImportFrom",
+        "ImportFrom",
+        "ImportFrom",
+        "ImportFrom",
+        "ImportFrom",
+        "ImportFrom",
+        "Assign",
+        "Assign",
+        "ClassDef",
+        "ClassDef",
+        "FunctionDef",
+        "FunctionDef",
+        "ClassDef",
+        "ClassDef",
+        "ClassDef",
+        "ClassDef",
+        "ClassDef"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import math",
+        "from typing import Optional",
+        "import torch",
+        "import torch.nn as nn",
+        "import torch.nn.functional as F",
+        "from transformers import PreTrainedModel",
+        "from transformers.cache_utils import Cache, DynamicCache",
+        "from transformers.generation import GenerationMixin",
+        "from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask",
+        "from transformers.modeling_outputs import CausalLMOutputWithPast",
+        "from .configuration_open1b import Open1BConfig"
+      ]
+    },
+    "configuration_open1b.py": {
+      "sha256": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+      "top_level_nodes": [
+        "Expr",
+        "ImportFrom",
+        "ClassDef"
+      ],
+      "imports": [
+        "from transformers import PretrainedConfig"
+      ]
+    }
+  },
+  "minimal_reference_route": [
+    "Verify the pinned source files against independent HF blob metadata and the original checkpoint SHA256 before import/model construction.",
+    "Use a fresh subprocess with official PyTorch CPU, torch.no_grad/inference_mode and fixed threads. Construct the reviewed model on meta device to avoid a full duplicate allocation, then assign BF16-cast master tensors. Strictly allow only the144 omitted scale entries for quantized_forward=False; require all340 original entries for True.",
+    "Feed identical preregistered token-ID arrays, with no cache, into the exact upstream source and the local native model. Hook normalized final hidden state and retain final-token full-vocabulary logits and top tokens.",
+    "Run source BF16 on short and long synthetic probes; run source default W8A8 separately on a bounded short probe. Release the CPU model before the MLX GPU process; root owns serialization and trial accounting.",
+    "Calculate relative hidden/logit error, max/RMS error, distribution KL and top-token agreement. Do not retrofit a passing tolerance after seeing results. Qualify the supported baseline if the reference and local body are not sufficiently matched."
+  ],
+  "root_harness_deliverable": "residual_open1b/reference_parity.py (prepared separately; not executed by audit agent)",
+  "primary_web_sources": [
+    {
+      "title": "Gensyn OPEN-1B-SFT model card",
+      "url": "https://huggingface.co/Gensyn/open-1b-sft",
+      "supports": "Documented quantized and BF16 modes; source architecture and tokenizer-generation protocol."
+    },
+    {
+      "title": "OPEN-1B family modeling source",
+      "url": "https://huggingface.co/Gensyn/open-1b-base/blob/main/modeling_open1b.py",
+      "supports": "Cross-check of LSQ, normalization, rotary and block-window logic; actual inspected SFT local source is authoritative."
+    }
+  ],
+  "limitations": [
+    "No numerical source/converted model execution by this auditor.",
+    "Old README probe claims remain unreplicated in this audit.",
+    "Initial cache search was scoped to project, standard HF caches and source-name matches in Downloads/Documents/tmp; not a claim that every disk byte was searched.",
+    "No model-quality or loop-improvement conclusion follows from this static audit."
+  ]
+}

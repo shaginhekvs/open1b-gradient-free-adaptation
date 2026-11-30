@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "created_at": "2026-11-30T17:22:01.130358+00:00",
+  "scope": "Manuscript-only independent evidence and prose review using paper-writing skill and its review rubric; no new model inference or experimental trial. Parent owns PDF visual QA and full structural/export parity.",
+  "scientific_blockers": [],
+  "checks": {
+    "outcome_table_cells_verified": 33,
+    "behavior_table_counts_verified": 9,
+    "formal_component_contrasts_verified": 10,
+    "color_subgroup_counts_verified": 16,
+    "all_five_tex_html_tables_identical": true,
+    "asset_and_export_provenance_hashes_match": true,
+    "nine_claim_statuses_unchanged": true,
+    "inline_numerical_macros_verified": true,
+    "nine_citations_preserve_verified_primary_records": true
+  },
+  "argument_review": {
+    "concrete_example_before_mechanisms": true,
+    "inputs_target_representation_change_output_explained": true,
+    "loop_and_output_loci_distinguished": true,
+    "no_gradient_fitting_explicitly_supervised_96_labels_8192_entries": true,
+    "four_literal_coefficients_vs_4576_compiled_entries_eight_rows": true,
+    "only_secondary_readout_passes_registered_capability_conjunction": true,
+    "literal_rows_descriptive_despite_positive_95_interval": true,
+    "96_6667_component_intervals_not_simultaneous_guarantee": true,
+    "repair_vs_naive_not_gain_vs_unchanged": true,
+    "body_unchanged_not_improved_memory_storage": true,
+    "behavior_and_class_regressions_reported": true,
+    "custom_arc_protocol_not_leaderboard_comparable": true,
+    "independent_arithmetic_audit_not_independent_model_rerun": true,
+    "no_new_method_or_llm_authorship_advantage_claim": true
+  },
+  "skill_review": {
+    "status": "passed",
+    "distorts_user_intent": false,
+    "inappropriately_transfers_sirius_results_or_authorship": false,
+    "over_prescribes_sirius_format": false,
+    "reason": "Reader-facing mechanism/evidence workflow transfers explicitly; field/venue adaptation and user format choices take precedence. Two-column format is only a starting point; no forced database topic, thresholds, venue or author.",
+    "standing_preference_scope": "Paper writing only; ordinary explanations and status notes excluded."
+  },
+  "limits": [
+    "Bibliography substance/metadata inherits prior recorded primary-source verification, not a new independent literature replication.",
+    "Mechanism schematic and plot construction checked from retained generator; root owns visual inspection of compiled PDF and figures.",
+    "Source references and fixed-protocol caveats remain necessary to interpret CPU/reference scores; no production latency or general generation claim."
+  ],
+  "reviewed_hashes": {
+    "research/residual-open1b/manuscript/main.tex": "f6566bf935fc4b5a44a6b23ac0da20aaf8b71c1fe4862275ab3618321f0de7ae",
+    "research/residual-open1b/manuscript/index.html": "e2faa7e4bfd4ded76a7db3593dcad2fb5fc3861aed703e5cda92a759ff881bf6",
+    "research/residual-open1b/manuscript/assets-provenance.json": "b84e330a67ce6182b18f611aa29e3e4cbdd84b8c31f080e16a6f3c68b6f38e5a",
+    "research/residual-open1b/manuscript/references.bib": "6da2696988b994b1fd207039c821904d5703d5b3b2d542c7423422de314ce4b5",
+    "/Users/keshavsingh/.codex/skills/paper-writing/SKILL.md": "481b082b6ab69c953e9862afa14737a288cca18e3b9b85d03f2a97ff91982c0c"
+  },
+  "unchanged_scientific_evidence_sha256": {
+    "final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+    "final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+    "independent-final-audit.json": "17f7a36ac61a4efb485545a70c8b6794ba53bbd579079af3ec05ebd6d953c76c"
+  }
+}

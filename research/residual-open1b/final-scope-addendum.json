@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_first_final_model_inference",
+  "chosen_after_development": true,
+  "color_row_control": {
+    "role": "fixed descriptive mechanism reference to H02",
+    "kind": "control",
+    "development_eligible": false,
+    "no_formal_claim_or_promotion_regardless_final_result": true,
+    "all_cases": {
+      "arc": 913,
+      "memory": 640,
+      "updates": 256
+    },
+    "review": "Independent validity specialist approved scope before final inference; keeps max2primary+1secondary claims and alphaunchanged"
+  },
+  "identity_controls_omitted": [
+    "residual_uniform is identical to selected L06, so no redundant rerun"
+  ],
+  "row_independent_recompute_tolerance": {
+    "probability_max_abs": 0.0001,
+    "saved_prediction_arithmetic": "exact",
+    "near_tie_margin": 0.0002,
+    "ambiguities": "report separately; no exact independently recomputed row-prediction claim for ambiguous margins"
+  },
+  "interpretability": "interventions.py fixed first16 recall+16updates; original/relevant/nuisance variants; descriptive behavior only; duplicatecolors shift from original bijective generator",
+  "export": "Four artifacts (L06,L19,H02,fixed colorrowcontrol) exact fresh replay1casepersupportedtask; no exhaustiveequivalence or globalgeneration claim"
+}

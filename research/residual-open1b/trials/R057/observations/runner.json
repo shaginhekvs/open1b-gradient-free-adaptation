@@ -1,0 +1,11 @@
+{
+  "pid": 21475,
+  "parent_pid": 63943,
+  "trial": "R057",
+  "mode": "final",
+  "started_at": "2026-11-29T18:17:57.105857+00:00",
+  "hard_timeout_seconds": 7200.0,
+  "script_sha256": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+  "backend": "torch_cpu_originalLSQTrue",
+  "uses_GPU": false
+}

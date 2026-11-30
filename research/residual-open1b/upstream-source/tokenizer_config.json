@@ -1,0 +1,63 @@
+{
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "model_max_length": 4096,
+  "bos_token": null,
+  "eos_token": "<|eot|>",
+  "added_tokens_decoder": {
+    "0": {
+      "content": "<|endoftext|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    },
+    "1": {
+      "content": "<|begin_of_text|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    },
+    "2": {
+      "content": "<|start_header|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    },
+    "3": {
+      "content": "<|end_header|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    },
+    "4": {
+      "content": "<|eot|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    },
+    "5": {
+      "content": "<|pad|>",
+      "special": true,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "single_word": false
+    }
+  },
+  "chat_template": "{% for message in messages %}{% if message['role'] == 'system' %}{{ '<|start_header|>system<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'user' %}{{ '<|start_header|>user<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' + message['content'] + '<|eot|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header|>assistant<|end_header|>\\n\\n' }}{% endif %}",
+  "auto_map": {
+    "AutoTokenizer": [
+      null,
+      "tokenization_open1b.Open1BTokenizerFast"
+    ]
+  }
+}

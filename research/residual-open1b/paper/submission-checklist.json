@@ -1,0 +1,23 @@
+{
+  "artifact_status": "local technical research draft; not a venue submission",
+  "external_publication_authorized": false,
+  "invented_authors_or_affiliations": false,
+  "venue_rules": "not applicable until a venue is chosen",
+  "quantitative_cells": "aggregate correct/n/accuracy consistency checked",
+  "claims": "coordinator statuses preserved; no writer promotion",
+  "source_to_figure_and_table_mapping": "manifest.json",
+  "reference_metadata": "references.json plus references-supplement.json; scopes and unavailable source checks retained",
+  "figure_formats": [
+    "SVG",
+    "PNG"
+  ],
+  "figure_visual_inspection": "passed: writer and coordinator inspected PNG; 12 condition labels, 3 panels and numerals readable; no clipping observed",
+  "full_HTML_render": "unavailable: CUA inventory returned browsers=[] and error: The browser access host is unavailable; no browser-rendered layout inspection completed",
+  "independent_arithmetic_audit": "A separate worker independently recomputed raw-record scores, all reported intervals and gates, serialized head probabilities, row construction and approximate logits, source/input hashes, full checkpoint SHA and CPU-reference provenance. It found zero arithmetic mismatches. This is an arithmetic/provenance audit, not an independent full-model benchmark rerun.",
+  "submission_dependencies": [
+    "Author/affiliation approval if later supplied",
+    "Venue-specific format and license declarations if submission requested",
+    "Independent final numerical/prose review",
+    "Rendered figure/HTML inspection or precise unavailable-check disclosure"
+  ]
+}

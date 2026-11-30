@@ -1,0 +1,311 @@
+{
+  "version": 2,
+  "created_at": "2026-11-29T18:16:36.641197+00:00",
+  "status": "frozen_before_first_final_inference",
+  "conditions": {
+    "native": {
+      "type": "forward",
+      "artifact": {
+        "id": "B00_native",
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0
+      },
+      "trial": "R046"
+    },
+    "ensemble": {
+      "type": "forward",
+      "artifact": {
+        "id": "B00_native",
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0
+      },
+      "ensemble": true,
+      "trial": "R047"
+    },
+    "residual": {
+      "type": "forward",
+      "artifact": {
+        "id": "L06",
+        "mode": "residual",
+        "start": 8,
+        "end": 10,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "kind": "residual",
+      "development_eligible": true,
+      "trial": "R048"
+    },
+    "physical": {
+      "type": "forward",
+      "artifact": {
+        "id": "L19",
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "kind": "physical_step",
+      "development_eligible": true,
+      "trial": "R049"
+    },
+    "naive_residual": {
+      "type": "forward",
+      "artifact": {
+        "id": "matched_naive_residual",
+        "mode": "naive",
+        "start": 8,
+        "end": 10,
+        "passes": 2,
+        "gain": 1.0
+      },
+      "trial": "R050"
+    },
+    "naive_physical": {
+      "type": "forward",
+      "artifact": {
+        "id": "matched_naive_physical",
+        "mode": "naive",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0
+      },
+      "trial": "R051"
+    },
+    "physical_onepass": {
+      "type": "forward",
+      "artifact": {
+        "id": "scaled_single_pass",
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 1,
+        "gain": 0.5,
+        "step_weights": [
+          1.0
+        ]
+      },
+      "trial": "R052"
+    },
+    "head": {
+      "type": "head",
+      "artifact": {
+        "id": "H02",
+        "lambda": 0.001,
+        "alpha": 0.75
+      },
+      "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R034/head-weight.npy",
+      "alpha": 0.75,
+      "kind": "head",
+      "development_eligible": true,
+      "trial": "R053"
+    },
+    "head_random": {
+      "type": "head",
+      "artifact": {
+        "id": "head_random",
+        "kind": "normmatched_random",
+        "lambda": 0.001,
+        "alpha": 0.75
+      },
+      "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R037/head-weight.npy",
+      "alpha": 0.75,
+      "kind": null,
+      "development_eligible": false,
+      "trial": "R054"
+    },
+    "head_shuffle": {
+      "type": "head",
+      "artifact": {
+        "id": "head_shuffle",
+        "kind": "labelshuffle",
+        "lambda": 0.001,
+        "alpha": 0.75
+      },
+      "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R038/head-weight.npy",
+      "alpha": 0.75,
+      "kind": null,
+      "development_eligible": false,
+      "trial": "R055"
+    },
+    "color_row_control": {
+      "type": "row_forward",
+      "artifact": {
+        "id": "S01_color_control",
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0
+      },
+      "row_program_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R041/row-program.npz",
+      "kind": "control",
+      "development_eligible": false,
+      "claim_scope": "descriptive mechanistic control only; no promotion or claimslot regardless outcomes",
+      "trial": "R056"
+    },
+    "released_default_cpu": {
+      "type": "cpu_reference",
+      "admission_path": "research/residual-open1b/trials/R045/admission/admission.json",
+      "tasks": [
+        "arc",
+        "memory",
+        "updates"
+      ],
+      "kind": "control",
+      "development_eligible": false,
+      "artifact": {
+        "id": "original_default_CPU_LSQ",
+        "mode": "native",
+        "passes": 1,
+        "gain": 1.0,
+        "backend": "torch_cpu_originalLSQTrue"
+      },
+      "trial": "R057"
+    }
+  },
+  "hashes": {
+    "residual_open1b/campaign.py": "55667e398a3782e764722a84dd9b75b5b77c9c17f90b4abfbb7ad0e4018caa5d",
+    "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+    "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+    "residual_open1b/data.py": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13",
+    "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+    "residual_open1b/experiment.py": "7b33c0e67bf5628d7786ba747c4265eb2287ba5ecfc7f51967cf8eb8f5c833f3",
+    "research/residual-open1b/data-v3/memory/final.visible.jsonl": "305d1a5d49709d4764dd72c9138989b569f406bf7a914a7503507e852f8687fc",
+    "research/residual-open1b/data-v3/memory/selection.visible.jsonl": "d4aac887610ad0c9aa9d56f47474547674bdc9ac2b2a26e552f06abcfa82f3ab",
+    "research/residual-open1b/data-v3/memory/selection.evaluator.jsonl": "5a167ff20370969bb871df7db015cd4bbdc965c6a028d560af25d20be075f1a9",
+    "research/residual-open1b/data-v3/memory/final.evaluator.jsonl": "7019f9a036d56e40be442634944352b6e08a220343215d2c8e1ee8fef13600e0",
+    "research/residual-open1b/data-v3/memory/calibration.evaluator.jsonl": "47be0dda71896f9e97f3e5aa2346ccd674b3a75f790ee76cc151862d816f2744",
+    "research/residual-open1b/data-v3/memory/calibration.visible.jsonl": "cbf9a9d435e870385897e78e38954478fdf1728447f19783274b695c786aa724",
+    "research/residual-open1b/data-v3/updates/final.visible.jsonl": "7cc1b46d51b2f22ff2fe2f5d8a34fe0c44474254dd8c17b26776bf4ffb48f427",
+    "research/residual-open1b/data-v3/updates/selection.visible.jsonl": "0bc56a3796470f2d14f7207b11af80bdae36b01d48a1c157cdd4314d0c60fe7f",
+    "research/residual-open1b/data-v3/updates/selection.evaluator.jsonl": "a0aec1b404dede84a5c176d648c131b0d458ccd483c5cc4face4e3756037cbdc",
+    "research/residual-open1b/data-v3/updates/final.evaluator.jsonl": "bc0114a0ca1b743fdc1bd9445242c588c13f15d48bba4cf74479111ce2d25d70",
+    "research/residual-open1b/data-v3/updates/calibration.evaluator.jsonl": "c6c163ca82f6df4042c77939e62e1cd49bb5d7df7e21dc8b9ad19fd8a2475077",
+    "research/residual-open1b/data-v3/updates/calibration.visible.jsonl": "44d8a7c81427fc155b62f89de2b16a69fddd10f436d2ba6ff629c90ff7bc07ce",
+    "research/residual-open1b/data-v3/arc/final.visible.jsonl": "d2969d2de62a8e56c6e5adf5e520e3fc75d2af842bcad27b374628b61222d05c",
+    "research/residual-open1b/data-v3/arc/selection.visible.jsonl": "878ee0493c1c0e054a7b33b266cafb22b17683a0ae790055e46f4b71990658f0",
+    "research/residual-open1b/data-v3/arc/selection.evaluator.jsonl": "b02d332b7c37d84e767311468dab80837212d5d7ba1e6121a58266633273a0de",
+    "research/residual-open1b/data-v3/arc/final.evaluator.jsonl": "76a4fb06d93ff3857cbe5b7e25d3957c63445efaa843c7f8cc55c9d10437bb51",
+    "research/residual-open1b/data-v3/arc/calibration.evaluator.jsonl": "be1c3c76b8d5b1b5d401318d6b82377feefa960901bd0bbbc814d1d84f9e5372",
+    "research/residual-open1b/data-v3/arc/calibration.visible.jsonl": "33e91c41e4ff8e0570a9a845576bdcbb1784f4c4345fe4459d1d8280f6b37cb3",
+    "research/residual-open1b/data-v3/manifest.json": "fc8e0cab0616cd82417457bfc5c42e76076a00b66bd191a2628b03ef3082899a",
+    "research/residual-open1b/weight-proposals.json": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1",
+    "research/residual-open1b/task-head-fit-design.json": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86",
+    "research/residual-open1b/contract-v2.json": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+    "residual_open1b/selection.py": "904bf3bfe5983535d2abae461bd53e03e8dc60f42cb0b31793201e68cd06210f",
+    "research/residual-open1b/upstream-source/tokenization_open1b.py": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+    "research/residual-open1b/upstream-source/tokenizer_config.json": "f759b8a50c5cc049a68252650b7432319c6f15cd9deaed0de3f6e0cd79185572",
+    "research/residual-open1b/upstream-source/hf-metadata.json": "594fd5988d98e2f0bd88875dc5205958ea4286e8409f66ed3b929b86497acc64",
+    "research/residual-open1b/upstream-source/config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863",
+    "research/residual-open1b/upstream-source/tokenizer.json": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+    "research/residual-open1b/upstream-source/generation_config.json": "4601d3ec42e53e7a0683e5d52b774d5a46824c93d913389e8987b4c6865c0ebb",
+    "research/residual-open1b/upstream-source/README.md": "1ff6713ebba866c67573bdfed866584a63795d670778ceee8a5eb7438a548302",
+    "research/residual-open1b/upstream-source/chat_template.jinja": "9f03587c5edf98d543c12ac7a88de475ee839f8c23da61a31685831365313d16",
+    "research/residual-open1b/upstream-source/checkpoint-verification.json": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+    "research/residual-open1b/upstream-source/configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+    "research/residual-open1b/upstream-source/modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5",
+    "research/residual-open1b/baseline-development.json": "46bcb14d256da71c8ed75b44be5651d05066563ec667ed92e3b91e66c64276af",
+    "research/residual-open1b/trials/R011/execution.json": "147a35686c656b2f48736e54f829f8f93da9df838ed19b7230f71d78bd26e58c",
+    "research/residual-open1b/task-head-protocol-amendment.json": "7cb7219dbae09c782f7d3e057c19e42bb2ab32aef714cb206a1efe98958c6630",
+    "residual_open1b/head.py": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+    "residual_open1b/head_runner.py": "6f42d8927c928f5542164b43f0f5fdfc29b7eae12ea60ed8e4e94ac0704595a3",
+    "research/residual-open1b/trials/R011/observations/memory-calibration.jsonl": "dc58e4ac1035710470f66daef575d7239be3e1012a2f1b755909603bbffd6b70",
+    "research/residual-open1b/trials/R011/observations/memory-calibration.states.npz": "5d6db0151046499d159c0f990e1a769b71609a96e1cd94e616d93f09d0fb653b",
+    "research/residual-open1b/trials/R011/observations/memory-calibration.meta.json": "a953ccd1aaf2dd13c34e075e21213b043b077584984cdb39baf4fdc2b8eb2e24",
+    "research/residual-open1b/trials/R011/observations/memory-selection.jsonl": "02b4854b73dccddc83e318a4f421ad993a1ab3caeb79fde49db194c0a35e2b71",
+    "research/residual-open1b/trials/R011/observations/memory-selection.states.npz": "7941f6167b047e6fcf7c76eb124f0c17e58abf3b7c65a64a8786f33006e384ba",
+    "research/residual-open1b/trials/R011/observations/memory-selection.meta.json": "c71e1448a7331d5b4cec9e2e5b473baae228693286f2f6257fd479b6f92ef909",
+    "research/residual-open1b/trials/R011/observations/updates-calibration.jsonl": "df49307b82b087c933da2ea30bf1155cd59dd368a388e85e4781876f59ed4865",
+    "research/residual-open1b/trials/R011/observations/updates-calibration.states.npz": "76e853a11e8f71b751ab4cf5d8324a50011cccc4a77e8d6215687f1d905e5bd9",
+    "research/residual-open1b/trials/R011/observations/updates-calibration.meta.json": "c377ec18a6ad8033aec6e42df6236e8c463f179f81b395002fa56ef37b58d131",
+    "research/residual-open1b/trials/R011/observations/updates-selection.jsonl": "33446597646cc054c43e26cab1da584f6ef2432af07c0f74e356dafcf2353ecb",
+    "research/residual-open1b/trials/R011/observations/updates-selection.states.npz": "7eaf214bebaad5ff531190d2aa70476683b39722aee65417eaefe7965c1355cc",
+    "research/residual-open1b/trials/R011/observations/updates-selection.meta.json": "adbb71673d729a14923753092ce0fa1502cf7cae4f7d4cf1a7dcceaeff545177",
+    "residual_open1b/row_runner.py": "71f525264af9f09231291104710036ff7e8345a5f53b70afdb9e5473e715c182",
+    "residual_open1b/row_program.py": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe",
+    "research/residual-open1b/sparse-row-proposal.json": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+    "research/residual-open1b/calibration-packet-v2.json": "5e759e163ff65ba74421387cd5417a7f434c50de4dee3de4e5877e46d5a3c0cd",
+    "research/residual-open1b/sparse-row-provenance.json": "d18bf4d639f283f93e23275069b850ad7269fa0900295f13b9cf96dbffc1a104",
+    "research/residual-open1b/sparse-phase-plan.json": "3ef91710898e5fc3a187de6b94de41f492f8d929964649794a6683a9af12fdff",
+    "research/residual-open1b/contract-v3-addendum.json": "f6ca283a9c0785ad6ee6b8077e24a145465f64583e0d33529b30e6da9099a55e",
+    "research/residual-open1b/sparse-phase-prereg-review.json": "4cb0f8fa22ae89862e5af007ab300e1c2c7b6ada50c0f6bdb81917f9c26565cb",
+    "research/residual-open1b/calibration-unlabeled-rawmean-colour.npy": "a0256c821ebdd86844b678760a9fb356d366bd935e5b12227fdcceb9c14f9927",
+    "research/residual-open1b/calibration-unlabeled-rawmean-arc.npy": "4ca80beb4f6a8fec0728a74a21d7ad9e094daad925937a103a0a701e0eb38b2e",
+    "research/residual-open1b/trials/R011/observations/arc-calibration.jsonl": "09b014bcf36e03bacc6a6a1eea3b5c9dc62d7b9959a6cc9a301ce3ce529ce16a",
+    "research/residual-open1b/trials/R011/observations/arc-calibration.meta.json": "51c297740ab9ea922c3e7e3b13a2d1c51a306f58bf41bd5a11c14ca69f644a96",
+    "research/residual-open1b/trials/R011/observations/arc-calibration.states.npz": "bb630d29384cfb4487bd4c0a21432d0b9822755222bb0ab8af5370f6f5438de4",
+    "research/residual-open1b/trials/R011/observations/arc-selection.jsonl": "b81352ebab939905790e11c7f09d7e9a3a6e855fd373dd614a18bcd88d4761cb",
+    "research/residual-open1b/trials/R011/observations/arc-selection.meta.json": "328f32d8b52a69e6ad3e5aa15c33abaa61394f8c5b75d6d1752c5dbb1bdd8009",
+    "research/residual-open1b/trials/R011/observations/arc-selection.states.npz": "cd2f3db601e20d3a30895921e1a04e68801828cdfb7e27c192cf14be404b673c",
+    "residual_open1b/cpu_reference.py": "ce00143b3a975fb56dc987ac7b73186ab7e68cb1bb21c3c307391c41311b7dfe",
+    "residual_open1b/reference_parity.py": "ab3863062d1d88ebf64a5f71e747c93e1b259bc69a876551c3cd0942f371eadd",
+    "research/residual-open1b/parity-reference-lsq/results.json": "8eb7433c143057d7b39c5a4f6dd1c0b5c439d5f16b1dc7b7f3c3ae1c074616d1",
+    "research/residual-open1b/parity-reference-lsq/case-001.npz": "78719ab65e0734b1702367a593e86c34bee70ed57001d03829aebae040743dd3",
+    "research/residual-open1b/parity-reference-lsq/cases.json": "c85be7648cf0d4ae236839f14e8d9e454b9b2de69db7b0f02f137adc4cbd308a",
+    "research/residual-open1b/parity-reference-lsq/case-000.npz": "8afc99c641739b45350939328fecc1e3edee15f5eb1136ed91144d61df1c8d9f",
+    "research/residual-open1b/parity-reference-lsq/case-002.npz": "850571f2d42989b2f561ed3ec375afb7f8e49408daaa18fa4c065c5e72ae3ed7",
+    "research/residual-open1b/parity-reference-lsq/environment.json": "d260e6803a309f8f9df49f9c73e8f69630906e1cc45a301f7dd64c267a51a9fc",
+    "residual_open1b/quant_diagnostic.py": "8ceedb5f81d155c781560265b2ebd41bd1e636aeea6acec12a0f5684e5127be4",
+    "residual_open1b/merge_reference.py": "8f4b128ba2b910acace86c2d443c3f656ccaa33b2d774ae1b57eab40cb3fa416",
+    "residual_open1b/artifact.py": "d3037b00899d29dd7a93121c4a945122a87d979dea2c230bd86fa781143718e4",
+    "residual_open1b/admit.py": "7c48e41114ece5a8ab75a14ff3b8239a56bd2a150081c1126938ca1ea6e0a6ae",
+    "residual_open1b/intervention_runner.py": "0b5b4bdd35368e29b6be7c9a5de2df181fa4fbceca1ca161c82e67c4bf353468",
+    "residual_open1b/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "residual_open1b/verified_parity.py": "dd97382129cb81f8a70a54690796b7c8534415d0d700dd6f3aa5779b93c9d0d4",
+    "residual_open1b/export_verify.py": "6fb255da4984a85be54e67ab5a393b7d194679641352364cb232e4849570bb82",
+    "residual_open1b/uniform_head.py": "2a939ec0006d5c74ba0cb53e56d556006c4c273935899dba24c8c8c49d19e84d",
+    "residual_open1b/interventions.py": "3dbc4ea6040637027693837546e53aafae7289c301a607be4babad60d719d33d",
+    "residual_open1b/confirm.py": "a1a857110e9b081ba5bb119493b6002ebc3314f9eae54395bd8a7ff85bcbaf9c",
+    "research/residual-open1b/final-selection.json": "60f8f367729a87dfd23c4a47bd7a42d34dde05f6880a05dc02908567c6370e4c",
+    "research/residual-open1b/final-conditions-prepared.json": "1a255d4d115d743bcccb3bb992b1e4a67241060afb2b79fc7b84da379db27594",
+    "research/residual-open1b/final-scope-addendum.json": "855c391c82508fbe4027081eb5b54381a7839ff1a9a4d5e6857425ec4ac92a72",
+    "research/residual-open1b/sparse-row-independent-review.json": "fb16c09addeaf5b20088f9e0e4b151bc4552e46c2d975b6c99f2282705da60e5",
+    "research/residual-open1b/trials/R045/admission/results.json": "dd7237d4b1bd39efaf8c4643edd49f65c4269809dbd3420de0d87797bb72d579",
+    "research/residual-open1b/trials/R045/admission/runner.json": "6819dc065cf326dd2940cfe4fc6a3018b03ad1a906a10d6dbd8768bc285fa5a4",
+    "research/residual-open1b/trials/R045/admission/environment.json": "1831cf2e19a235526e30c766f060ac6524b8296950cdc398a58b88f1975d68f3",
+    "research/residual-open1b/trials/R045/admission/admission.json": "7314042e4441689a0aa42b3d0c0e0fc75f0db71dbb73acb040b384a4c19b0d2e",
+    "research/residual-open1b/trials/R041/row-program.npz": "d4c14073ed294f2229ce3f72675139a91dc633cade8ee04c3b4f5082b0820c15",
+    "research/residual-open1b/trials/R041/row-program.json": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458",
+    "research/residual-open1b/trials/R037/head-weight.npy": "ed11a1c9ae580fbc8ddf803357ab78c344e735f01b39ae428ec0bbe1f544277c",
+    "research/residual-open1b/trials/R038/head-weight.npy": "2f70033bd5cf2f84bec709dcd0140f0de0188fe1726eaebc6e057ab76b479bcb",
+    "research/residual-open1b/trials/R036/head-weight.npy": "0b0628adc6350a95e0334abaf01fffbca52f5eebd07837747dacb6b236c3e83e",
+    "research/residual-open1b/trials/R033/head-weight.npy": "1e8470aed81447d553067ac8b2e1ae17e815e943d1f031787476e9ab27ac95eb",
+    "research/residual-open1b/trials/R034/head-weight.npy": "1e8470aed81447d553067ac8b2e1ae17e815e943d1f031787476e9ab27ac95eb",
+    "research/residual-open1b/trials/R035/head-weight.npy": "0b0628adc6350a95e0334abaf01fffbca52f5eebd07837747dacb6b236c3e83e",
+    "research/residual-open1b/baseline-choice-v2.json": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5",
+    "research/residual-open1b/sparse-phase-freeze.json": "4f7eec95df390342e06eda3292cd59583948292375886121e48fbd902ebb7abb"
+  },
+  "checkpoint_stat": {
+    "size": 6432081672,
+    "mtime_ns": 1795971188921177530
+  },
+  "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+  "claims": "At most3 conjunctionclaims per contractv2+prospectivev3; controls may not be promoted",
+  "source_default_cpu": "ExacthiddenadmittedR045; measuredindependently, mergeddescriptive only; differentbackend noteditisolation",
+  "row_recomputation_tolerance": {
+    "probability_max_abs": 0.0001,
+    "saved_prediction_arithmetic": "exact",
+    "near_tie_margin": 0.0002,
+    "ambiguities": "report separately; no exact independently recomputed row-prediction claim for ambiguous margins"
+  },
+  "final_outputs_not_yet_opened": true,
+  "premeasurement_revision": "Independent static review requested two metadata lineage hashes; no model/task observations or frozeninput changed",
+  "revised_at": "2026-11-29T18:17:45.409281+00:00"
+}

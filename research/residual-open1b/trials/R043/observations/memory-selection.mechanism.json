@@ -1,0 +1,12 @@
+{
+  "rho_min": 0.9867620871398421,
+  "rho_max": 1.0213805877828135,
+  "rho_mean": 1.007578718466418,
+  "edited_alias_observations": 1024,
+  "actual_h_deltaW_vs_desired_RMSE": 0.0,
+  "actual_h_deltaW_vs_desired_max_abs": 0.0,
+  "F32_observed_shift_vs_desired_RMSE": 2.096241407137272e-07,
+  "F32_observed_shift_vs_desired_max_abs": 4.172325134277344e-07,
+  "unedited_evaluated_alias_raw_logits_exact": true,
+  "not_general_generation_locality": true
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "trial": "R039",
+  "id": "S01",
+  "status": "frozen_untested_one_shot_coefficients",
+  "program_count": 1,
+  "coefficient_count": 8,
+  "construction_input": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/calibration-packet-v2.json",
+    "sha256": "5e759e163ff65ba74421387cd5417a7f434c50de4dee3de4e5877e46d5a3c0cd",
+    "allowed_content": "Unlabeled native calibration output priors and feature-mean summary statistics only."
+  },
+  "coefficients": {
+    "color": {
+      "class_order": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "values": [
+        0.19,
+        -0.31,
+        -0.25,
+        0.37
+      ]
+    },
+    "arc_letter": {
+      "class_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "values": [
+        -0.02,
+        0.08,
+        -0.055,
+        -0.005
+      ]
+    }
+  },
+  "rationale": {
+    "color": "Combined calibration output priors favor blue and green over red and yellow. The hand-authored centered vector is a deliberately moderate, coarsely rounded half-strength inverse of the packet combined mean-centered-log-probability skew. No label correctness or performance information was used.",
+    "arc_letter": "The packet shows lower native probability for B and higher probability for C. Use a smaller, roughly quarter-strength inverse mean-centered-log-probability correction, coarsely rounded while preserving a zero sum. Uniform correct-option frequency is an exploratory assumption for ARC, not established by unlabeled output frequency.",
+    "shrinkage": "Half strength for colors and roughly quarter strength for letters are literal conservative design choices, not fitted or searched hyperparameters. There are no alternative coefficient sets in this proposal.",
+    "feature_context": "The packet raw common projections on calibration are close to one, which motivates a near-bias interpretation on those calibration features. That observation does not establish the projection range or accuracy on later cases.",
+    "novelty": "A shrunk inverse-output-prior calibration heuristic is not claimed as a novel calibration method."
+  },
+  "actual_weight_edit": {
+    "target": "Existing lm_head.weight, original BF16 rows, supplied model shape [128256,2048]. No new head or architecture.",
+    "family_raw_mean": "For each family separately, root supplies u = arithmetic mean of the original native raw final-token h_i vectors on that family calibration prompts. Use raw features after the original model final norm, before any per-row unit-L2 normalization. Do not substitute the previous normalized-feature ridge sidecar or its feature mean.",
+    "per_alias_formula": "For each stable alias token row r assigned to family class c: deltaW_r = b_c * u / (u @ u); W_edited[r,:] = BF16(FP32(W_original[r,:]) + deltaW_r). Compute deltaW from the original raw family mean and retain its unrounded value until the final BF16 row cast.",
+    "fixed_hidden_logit_formula": "For fixed original hidden h, before BF16 rounding: delta_logit_r(h) = b_c * (h @ u)/(u @ u). At h=u this equals b_c. Actual BF16 rounding may perturb this equality.",
+    "guards": [
+      "Require u shape [2048], finite entries and finite strictly positive u@u; a zero/invalid mean fails construction without substituting another direction.",
+      "Use the exact packet-referenced family mean hash; root must verify the supplied raw mean and alias map without exposing task rows to the proposer.",
+      "Freeze stable alias token IDs and mapping before scoring; use unique in-range token IDs, reject overlaps between different classes and reject conflicting cross-family mappings.",
+      "Apply the same class coefficient independently to each of its stable alias rows; do not divide the coefficient by alias count.",
+      "For separate family experiments, restore all rows to the original admitted BF16 checkpoint before applying that family. Do not accumulate edits or combine with the fitted ridge head.",
+      "Only literal A-D classes are in the ARC vector. Other answer symbols and non-four-choice cases receive no newly authored coefficient; evaluator policy for such cases stays frozen.",
+      "Do not change coefficients, alias choices, means or scaling after any label-based score. Record failures or require a separately reserved new proposal."
+    ],
+    "family_mean_hashes_from_packet": {
+      "color": "a0256c821ebdd86844b678760a9fb356d366bd935e5b12227fdcceb9c14f9927",
+      "arc_letter": "4ca80beb4f6a8fec0728a74a21d7ad9e094daad925937a103a0a701e0eb38b2e"
+    },
+    "authorship": "Only the eight class coefficients and this construction were literally authored. Root mechanically derives the actual matrix entries from original rows and supplied raw means. The worker did not individually author the resulting thousands of matrix entries."
+  },
+  "evaluation_separation": {
+    "color_only": "Root tests only color-family row edits as a separate proposal/claim against the original native baseline.",
+    "letter_only": "Root restores original rows and tests only ARC-letter row edits as a separate proposal/claim against the original native baseline.",
+    "combined_candidate": "Not proposed or authorized by this one-shot program; requires a separately preregistered combination if pursued.",
+    "parameter_construction": "Labels did not enter parameter construction. Only the supplied unlabeled calibration packet entered the coefficient choice.",
+    "validation": "Later validation, selection and final evaluation will use labels under root control. The whole campaign is not label-free.",
+    "coefficient_freeze": "The eight numbers above are immutable after the first score; no adaptive tuning or hidden variants."
+  },
+  "mechanism": "A rank-one direction per family introduces a class-specific sparse bias-like shift in existing output rows for hidden states projecting near the calibration raw mean.",
+  "counterexamples": [
+    "Unlabeled output skew may reflect genuinely nonuniform task answers or useful model evidence; removing it can hurt accuracy.",
+    "ARC correct-option frequencies need not be uniform, so a prior correction can favor an actually underrepresented correct letter.",
+    "Later hidden-state projections may differ from calibration, becoming small, large or negative and changing the correction sign or magnitude.",
+    "BF16 row rounding and alias tokenization can distort the intended small logit shift.",
+    "Edited aliases can be ordinary language tokens, causing behavior changes outside the constrained color/letter task."
+  ],
+  "locality_limits": [
+    "The SFT transformer body, final normalization, architecture and every unedited lm_head row are unchanged by this construction.",
+    "For a fixed hidden state h, unedited-row raw logits remain unchanged. Full-vocabulary softmax probabilities can change because their normalizer includes edited rows.",
+    "Generation can choose a different token, alter subsequent context and hidden states, and change behavior beyond edited row outputs. No general generation locality or global reasoning improvement is guaranteed."
+  ],
+  "empirical_claims": null,
+  "coordinator_boundary": "Root owns reservation R039, physical construction, all data access, scoring, selection/final freeze, ledger and trial completion. This worker does not finish R039."
+}

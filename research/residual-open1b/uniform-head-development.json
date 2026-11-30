@@ -1,0 +1,125 @@
+{
+  "head_uniform": {
+    "artifact": {
+      "id": "head_uniform",
+      "kind": "uniform_target_label_free_fit",
+      "lambda": 0.001,
+      "alpha": 0.75,
+      "matched_setting": "H02",
+      "target_probabilities": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R040/head-weight.npy",
+    "results": {
+      "memory": {
+        "calibration": {
+          "n": 64,
+          "correct": 36,
+          "accuracy": 0.5625,
+          "pair_accuracy": 0.34375,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 1.2089929642944566,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 13.470238084439188,
+          "token_layer_applications": 328848,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 128,
+          "correct": 72,
+          "accuracy": 0.5625,
+          "pair_accuracy": 0.328125,
+          "groups": 64,
+          "unanswered": 0,
+          "log_loss": 1.160538615230024,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 30.55146650702227,
+          "token_layer_applications": 656544,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      },
+      "updates": {
+        "calibration": {
+          "n": 32,
+          "correct": 32,
+          "accuracy": 1.0,
+          "pair_accuracy": 1.0,
+          "groups": 16,
+          "unanswered": 0,
+          "log_loss": 0.5389869300306833,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 11.305632625939324,
+          "token_layer_applications": 179472,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        },
+        "selection": {
+          "n": 64,
+          "correct": 64,
+          "accuracy": 1.0,
+          "pair_accuracy": 1.0,
+          "groups": 32,
+          "unanswered": 0,
+          "log_loss": 0.5360645653331072,
+          "log_loss_scope": "answeredonly; allanswered",
+          "model_seconds": 14.39311587344855,
+          "token_layer_applications": 358560,
+          "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+        }
+      }
+    },
+    "trial": "R040",
+    "fit": {
+      "method": "numerically_fitted_dual_ridge_uniform_target_no_gradients",
+      "literal_llm_authored_matrix_entries": false,
+      "scope": "secondary_memory_and_updates_control",
+      "rows": 96,
+      "labels_fit_n": 0,
+      "gold_labels_used_in_fit": false,
+      "lambda": 0.001,
+      "alpha": 0.75,
+      "matched_setting": "H02",
+      "target_probabilities": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "target_depends_on_gold": false,
+      "solver": "numpy_cholesky_two_solves",
+      "dtype": "float64",
+      "width": 2048,
+      "objective": "mean_squared_residual_plus_lambda_frobenius_squared",
+      "dual_diagonal_regularizer": 0.096,
+      "feature_normalization": "per_row_L2_floor_1e-12_no_learned_statistics",
+      "probability_floor_fit_only": 1e-09,
+      "source_feature_head": "immutable_native_final_normalized_readout",
+      "semantic_color_order": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "centered_output_columns": true,
+      "normalized_features_sha256": "0ef08c26f6e2d120684c32baf3bbc10a7e8c6994a2367c17cb86bf56939b64c2",
+      "baseline_probabilities_float64_sha256": "ef5c44819c905c507fcf3b3e467025ebb749f1d343d92e322939acf1e1b1c8b2",
+      "weights_float64_sha256": "b22bd7d99227648e1a64c5a35ec66ff16228429f83345529924b1ccd96f2ed78",
+      "calibration_residual_mse_before": 1.279341234219881,
+      "calibration_residual_mse_after": 0.08197423274900162,
+      "fit_scope": "Unlabeled fit only; the root-controlled evaluation campaign still uses labels for scoring.",
+      "source_sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+      "runner_sha256": "2a939ec0006d5c74ba0cb53e56d556006c4c273935899dba24c8c8c49d19e84d",
+      "weight_sha256": "c0a08f1ba76a5f2ac8a699f966a7ba7452aeae612453e736d83c1d0a2b1c8e88",
+      "runtime_weight_dtype": "float32; shared apply computesfloat64",
+      "wall_fit_seconds": 0.0026192079531028867,
+      "no_gradients": true,
+      "fit_labels_accessed": false,
+      "freeze_sha256": "60d2117e202017795f0532e95fec2aa518ea63b2e8edfab8fdfa6219f1a3f2e9",
+      "source_native_folder": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R011/observations"
+    }
+  }
+}

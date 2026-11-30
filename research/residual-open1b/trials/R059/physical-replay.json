@@ -1,0 +1,466 @@
+{
+  "before": [
+    {
+      "id": "arc:test:Mercury_7216318",
+      "tokens": 103,
+      "seconds": 0.48938670800998807,
+      "edit_reset_seconds": 0.04597441595979035,
+      "token_layer_applications": 2884,
+      "p": [
+        0.27011004090309143,
+        0.15899738669395447,
+        0.3727671205997467,
+        0.1981254667043686
+      ],
+      "prediction": 2,
+      "prompt_sha256": "540d4ab4a4b42e8c89c0d3abd48dc4cbaed6e7e960217d657bffb1e3ce4a7cc5",
+      "token_ids_sha256": "96ee2d0a99c984ae5351f8cfac79e668b7059e605dec3bcf87e61f97ed595427",
+      "diagnostics": {
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": true,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 132866.778363513,
+            "rms": 3016.5562569868484,
+            "feature_variance": 9094835.30354327,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 187820.85066897934,
+            "rms": 4239.344758765681,
+            "feature_variance": 17966247.051501803,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9289206686303413,
+            "relative_change_previous": 0.570104196492358
+          }
+        ],
+        "anchor_rms": 2160.0100075585387,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "an increase in the energy level of the deer"
+    },
+    {
+      "id": "residual:memory:final:0:0",
+      "tokens": 69,
+      "seconds": 0.11682795803062618,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 1932,
+      "p": [
+        0.10928905010223389,
+        0.6243380308151245,
+        0.22949743270874023,
+        0.03687550500035286
+      ],
+      "prediction": 1,
+      "prompt_sha256": "30e9ac6e17052da6fb476ea3d2ba98d86a1a1418b2a5b3b1e7353ea6b8716d10",
+      "token_ids_sha256": "0e6c5f45444c7e28809b815c1aadfee537ced0b4e941de9b0a640b81ca5346a9",
+      "diagnostics": {
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": true,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 130904.11309100107,
+            "rms": 2955.1448946011615,
+            "feature_variance": 8728107.394867832,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 179597.31596243393,
+            "rms": 4045.6957229607538,
+            "feature_variance": 16361254.450355455,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9393687710001539,
+            "relative_change_previous": 0.5329978099329595
+          }
+        ],
+        "anchor_rms": 2225.0142259327304,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "green"
+    },
+    {
+      "id": "residual:updates:final:0:0",
+      "tokens": 88,
+      "seconds": 0.11976554209832102,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 2464,
+      "p": [
+        0.32805827260017395,
+        0.5010063648223877,
+        0.1459084153175354,
+        0.025026952847838402
+      ],
+      "prediction": 1,
+      "prompt_sha256": "cce3f696a46e91d2e590499b818e1e695bb7c3e29d16ee5cc72a299bfa5ac439",
+      "token_ids_sha256": "35ac0d249f420416ff401bb21f6bc03c1b96a80b8cb41ed29ddc8a69095c0a22",
+      "diagnostics": {
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": true,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 128926.4805465271,
+            "rms": 2914.0501332549043,
+            "feature_variance": 8487391.276528269,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 177933.78813181174,
+            "rms": 4013.164558150981,
+            "feature_variance": 16100229.910313701,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9416019218809444,
+            "relative_change_previous": 0.5431409804534406
+          }
+        ],
+        "anchor_rms": 2199.515283853268,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "red"
+    }
+  ],
+  "after": [
+    {
+      "id": "arc:test:Mercury_7216318",
+      "tokens": 103,
+      "seconds": 0.15026629099156708,
+      "edit_reset_seconds": 4.683295264840126e-05,
+      "token_layer_applications": 2884,
+      "p": [
+        0.27011004090309143,
+        0.15899738669395447,
+        0.3727671205997467,
+        0.1981254667043686
+      ],
+      "prediction": 2,
+      "prompt_sha256": "540d4ab4a4b42e8c89c0d3abd48dc4cbaed6e7e960217d657bffb1e3ce4a7cc5",
+      "token_ids_sha256": "96ee2d0a99c984ae5351f8cfac79e668b7059e605dec3bcf87e61f97ed595427",
+      "diagnostics": {
+        "mode": "naive",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 132866.778363513,
+            "rms": 3016.5562569868484,
+            "feature_variance": 9094835.30354327,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 187820.85066897934,
+            "rms": 4239.344758765681,
+            "feature_variance": 17966247.051501803,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9289206686303413,
+            "relative_change_previous": 0.570104196492358
+          }
+        ],
+        "anchor_rms": 2160.0100075585387,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "an increase in the energy level of the deer"
+    },
+    {
+      "id": "residual:memory:final:0:0",
+      "tokens": 69,
+      "seconds": 0.11660229205153883,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 1932,
+      "p": [
+        0.10928905010223389,
+        0.6243380308151245,
+        0.22949743270874023,
+        0.03687550500035286
+      ],
+      "prediction": 1,
+      "prompt_sha256": "30e9ac6e17052da6fb476ea3d2ba98d86a1a1418b2a5b3b1e7353ea6b8716d10",
+      "token_ids_sha256": "0e6c5f45444c7e28809b815c1aadfee537ced0b4e941de9b0a640b81ca5346a9",
+      "diagnostics": {
+        "mode": "naive",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 130904.11309100107,
+            "rms": 2955.1448946011615,
+            "feature_variance": 8728107.394867832,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 179597.31596243393,
+            "rms": 4045.6957229607538,
+            "feature_variance": 16361254.450355455,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9393687710001539,
+            "relative_change_previous": 0.5329978099329595
+          }
+        ],
+        "anchor_rms": 2225.0142259327304,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "green"
+    },
+    {
+      "id": "residual:updates:final:0:0",
+      "tokens": 88,
+      "seconds": 0.12034433300141245,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 2464,
+      "p": [
+        0.32805827260017395,
+        0.5010063648223877,
+        0.1459084153175354,
+        0.025026952847838402
+      ],
+      "prediction": 1,
+      "prompt_sha256": "cce3f696a46e91d2e590499b818e1e695bb7c3e29d16ee5cc72a299bfa5ac439",
+      "token_ids_sha256": "35ac0d249f420416ff401bb21f6bc03c1b96a80b8cb41ed29ddc8a69095c0a22",
+      "diagnostics": {
+        "mode": "naive",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ],
+        "physical_layers": 24,
+        "layer_applications": 28,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 128926.4805465271,
+            "rms": 2914.0501332549043,
+            "feature_variance": 8487391.276528269,
+            "finite": true
+          },
+          {
+            "pass": 2,
+            "mean_token_l2": 177933.78813181174,
+            "rms": 4013.164558150981,
+            "feature_variance": 16100229.910313701,
+            "finite": true,
+            "mean_last_token_cosine_previous": 0.9416019218809444,
+            "relative_change_previous": 0.5431409804534406
+          }
+        ],
+        "anchor_rms": 2199.515283853268,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "red"
+    }
+  ],
+  "report": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/physical",
+    "export_metadata": {
+      "format": "sourceBF16-residual-adapter-v1",
+      "kind": "forward",
+      "source_recipe": {
+        "id": "L19",
+        "mode": "physical_step",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0,
+        "step_weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "runtime_recipe": {
+        "id": "L19",
+        "mode": "naive",
+        "start": 8,
+        "end": 12,
+        "passes": 2,
+        "gain": 1.0
+      },
+      "physical_overlay_baked": true,
+      "overlay_sha256": "5db5d456a9c36441135d7941367174d02f8581461ede797f2abfc4a734899b62",
+      "changed_matrix_count": 8,
+      "base": {
+        "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/upstream-source/model.safetensors",
+        "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+        "files": {
+          "research/residual-open1b/upstream-source/tokenization_open1b.py": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+          "research/residual-open1b/upstream-source/tokenizer_config.json": "f759b8a50c5cc049a68252650b7432319c6f15cd9deaed0de3f6e0cd79185572",
+          "research/residual-open1b/upstream-source/hf-metadata.json": "594fd5988d98e2f0bd88875dc5205958ea4286e8409f66ed3b929b86497acc64",
+          "research/residual-open1b/upstream-source/config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863",
+          "research/residual-open1b/upstream-source/tokenizer.json": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+          "research/residual-open1b/upstream-source/generation_config.json": "4601d3ec42e53e7a0683e5d52b774d5a46824c93d913389e8987b4c6865c0ebb",
+          "research/residual-open1b/upstream-source/README.md": "1ff6713ebba866c67573bdfed866584a63795d670778ceee8a5eb7438a548302",
+          "research/residual-open1b/upstream-source/chat_template.jinja": "9f03587c5edf98d543c12ac7a88de475ee839f8c23da61a31685831365313d16",
+          "research/residual-open1b/upstream-source/checkpoint-verification.json": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+          "research/residual-open1b/upstream-source/configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+          "research/residual-open1b/upstream-source/modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5"
+        },
+        "quantized_forward": false,
+        "base_not_bundled": true
+      },
+      "scope": "localcache-freefullprefixprototype; not upstreamHFstandalonecheckpoint",
+      "recipe_storage": "exactJSONfloatrepresentations; inferencecastsasfrozenmodel.py",
+      "source_hashes": {
+        "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+        "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+        "residual_open1b/artifact.py": "d3037b00899d29dd7a93121c4a945122a87d979dea2c230bd86fa781143718e4",
+        "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b"
+      }
+    },
+    "checks": [
+      {
+        "id": "arc:test:Mercury_7216318",
+        "prediction_equal": true,
+        "probabilities_exact": true,
+        "max_probability_difference": 0.0,
+        "both_answered": true
+      },
+      {
+        "id": "residual:memory:final:0:0",
+        "prediction_equal": true,
+        "probabilities_exact": true,
+        "max_probability_difference": 0.0,
+        "both_answered": true
+      },
+      {
+        "id": "residual:updates:final:0:0",
+        "prediction_equal": true,
+        "probabilities_exact": true,
+        "max_probability_difference": 0.0,
+        "both_answered": true
+      }
+    ],
+    "fresh_reload_passed": true,
+    "scope": "One fresh held-out example per supported task; exact decision replay. Not an exhaustive equivalence or generation-quality test."
+  }
+}

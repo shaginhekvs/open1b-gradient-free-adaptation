@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "fresh_instance_replay_case_pairs": 11,
+  "adapters": {
+    "residual": {
+      "case_pairs": 3,
+      "checks": [
+        {
+          "id": "arc:test:Mercury_7216318",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:memory:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:updates:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        }
+      ],
+      "metadata_and_base_source_hashes_match": true,
+      "details": {
+        "graph_recipe_exact": true,
+        "no_original_parameter_array_edit": true
+      }
+    },
+    "physical": {
+      "case_pairs": 3,
+      "checks": [
+        {
+          "id": "arc:test:Mercury_7216318",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:memory:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:updates:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        }
+      ],
+      "metadata_and_base_source_hashes_match": true,
+      "details": {
+        "overlay_matrices": 8,
+        "elements": 62914560,
+        "all_BF16_values_match_scaled_original_source": true,
+        "no_double_scaling_recipe": true
+      }
+    },
+    "head": {
+      "case_pairs": 2,
+      "checks": [
+        {
+          "id": "residual:memory:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:updates:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        }
+      ],
+      "metadata_and_base_source_hashes_match": true,
+      "details": {
+        "float32_sidecar_weights_exact_selected_file": true,
+        "parameters": 8192,
+        "not_baked_original_lm_head": true
+      }
+    },
+    "color_row_control": {
+      "case_pairs": 3,
+      "checks": [
+        {
+          "id": "arc:test:Mercury_7216318",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:memory:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        },
+        {
+          "id": "residual:updates:final:0:0",
+          "before_after_exact": true,
+          "archived_final_probability_difference": 0.0
+        }
+      ],
+      "metadata_and_base_source_hashes_match": true,
+      "details": {
+        "original_row_program_copy_exact": true,
+        "source_recipe_validated_in_raw_audit": true
+      }
+    }
+  },
+  "scope": "Independent CPU audit of recordedbefore/after predictions, serializedarrays andmanifestlineage; freshsourceinstances wereexecutedbyfrozenR059driver, not independently rerunbythisauditor. Oneexample/supportedtaskisnotexhaustiveequivalence orqualitybenchmark.",
+  "full_checkpoint_hash": "ReuseindependentrawauditfullSHA plusunchangedstat; frozendriverrecordsfullmasterverificationoneachfreshadapterload. No newmodelcalls.",
+  "source_hashes": {
+    "research/residual-open1b/adapters/residual/adapter.json": "8a80657f16eddf2d13bec66ffb2f2187a6dba6b86748cf4bafcee6297dad92ec",
+    "research/residual-open1b/trials/R059/residual-replay.json": "e2472ff2c9428ede761a42582b987d924edd11e2b4b67e5fa85b48920643167f",
+    "research/residual-open1b/adapters/physical/adapter.json": "0c9bf6d4fdeca30582e23c4b293f49ee678033c7108c4fae98c620a435d5e2cd",
+    "research/residual-open1b/trials/R059/physical-replay.json": "4df102f389c906d32109da66b499b5469c3ddc80a84449b1b61ad049b11a2229",
+    "research/residual-open1b/adapters/head/adapter.json": "f3b0db7a9232dee915c335747650b324ad1066c74fc0d5e1a2962f9a923adf5a",
+    "research/residual-open1b/trials/R059/head-replay.json": "f2cc27b6d47eec5e1f57df55a2742c5c86b9f20472f73af8cc99f04a2038c867",
+    "research/residual-open1b/adapters/color_row_control/adapter.json": "ed74a47468dd516806d989bf10d4393e96163daa777a40288d995017d8ebc2c6",
+    "research/residual-open1b/trials/R059/color_row_control-replay.json": "7d4095a1c21ab8b95622656f7988c46e208a6bac96fd3b0d6bccb59aed282f59",
+    "research/residual-open1b/artifact-verification.json": "65939d6351a0595e087be633a8119f3ff1cf0de33b2e2ca6067319bfddd7681c"
+  },
+  "generator_sha256": "1903d113e2890444a0c3c43cf1d5f8d4540856f3678ed79d07c021289fafd05b"
+}

@@ -1,0 +1,107 @@
+{
+  "generator_sha256": "c5e89e7812ab2b1160a08ff85d30b4f3ede52d33e905cc1e08bb4c2b693694ae",
+  "software": {
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "source_hashes": {
+    "manuscript/evidence-manifest.json": "322ca521e1dd4faa4b26bcd649d08b180a8340c8ca10bfd94f3f6004d1634874",
+    "final-results.json": "691759f2e8710a95857a24ef4ded840722aa288da343c5d7d6f9fa63465610a5",
+    "final-freeze.json": "960032fdbaa29e38fda3fb8af5a53058f7880898b805ea34d828b6f1e8891ba9",
+    "contract-v2.json": "4d6f37d1f967e562ddb05d4056f89244043d160705717bdd61810324b07e434f",
+    "color-decision-analysis.json": "7c8c6983e5063ceda20ca32487a25575e64fe0d54d7060c9538f0d6f3a7bf1ee",
+    "intervention-results.json": "fe471a2344306454941a3e2c06ef4a39795c16cfe03c3e1127139cb30153a224",
+    "loop-dynamics-summary.json": "9d09a7090d8b8e1ea4ad863a62d370074fab79cab7e77e0a195befe8b227f21d",
+    "trials/R041/row-program.json": "5922f796299c87c2b8ec9672ef7366589eca3c302b21587b5080c5a820e4d458",
+    "paper/references.json": "d26498b617baa41fbe8d20ddcadaa7f3013ce67836a7605118f1a2f630d4ed58",
+    "paper/references-supplement.json": "d58faede6738e0666239c2a0aaf328a73f669f56b3dbc09d4933793fbcc6e52d"
+  },
+  "tables": {
+    "splits.tex": {
+      "source_reports": [
+        "manuscript/evidence-manifest.json",
+        "final-results.json",
+        "final-freeze.json",
+        "contract-v2.json",
+        "color-decision-analysis.json",
+        "intervention-results.json",
+        "loop-dynamics-summary.json",
+        "trials/R041/row-program.json"
+      ],
+      "rows": 3,
+      "caption": "Disjoint splits used for construction, selection and final reporting. Synthetic uncertainty uses complete two-case pairs. ARC splits follow official train, validation and test sources after prior-exposure exclusions."
+    },
+    "outcomes.tex": {
+      "source_reports": [
+        "manuscript/evidence-manifest.json",
+        "final-results.json",
+        "final-freeze.json",
+        "contract-v2.json",
+        "color-decision-analysis.json",
+        "intervention-results.json",
+        "loop-dynamics-summary.json",
+        "trials/R041/row-program.json"
+      ],
+      "rows": 12,
+      "caption": "Final correct counts (accuracy in percent). The fitted and control sidecars support only four-color decisions, so ARC is not measured for them. Literal output rows are a diagnostic control, not an additional registered success. The CPU reference changes arithmetic/backend as well as quantization mode; it is contextual, not an isolated edit comparison."
+    },
+    "formal.tex": {
+      "source_reports": [
+        "final-results.json"
+      ],
+      "rows": 10
+    },
+    "behavior.tex": {
+      "source_reports": [
+        "manuscript/evidence-manifest.json",
+        "final-results.json",
+        "final-freeze.json",
+        "contract-v2.json",
+        "color-decision-analysis.json",
+        "intervention-results.json",
+        "loop-dynamics-summary.json",
+        "trials/R041/row-program.json"
+      ],
+      "rows": 3,
+      "caption": "Fixed behavioral diagnostics: each cell has denominator 16. Switch requires both the original and relevant-fact variant to be correct; invariance alone can include consistent mistakes. Current-fact changes and other/stale-fact changes are different interventions. These correlated, small-sample rates are descriptive."
+    },
+    "color-counts.tex": {
+      "source_reports": [
+        "manuscript/evidence-manifest.json",
+        "final-results.json",
+        "final-freeze.json",
+        "contract-v2.json",
+        "color-decision-analysis.json",
+        "intervention-results.json",
+        "loop-dynamics-summary.json",
+        "trials/R041/row-program.json"
+      ],
+      "rows": 4,
+      "caption": "Recall correct counts by true color. All four subgroups are shown, including blue and green regressions. This is descriptive subgroup accounting, not four new superiority tests."
+    }
+  },
+  "figures": {
+    "mechanism": "Implemented architecture schematic; no timing/performance evidence",
+    "recall-effects": "final-results paired descriptive95% intervals; registered96.6667% tests reported separately",
+    "class-shifts": "color-decision-analysis finalmicroclassrates; descriptive, no newtests"
+  },
+  "output_hashes": {
+    "numbers.tex": "4e6af5e7bab1c3de0a4b05e438fd05758c8ed711ffc7fd37b37f21748f42bac0",
+    "references.bib": "6da2696988b994b1fd207039c821904d5703d5b3b2d542c7423422de314ce4b5",
+    "numbers.json": "e624302953b30b5c1e87233821b6e7afcb8a945f2928c6e74015ad884f6c8638",
+    "tables/outcomes.tex": "66116d051b768a4338c4bf67474e13c2d6edd436e809460105d5852755432dd0",
+    "tables/formal.tex": "d1fa4b7b3d30646c9d974411b60217866e24562023715db62d7385024ba4c2e6",
+    "tables/color-counts.tex": "2a64f45d2020ab8d8bd539c585cf7ad8344ca5079a24b0fd6b8a97b8b3ea453c",
+    "tables/behavior.tex": "02c2efe9d0bf4fbf917405472d131a2fd0d1bccdc424e5254cabad766da8a979",
+    "tables/splits.tex": "09ead4c2871f438c45d4551fedf30efdcaaeb5132a5edce0d724a05666f02516",
+    "figures/mechanism.png": "400f31ec33885688cba37cefd01f1332ac1e5128998f1148bf62a65ee90316cf",
+    "figures/recall-effects.svg": "a7b34a11145e75bde7c9b92abb1aa81f43372b7ddddfaf8cc1863baa41e55858",
+    "figures/class-shifts.pdf": "639f463664a14b739eac876fb69f6041ac37458f3c20cbc326b961fe01b92689",
+    "figures/mechanism.pdf": "193df2149d7fc0d76943f0b3d7a012381dadd99feb1f41ae55e890489c778d3d",
+    "figures/class-shifts.png": "5aab918709454fe0b3b8005feb4616b54fea86c3b4777e4c95d822f2a0c32fde",
+    "figures/class-shifts.svg": "69e9f0337045940cf7142c715b7530fb771b5ef0f83a1b80fae931473df582ba",
+    "figures/recall-effects.pdf": "06171ebf5e42cb82026aeebfe3d8abca4d546ddfe9df3e41b63cfa1685458173",
+    "figures/mechanism.svg": "2ed3b7f8d6b22ca7af1c04b6b9176cc5f28f0851c6189430679e0adc5d203a33",
+    "figures/recall-effects.png": "5d0aada9b7ea4708202da8831ed5e9fa4cc033329d44c9717bb349abc30108bc"
+  }
+}

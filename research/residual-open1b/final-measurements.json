@@ -1,0 +1,495 @@
+{
+  "conditions": {
+    "native": {
+      "arc": {
+        "n": 913,
+        "correct": 235,
+        "accuracy": 0.2573932092004381,
+        "pair_accuracy": 0.2573932092004381,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.4482404994379343,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 183.60546429862734,
+        "token_layer_applications": 1860144
+      },
+      "memory": {
+        "n": 640,
+        "correct": 332,
+        "accuracy": 0.51875,
+        "pair_accuracy": 0.2875,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.0964486891857548,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 310.6613462870009,
+        "token_layer_applications": 3290448
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.21313724482596247,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 80.7405122963246,
+        "token_layer_applications": 1432992
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "ensemble": {
+      "arc": {
+        "n": 913,
+        "correct": 234,
+        "accuracy": 0.25629791894852133,
+        "pair_accuracy": 0.25629791894852133,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.3948709546202236,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 224.5455676157726,
+        "token_layer_applications": 3720288
+      },
+      "memory": {
+        "n": 640,
+        "correct": 339,
+        "accuracy": 0.5296875,
+        "pair_accuracy": 0.3,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.0802662416952267,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 351.2870706471149,
+        "token_layer_applications": 6580896
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.23100405649494654,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 191.80189925222658,
+        "token_layer_applications": 2865984
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "residual": {
+      "arc": {
+        "n": 913,
+        "correct": 230,
+        "accuracy": 0.25191675794085433,
+        "pair_accuracy": 0.25191675794085433,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.453031009037987,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 179.6047119051218,
+        "token_layer_applications": 2015156
+      },
+      "memory": {
+        "n": 640,
+        "correct": 317,
+        "accuracy": 0.4953125,
+        "pair_accuracy": 0.253125,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.1453742248342405,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 337.5493427994661,
+        "token_layer_applications": 3564652
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.24929066855693316,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 98.72189321101177,
+        "token_layer_applications": 1552408
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.12945577002178,
+        "across_case_variance": 281.55318073231354,
+        "effective_rank": 15.074180823734203,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "physical": {
+      "arc": {
+        "n": 913,
+        "correct": 212,
+        "accuracy": 0.2322015334063527,
+        "pair_accuracy": 0.2322015334063527,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.588974781446699,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 119.29513255576603,
+        "token_layer_applications": 2170168
+      },
+      "memory": {
+        "n": 640,
+        "correct": 315,
+        "accuracy": 0.4921875,
+        "pair_accuracy": 0.315625,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.0975659087539285,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 207.71327902772464,
+        "token_layer_applications": 3838856
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.25726871172480964,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 74.2869536653161,
+        "token_layer_applications": 1671824
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.47116847041649,
+        "across_case_variance": 384.9807539331341,
+        "effective_rank": 15.525132729191844,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "naive_residual": {
+      "arc": {
+        "n": 913,
+        "correct": 197,
+        "accuracy": 0.2157721796276013,
+        "pair_accuracy": 0.2157721796276013,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.623446813881521,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 106.1209347420372,
+        "token_layer_applications": 2015156
+      },
+      "memory": {
+        "n": 640,
+        "correct": 213,
+        "accuracy": 0.3328125,
+        "pair_accuracy": 0.121875,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.422672077925182,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 172.5169171942398,
+        "token_layer_applications": 3564652
+      },
+      "updates": {
+        "n": 256,
+        "correct": 219,
+        "accuracy": 0.85546875,
+        "pair_accuracy": 0.71875,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.5965290627517108,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 69.8962526251562,
+        "token_layer_applications": 1552408
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.80966121826418,
+        "across_case_variance": 223.98317652164815,
+        "effective_rank": 10.54540315934916,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "naive_physical": {
+      "arc": {
+        "n": 913,
+        "correct": 211,
+        "accuracy": 0.23110624315443593,
+        "pair_accuracy": 0.23110624315443593,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.6318396922418343,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 111.90192083339207,
+        "token_layer_applications": 2170168
+      },
+      "memory": {
+        "n": 640,
+        "correct": 225,
+        "accuracy": 0.3515625,
+        "pair_accuracy": 0.1,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.4363440273663524,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 181.0552879042225,
+        "token_layer_applications": 3838856
+      },
+      "updates": {
+        "n": 256,
+        "correct": 193,
+        "accuracy": 0.75390625,
+        "pair_accuracy": 0.515625,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.7298523922152743,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 78.13401521497872,
+        "token_layer_applications": 1671824
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.27368174305671,
+        "across_case_variance": 256.79651051269565,
+        "effective_rank": 9.446657840517203,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "physical_onepass": {
+      "arc": {
+        "n": 913,
+        "correct": 202,
+        "accuracy": 0.2212486308871851,
+        "pair_accuracy": 0.2212486308871851,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 2.050781645299217,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 97.39845292421523,
+        "token_layer_applications": 1860144
+      },
+      "memory": {
+        "n": 640,
+        "correct": 174,
+        "accuracy": 0.271875,
+        "pair_accuracy": 0.228125,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.932737975482194,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 151.34586004144512,
+        "token_layer_applications": 3290448
+      },
+      "updates": {
+        "n": 256,
+        "correct": 188,
+        "accuracy": 0.734375,
+        "pair_accuracy": 0.5625,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.6032934076560683,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 65.52237858180888,
+        "token_layer_applications": 1432992
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 93.70330664525962,
+        "across_case_variance": 618.7650530226738,
+        "effective_rank": 12.975639816849133,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "head": {
+      "memory": {
+        "n": 640,
+        "correct": 409,
+        "accuracy": 0.6390625,
+        "pair_accuracy": 0.46875,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 0.9449431166117795,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 310.6613462870009,
+        "token_layer_applications": 3290448,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.1747852766545806,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 80.7405122963246,
+        "token_layer_applications": 1432992,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "head_random": {
+      "memory": {
+        "n": 640,
+        "correct": 336,
+        "accuracy": 0.525,
+        "pair_accuracy": 0.30625,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.0876253653736705,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 310.6613462870009,
+        "token_layer_applications": 3290448,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.21709504125222723,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 80.7405122963246,
+        "token_layer_applications": 1432992,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "head_shuffle": {
+      "memory": {
+        "n": 640,
+        "correct": 332,
+        "accuracy": 0.51875,
+        "pair_accuracy": 0.30625,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.1625438957850986,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 310.6613462870009,
+        "token_layer_applications": 3290448,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "updates": {
+        "n": 256,
+        "correct": 253,
+        "accuracy": 0.98828125,
+        "pair_accuracy": 0.9765625,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.5155032151252857,
+        "log_loss_scope": "answeredonly; allanswered",
+        "model_seconds": 80.7405122963246,
+        "token_layer_applications": 1432992,
+        "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    },
+    "color_row_control": {
+      "arc": {
+        "n": 913,
+        "correct": 235,
+        "accuracy": 0.2573932092004381,
+        "pair_accuracy": 0.2573932092004381,
+        "groups": 913,
+        "unanswered": 0,
+        "log_loss": 1.4482404994379343,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 98.60790704237297,
+        "token_layer_applications": 1860144
+      },
+      "memory": {
+        "n": 640,
+        "correct": 366,
+        "accuracy": 0.571875,
+        "pair_accuracy": 0.375,
+        "groups": 320,
+        "unanswered": 0,
+        "log_loss": 1.009272654336344,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 153.4530389792053,
+        "token_layer_applications": 3290448
+      },
+      "updates": {
+        "n": 256,
+        "correct": 256,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 128,
+        "unanswered": 0,
+        "log_loss": 0.18135192646245835,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 68.08427670784295,
+        "token_layer_applications": 1432992
+      },
+      "readout_summary": {
+        "cases": 640,
+        "mean_l2": 94.42908967650358,
+        "across_case_variance": 276.61505395005054,
+        "effective_rank": 16.491548722214002,
+        "scope": "normalizedfinaltokenreadout; not whole-networkcontraction"
+      }
+    }
+  },
+  "dirs": {
+    "native": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations",
+    "ensemble": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R047/observations",
+    "residual": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R048/observations",
+    "physical": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R049/observations",
+    "naive_residual": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R050/observations",
+    "naive_physical": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R051/observations",
+    "physical_onepass": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R052/observations",
+    "head": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R053/observations",
+    "head_random": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R054/observations",
+    "head_shuffle": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R055/observations",
+    "color_row_control": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R056/observations"
+  },
+  "state_dirs": {
+    "native": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations",
+    "ensemble": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R047/observations",
+    "residual": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R048/observations",
+    "physical": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R049/observations",
+    "naive_residual": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R050/observations",
+    "naive_physical": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R051/observations",
+    "physical_onepass": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R052/observations",
+    "head": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations",
+    "head_random": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations",
+    "head_shuffle": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R046/observations",
+    "color_row_control": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R056/observations"
+  }
+}

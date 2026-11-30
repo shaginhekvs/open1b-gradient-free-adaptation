@@ -1,0 +1,12 @@
+{
+  "id": "R006",
+  "hypothesis": "Implement a source-equivalentMLX baseline preserving embeddingnorm, gain oporder, blockalignedmask and optional LSQ quantizedforward",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "independentupstreamsame-tokenparitybeforebenchmarkclaims"
+}

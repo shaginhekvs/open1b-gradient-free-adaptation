@@ -1,0 +1,233 @@
+{
+  "review": "Independent static premeasurement review v3",
+  "created_at": "2026-11-29T17:07:12.595408+00:00",
+  "trial_scope": "R003reviewcontinuation; no additionalmodelproposals ormeasurements",
+  "status": "Model/evaluator premeasurement static review PASS; versionedcontract andexactacceptancechoices ownedbycoordinatorbeforefreeze",
+  "source_hashes": {
+    "research/residual-open1b/PLAN.md": "a83b8430e27db37027d423978006540778db5ca88912d5c384966aa189a19632",
+    "research/residual-open1b/baseline-choice-v2.json": "50fbb091367e89822541f0e1ef77a31389e134de237250266f4fabab18da17a5",
+    "research/residual-open1b/baseline-admission.json": "a9d52dfcecacb020cabed57445e242e4b464a6fcf5171245516c052170226afc",
+    "research/residual-open1b/evaluator-admission.json": "4e048177556fcc3149a263409fc00ad582c77cffda87bf00756111d1e8d3a1bf",
+    "research/residual-open1b/parity-bf16-comparison.json": "18b7db93c11c38b721a5e7930295060be07468ede95142f1ca0e4b32a6e873b2",
+    "research/residual-open1b/parity-lsq-comparison.json": "52a8451d6da31d2959536b04a278f9f5a6564defde89d460c30f2fbe76c8d59e",
+    "research/residual-open1b/task-head-fit-design.json": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86",
+    "research/residual-open1b/contract.json": "29410e300bc919ea9643971ffc81f1faa6b0592ad741df9ab61406d6c64a1f47",
+    "research/residual-open1b/weight-proposals.json": "bc221a5f1ce51281b7494377cab187180a20f63fb01b36948026484e3c3eabe1",
+    "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+    "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+    "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+    "residual_open1b/data.py": "8cf2ebea7199605684dc7ae3604936d57f8a5896c1fae3dc6eb74d32f721ff13",
+    "research/residual-open1b/data-v3/manifest.json": "92d17d1cca66de00fd5944cc274564c5af106503f4731998496623f0bb71252d",
+    "research/residual-open1b/data-v3-amendment.json": "6279209ed723dac10036c5f1e84a68ac12002feab9c095c9f5148d224178801e"
+  },
+  "execution": {
+    "GPU_calls": 0,
+    "model_calls": 0,
+    "final_rows_or_labels_read_in_this_review": false,
+    "CPU_invariant_test": "evaluator-cpu-checks.json passed against updatedevaluatorSHA; priorchecks preserved prehealing",
+    "source_edits": false,
+    "ledger_changes": false
+  },
+  "validated_static_findings": [
+    {
+      "id": "V1",
+      "finding": "model.load_base explicitly selects verified source BF16(False), quantweightcacheFalse. make_masks uses source causal/window/blockoverlay geometry inmanualadapter. K1 avoids residual cancellation and reset coversalloldwindows.",
+      "evidence": [
+        "residual_open1b/model.py",
+        "residual_open1b/verified_base.py",
+        "evaluator-admission.json"
+      ]
+    },
+    {
+      "id": "V2",
+      "finding": "ARC sentinelhealing implements pinned _encode_healed policy, memorykeeps fixedcolourprefix. prompt_token hashes distinguish healed IDs fromrawrenderedtext. Aliaschecks rejectprefixinstability.",
+      "evidence": [
+        "residual_open1b/evaluate.py",
+        "upstream-source/tokenization_open1b.py",
+        "evaluator-admission.json"
+      ]
+    },
+    {
+      "id": "V3",
+      "finding": "R007 preregistered KL<.01, logitrelativeL2<.05 onallprobes, >=2/3top1agreement. BF16passes3/3; LSQfails relative/KL andtop1. ExcludingLSQisrequired; firstlinear equality doesnotrepairfullnetworkmismatch.",
+      "evidence": [
+        "trials/R007/hypothesis.json",
+        "parity-bf16-comparison.json",
+        "parity-lsq-comparison.json",
+        "baseline-choice-v2.json"
+      ]
+    },
+    {
+      "id": "V4",
+      "finding": "R009actualtokenizer checks coverallvisibledata withouttasklabels: ARC45-213tokens, recall69-423, updates88-443; allunder4096 andcurrentmaxunder512. K1/resetmaxdifference0.",
+      "evidence": [
+        "evaluator-admission.json"
+      ]
+    },
+    {
+      "id": "V5",
+      "finding": "Evaluator saves rawwindowstates andnormalizedlasttokenreadout, validatesordereduniqueIDs/probabilities, countsunansweredwrong. Poisonedgold/ID/groupmetadata cannotalterrequests. Ensemblefeaturesrepresentfirstprompt only.",
+      "evidence": [
+        "residual_open1b/evaluate.py",
+        "evaluator-cpu-checks.json"
+      ]
+    }
+  ],
+  "freeze_reconciliations": [
+    {
+      "id": "F01",
+      "priority": "required_before_freeze",
+      "issue": "contract.json isstillinitial: finalARC512 andmax2finalistsperarm conflictwithPLAN913ARC/2primarytotal.",
+      "resolution": "Rootcreatescontract-v2: active data-v3 ARC913/recall640/update256; max2primarytotal plusmax1secondary; exacttailsandselectionrules; initialcontractpreserved."
+    },
+    {
+      "id": "F02",
+      "priority": "required_for_unambiguous_baseline",
+      "issue": "baseline-admission.json hasstale candidate_baseline defaultLSQ despitefailedLSQadmission; verified-base-notes isimplementation-era pendingvalidation.",
+      "resolution": "Freeze baseline-choice-v2 asauthoritativeacceptedvariant; markstale summaries superseded viaappend-only amendment. Report BF16 source-supportedvariant, notvalidateddefaultLSQ ortrainingstackreplay."
+    },
+    {
+      "id": "F03",
+      "priority": "required_claim_scope",
+      "issue": "R004head-design sealedrecall320 isstale; goalunseennames/paraphrases isunsupported bysame12-name pool andsamepromptfamily acrosssplits. PLANstep8saysrecall/updateimprovement while newsecondarygate proposesrecallsuperiority andupdateNI.",
+      "resolution": "Rootfreezesheadamendment: finalrecall640/update256; onlynewbindings/combinationswithshared12-name pool andsharedtemplate; updatesnoninferiority, notpromisedimprovement."
+    },
+    {
+      "id": "F04",
+      "priority": "required_before_freeze",
+      "issue": "Retainedinputdistinction/noncollapse notyetnumericallyspecified. Rawwindowstateshave differentlayerboundaries acrosscandidates.",
+      "resolution": "Freezeoperationalthresholds beforefitnessmetrics. Recommendnormalizedfinalreadout across-casevariance/effectiverank ratios>=.1 vsnative, completefiniteIDs/readouts, notglobalcontraction. Lastwindowstatewithin-passratios maybesecondarydiagnostics."
+    },
+    {
+      "id": "F05",
+      "priority": "recommended_selection_alignment",
+      "issue": "MeanARC+recall canrankcandidatewithweakerARC althoughprimaryrequiresARCsuperiority.",
+      "resolution": "Beforemetrics, requiredevrecall>=native-.05 plus ARCpointgain>=1/96 forprimaryeligibility; thenrankmeanARC+recall, loss,stableproposalorder. Ifnoneeligible retainexploratoryfallback withoutprimarypromotion; alternativelyrankARCfirst amongrecallguard."
+    },
+    {
+      "id": "F06",
+      "priority": "important_secondary_NI_precision",
+      "issue": "Currentupdatefinal64/32pairs isweak for5ppNI atone-sided98.3333confidence; zero-empirical-loss bootstrap isdegenerateanddoesnotproveabsenceofunobservedloss.",
+      "resolution": "R010active data-v3 expandsfinalupdates to256/128pairs; cal/selectionandARC/recallfilesbyte-identical. Root adds conservativegroupnet-loss upperbound below5% inaddition tobootstrapNI, atsameclaimalpha. RootmustvalidateactualtokenizeronnewupdatesCPU beforefreeze.",
+      "status": "data remedyimplemented beforetaskmetrics"
+    }
+  ],
+  "familywise_plan_review": {
+    "recommended_maximum_claims": 3,
+    "pools": [
+      "residualprimary",
+      "physical_stepprimary",
+      "singlefittedheadsecondary"
+    ],
+    "per_claim_alpha": 0.016666666666666666,
+    "component_lower_tail": 0.016666666666666666,
+    "one_sided_lower_confidence": 0.9833333333333333,
+    "equivalent_central_interval_confidence": 0.9666666666666667,
+    "primary_conjunction": [
+      "ARCsuperiorityvsnative",
+      "ARCsuperiorityvs2-nativeensemble",
+      "recallNI5ppvsnative",
+      "zeroerrorsandcompletefiniteobservationguards",
+      "nominaltokenlayerwork<=ensemble"
+    ],
+    "secondary_conjunction": [
+      "recallsuperiorityvsnative",
+      "recallsuperiorityvsoneseedednormmatchedrandom",
+      "recallsuperiorityvsoneseededlabelshuffle",
+      "updatesNI5ppvsnative",
+      "identityandfinitecoverageguards"
+    ],
+    "reasoning": "Foranycandidate whoseconjunctionnull holds, atleastonecomponentnull istrue; passingallcomponents hasfalsepositiveprobability<=alpha ifeachcomponenttestisvalid. Unionovermaximum3claimsboundsFWER<=3alpha=.05. No divisionbycomponentcount needed. Frozenproposals/selection independentofsealedfinaldata required.",
+    "qualification": "Percentilebootstrapcoverage isapproximate andboundarydegeneracy caninvalidatefinite-sampleguarantee; callnominalapproximatefamilywisecontrol. Do notclaimexactFWERprooffrom10000resamples.",
+    "unused_claim_slots": "notrecycled; alpha=.05/3 evenifnoeligiblecandidateinonepool",
+    "extra_individual_contrasts": "ordinary95%intervals descriptiveunlessownadjustedclaimrule; conjunctionpassdoesnotlicenseallseparatemetricclaims",
+    "head_controls": "normrandomandlabelshuffle usefrozenchosenheadlambda/alpha; samecalfeatures, labelsreshuffledwithinprespecifiedscheme, seedsfixedbeforefinal; onecontrolseeddoesnotestablishsuperioritytoallrandomedits"
+  },
+  "known_limits": [
+    "Three synthetic fixed-token parityprobes establishboundednumericalagreement, notuniversalparity ordefaultLSQcorrectness",
+    "MLX/PyTorchBF16 logits differupto~2.1%relativeL2 and0.00113KL ontheseprobes; notbitidenticalbackendimplementation",
+    "Final913ARCand640recall havebetterprecisionthanoriginaldraft but1-2ppgains mayremainunderpowered",
+    "Pairedsyntheticfacts sharetemplate/namepool; exactpromptdisjointness isnotunseenentity/templateorpretrainingisolation",
+    "Physical_step scalesbothO/down beforewithinlayernonlinearities; notmathematicallysameascomposedblockresidual",
+    "RecipesL15/L16 gain.85/1.15 do notpreserveunitnominalinterval, mustreportasstepbudgetvariantsifselected",
+    "Noadditionalgradienttraining; semanticheadisstill supervisedcalibrationdatafitting",
+    "Nativeensemble highernominalwork forsmallwindows; notFLOPexactorlatencybenchmark",
+    "Finitecapturedstates/readouts do notguaranteefiniteeveryactivation orcontraction",
+    "Currentstategroupsamplingframeworkdoesnotmeasurepersistentcrossrequestmemory",
+    "Futureinterpretab/localizationmetrics cannotreplacecapabilitygate"
+  ],
+  "active_data": "data-v3",
+  "data_counts": {
+    "arc/calibration": 48,
+    "arc/selection": 96,
+    "arc/final": 913,
+    "memory/calibration": 64,
+    "memory/selection": 128,
+    "memory/final": 640,
+    "updates/calibration": 32,
+    "updates/selection": 64,
+    "updates/final": 256
+  },
+  "data_amendment_evidence": "data-v3-amendment.json",
+  "scope": "No modelcalls, taskmetrics, orfinalexamples examined inthisreview; finaldata preparation wasearlier evaluatorrole",
+  "additional_NI_guard": {
+    "scope": "primaryrecallNI vsnative andsecondaryupdatesNI vsnative; originalbootstrapNI condition remainsmandatory",
+    "groups": "completecounterfactualpairs, equal2casespergroup",
+    "Dg": "(candidatecorrectcount-nativecorrectcount)/2 in[-1,1]",
+    "loss_event": "1[Dg<0]; gains andties are0",
+    "bound_argument": "Dg>=-1[Dg<0] pointwise, so E[Dg]>=-P(Dg<0); upperlossprobability<.05 sufficesforexpectedaccuracyNI>-5pp",
+    "calculation": "upper=Beta.ppf(1-alpha,k+1,G-k), alpha=.05/3; ifk==G upper=1; requireupper<.05",
+    "zero_loss_formula": "1-alpha**(1/G)",
+    "examples": {
+      "32": {
+        "zero_loss_upper": 0.12010110272414545,
+        "maximum_loss_groups_passing": null
+      },
+      "128": {
+        "zero_loss_upper": 0.03148089203992736,
+        "maximum_loss_groups_passing": 1
+      },
+      "320": {
+        "zero_loss_upper": 0.012713320948963932,
+        "maximum_loss_groups_passing": 7
+      }
+    },
+    "conservatism": "SufficientbutnotnecessaryNIcondition; ignoresoffsettinggains andmayrejectnetpositivecandidates. Chosenbeforeoutcomes, notposthocrescue.",
+    "assumptions": "One-sidedClopperPearson binomialinterpretation assumesindependentexchangeablepairnet-loss indicators. Generatorusesfixedbalanced distractorstrata; pooledi.i.d. isamodelapproximation. Do notclaimexactdesign-basedfamilywiseproof. Forzero-loss casealone, AM-GM onindependentheterogeneousprobabilities also givesboundonaveragepairlossprobability.",
+    "claim_text": "nominalfamilywise-controlunderdeclaredbootstrap/pairmodelassumptions; boundedfixedbenchmarkevidence, notuniversalgeneralizationproof"
+  },
+  "exact_contract_v2_recommendation": {
+    "max_trials": 60,
+    "setup_cap": 10,
+    "confirmation_reserve": 16,
+    "wall_seconds_cap": 21600,
+    "deadline": "2026-11-29T22:44:23.784172+00:00",
+    "paid_provisioning": false,
+    "baseline": "baseline-choice-v2.json: pinnedsource-supportedBF16False, cachedquantweightsFalse; defaultLSQexcludedforfailednumericaladmission",
+    "evaluator": "residual-v1_readoutv2fixed_officialhealing",
+    "data": "data-v3",
+    "counts": {
+      "arc/calibration": 48,
+      "arc/selection": 96,
+      "arc/final": 913,
+      "memory/calibration": 64,
+      "memory/selection": 128,
+      "memory/final": 640,
+      "updates/calibration": 32,
+      "updates/selection": 64,
+      "updates/final": 256
+    },
+    "primary_finalists": "atmost1residual and1physical_step; total2; nofinaloutcomesusedinselection",
+    "primary_development_selection": "Recommended: eligibleifK>1,gain>0,completefiniteobservations, recallpoint>=native-.05, ARCpoint>=native+1/96; maximizeequalmeanARC+recall, thenlowermeanlogloss,thenstableproposalorder. Ifnoneeligible, exploratoryfallbackmaybe measured butno primaryclaim.",
+    "secondary_finalist": "singlehead chosenfromfrozen4lambda/mixoptions; nativecalibration96features/labels only; no selection/finalrefit",
+    "secondary_selection": "maxmean(memory+updates) amongupdatespoint>=native-.05 andmemorypoint>=native; tie lowermeanlogloss/stableoptionorder; fallbacknotclaimeligible",
+    "claims": "MAX3conjunctionclaims; one-sided98.333333%componentlower=central96.666667%lower; addNIeventlossCPupper<.05 atsamealpha; nominalapproximateFWER5%",
+    "primary_gate": "ARCadjustedlower>0 vsnative AND2nativeensemble; recalladjustedlower>-.05 ANDlossCPupper<.05 vsnative; zeroerrors/completefiniteIDs; normalizedreadoutinputdistinction thresholdpredeclared; nominaltokenlayerwork<=ensemble",
+    "secondary_gate": "memoryadjustedlower>0 vsnative ANDonechosen-normrandom ANDonechosen-labelshuffle; updatesadjustedlower>-.05 ANDlossCPupper<.05 vsnative; zeroerrors/identity/finitecoverageguards",
+    "individual_comparisons": "ordinary95%CI descriptive; no additionalconfirmatoryclaimwithoutdeclaredadjustment",
+    "input_distinction_recommendation": "normalizedfinalreadout across-casecenteredvariance andeffective-rank ratios >=.1 vsnative onprimaryrecall; exactnumericrulemustbefrozenbeforetaskmetrics",
+    "generalization_scope": "freshbindings/combinations underfixedtemplate/sharednamepool; noheldoutentity, paraphrase, persistentmemory, LSQdefault, broadreasoning, orGPTspecificsuperiorityclaim",
+    "final_integrity": "allsource/data/tokenizer/checkpoint/head hashes pinned beforefinal; proposerdoesnotreceivefinalrows/labels; nooutcome-dependentreplacement; immutable rawpredictions/states; independentCPU arithmetic audit",
+    "source_label_fitting": "secondarymatrixentriesnumericallysupervisedfit, notliteralLLMauthored; primaryresidualruntimechangedgraph, physical_stepactualmatrixtransformation"
+  }
+}

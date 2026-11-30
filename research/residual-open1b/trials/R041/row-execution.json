@@ -1,0 +1,232 @@
+{
+  "trial": "R041",
+  "artifact": {
+    "id": "S01_color",
+    "type": "row_forward",
+    "family": "color",
+    "row_program_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R041/row-program.npz",
+    "mode": "native",
+    "passes": 1,
+    "start": 10,
+    "end": 14,
+    "gain": 1.0
+  },
+  "row_program_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R041/row-program.npz",
+  "results": {
+    "arc": {
+      "calibration": {
+        "n": 48,
+        "correct": 10,
+        "accuracy": 0.20833333333333334,
+        "pair_accuracy": 0.20833333333333334,
+        "groups": 48,
+        "unanswered": 0,
+        "log_loss": 1.4485454850746955,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 5.2821708742994815,
+        "token_layer_applications": 95376
+      },
+      "selection": {
+        "n": 96,
+        "correct": 31,
+        "accuracy": 0.3229166666666667,
+        "pair_accuracy": 0.3229166666666667,
+        "groups": 96,
+        "unanswered": 0,
+        "log_loss": 1.3841712730192528,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 10.173218791838735,
+        "token_layer_applications": 189072
+      }
+    },
+    "memory": {
+      "calibration": {
+        "n": 64,
+        "correct": 38,
+        "accuracy": 0.59375,
+        "pair_accuracy": 0.375,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 1.0682145640817402,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 13.470238084439188,
+        "token_layer_applications": 328848
+      },
+      "selection": {
+        "n": 128,
+        "correct": 77,
+        "accuracy": 0.6015625,
+        "pair_accuracy": 0.375,
+        "groups": 64,
+        "unanswered": 0,
+        "log_loss": 0.9891036701524589,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 30.55146650702227,
+        "token_layer_applications": 656544
+      }
+    },
+    "updates": {
+      "calibration": {
+        "n": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 16,
+        "unanswered": 0,
+        "log_loss": 0.17649267721886555,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 11.305632625939324,
+        "token_layer_applications": 179472
+      },
+      "selection": {
+        "n": 64,
+        "correct": 64,
+        "accuracy": 1.0,
+        "pair_accuracy": 1.0,
+        "groups": 32,
+        "unanswered": 0,
+        "log_loss": 0.17587918027117297,
+        "log_loss_scope": "answeredonly; unansweredwronginaccuracy",
+        "model_seconds": 14.39311587344855,
+        "token_layer_applications": 358560
+      }
+    }
+  },
+  "construction": {
+    "schema_version": 1,
+    "id": "S01_color",
+    "family": "color",
+    "classes": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "aliases": {
+      "red": [
+        569,
+        2943
+      ],
+      "blue": [
+        5295,
+        9849
+      ],
+      "green": [
+        5046,
+        13480
+      ],
+      "yellow": [
+        10152,
+        33319
+      ]
+    },
+    "class_coefficients": [
+      0.19,
+      -0.31,
+      -0.25,
+      0.37
+    ],
+    "token_coefficients": [
+      0.19,
+      0.19,
+      -0.25,
+      -0.31,
+      -0.31,
+      0.37,
+      -0.25,
+      0.37
+    ],
+    "shape": [
+      128256,
+      2048
+    ],
+    "row_count": 8,
+    "authored_coefficient_count": 4,
+    "literal_independent_matrix_entries": false,
+    "original_mean_denominator_f64": 8475.429128631009,
+    "construction": "deltaF64=b*u/(u@u); delta castF32; sum with original BF16-representable row inF32; finalBF16cast",
+    "mean_feature_origin": "raw original native final-normalized token state, before any unitL2 feature normalization",
+    "intended_delta_frobenius": 0.008845887472065416,
+    "realized_delta_frobenius": 0.008510755307366604,
+    "realized_row_relative_frobenius": 0.001840296693021381,
+    "changed_scalar_entries": 4576,
+    "intended_shift_at_mean": [
+      0.19,
+      0.19,
+      -0.25,
+      -0.31,
+      -0.31,
+      0.37,
+      -0.25,
+      0.37
+    ],
+    "actual_shift_at_mean": [
+      0.1433263342055587,
+      0.14031545042386523,
+      -0.19583132517671703,
+      -0.26024017798043064,
+      -0.258849576143651,
+      0.3347547011956825,
+      -0.19405474571730488,
+      0.3283487869845582
+    ],
+    "original_rows_sha256": "2784b54390d09053ce0ef54590fabc5c88af1876b39bd408fc4f4c66e0660932",
+    "edited_rows_sha256": "7033da3b72486fad681f615901d534f913fef2e3cf55c778186168df61f77f26",
+    "raw_mean_bytes_sha256": "c82ba071a2f3551a6cb3e7992b254533bbba9f4d2ecf29d7826f94868d4696df",
+    "source_meta": {
+      "proposal_sha256": "d152f27629f952d44b0ffa9e427b10932bcf102a87461eeb1deb93e43c61d35f",
+      "mean_file": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/calibration-unlabeled-rawmean-colour.npy",
+      "mean_file_sha256": "a0256c821ebdd86844b678760a9fb356d366bd935e5b12227fdcceb9c14f9927",
+      "source_checkpoint_stat": {
+        "size": 6432081672,
+        "mtime_ns": 1795971188921177530
+      },
+      "phase_freeze_sha256": "4f7eec95df390342e06eda3292cd59583948292375886121e48fbd902ebb7abb"
+    },
+    "body_unchanged": true,
+    "no_new_head_architecture": true,
+    "no_gradients_or_labels_in_construction": true,
+    "global_row_semantics": "Same physical rows for every input; no task/choice-count gating; other symbols unedited",
+    "locality": "Unedited raw logits unchanged for fixed hidden state; full softmax and generation can change globally",
+    "npz_sha256": "d4c14073ed294f2229ce3f72675139a91dc633cade8ee04c3b4f5082b0820c15"
+  },
+  "native_reconstruction_checks": [
+    {
+      "task": "arc",
+      "split": "calibration",
+      "native_reconstruction_exact": true,
+      "n": 48
+    },
+    {
+      "task": "arc",
+      "split": "selection",
+      "native_reconstruction_exact": true,
+      "n": 96
+    },
+    {
+      "task": "memory",
+      "split": "calibration",
+      "native_reconstruction_exact": true,
+      "n": 64
+    },
+    {
+      "task": "memory",
+      "split": "selection",
+      "native_reconstruction_exact": true,
+      "n": 128
+    },
+    {
+      "task": "updates",
+      "split": "calibration",
+      "native_reconstruction_exact": true,
+      "n": 32
+    },
+    {
+      "task": "updates",
+      "split": "selection",
+      "native_reconstruction_exact": true,
+      "n": 64
+    }
+  ],
+  "bias_control": false
+}

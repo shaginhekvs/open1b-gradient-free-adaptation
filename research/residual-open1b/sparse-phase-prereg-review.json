@@ -1,0 +1,43 @@
+{
+  "review": "Prospective sparse-row phase amendment critique",
+  "created_at": "2026-11-29T18:11:58.106233+00:00",
+  "status": "Acceptablewithfixedselection/control/localityconditions inaddendum; no sparsescores/finaldata reviewed",
+  "addendum_sha256": "f6ca283a9c0785ad6ee6b8077e24a145465f64583e0d33529b30e6da9099a55e",
+  "adaptation_scope": "In-scopeartifactdimension expansion, notoriginalpreregistration; usesdevelopmentstagnation/calibrationpriors whilefinalsealed",
+  "critical_conditions": [
+    "OnlyONEdirect-weightprimaryfinalist fromunion oldphysicalstep+letterrow, notanextra fourthclaim",
+    "OnlyONEsecondaryfinalist fromfittedhead+colourrow",
+    "ActualnonzeroBF16storedrows required; unchangedonepassidentity nevereligible",
+    "Keepall913ARC includingnon-fourchoicecases; no casefiltering orE-rowpretence",
+    "Fixedbias/ uniformtargetdiagnostics notcontendersandnotnewformalclaims",
+    "Colour-onlyrowdisjointfromARCconditionalaliases andletter-onlyrowdisjointfromcolourconditionalaliases; verifyexactconditional-localitycal/selection",
+    "Preservev2statisticalgates/MAX3alpha and16confirmationreserve"
+  ],
+  "interpretability_code_issue": {
+    "path": "residual_open1b/interventions.py",
+    "issue": "Both-error original/irrelevant predictions currentlycompareNone==None andinflateinvariance",
+    "fix_sent_to_root": "Requirebothsuccessfulpredictionrecords beforecountingirrelevantinvariance, denominator16",
+    "additional_limit": "Colourcycling makesrecallbindingsnon-bijective; discloseout-of-supportcounterfactualsemantics"
+  },
+  "control_limitations": [
+    "Head_random/shuffle arenotmatchedrowrandomizationsifS01colourwins; onlyfixedreferencealternatives",
+    "Fixedbiascontrolsharesb butnotBF16rounding orrawmeandirection; differencescouldreflectquantization/projection, notnewalgorithm",
+    "UniformtargetH02 onlymatchedtothatfixedlambda/mix; ifanotherfitwinsdonotclaimmatchedsupervisionadvantage"
+  ],
+  "future_auditor_extension": [
+    "Acceptexplicitrowconditiontype/mechanism andclaim_slot fields",
+    "Independentlyverifyactualeditedrows/nonzerooriginaldelta andallunmodifiedrows/bodyhashlocality",
+    "Recomputefrozenconditionalcolour/letter probabilitiesfromnativefinalreadout+actualserializedBF16rowvalues usingfrozenaliasmap; nofinaldata-dependentmeans/aliases",
+    "Countmax3claimslotsindependentlyofloopdepth/type; v2K>=2 remainsforresidualonly",
+    "Keepnormalforward/rawstatecomplete checks orrequireexplicitimmutablefreshnativefeatureoriginforcachedrowscores"
+  ],
+  "execution": {
+    "model_calls": 0,
+    "GPU_calls": 0,
+    "source_edits": false,
+    "oldcontracts_or_freezes_edited": false,
+    "ledger_changes": false,
+    "sparse_row_scores_read": false,
+    "final_data_or_outcomes_read": false
+  }
+}

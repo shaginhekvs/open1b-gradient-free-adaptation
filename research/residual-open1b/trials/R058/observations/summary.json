@@ -1,0 +1,135 @@
+{
+  "results": {
+    "native": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.75,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.75,
+        "relevant_correct_switch": 0.375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 0.9375
+        },
+        "irrelevant_prediction_invariance": 0.9375,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "residual": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.625,
+          "relevant": 0.6875,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.75,
+        "relevant_correct_switch": 0.375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "physical": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.875,
+          "irrelevant": 0.5
+        },
+        "irrelevant_prediction_invariance": 0.4375,
+        "relevant_correct_switch": 0.4375,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 0.9375
+        },
+        "irrelevant_prediction_invariance": 0.9375,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "head": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.75,
+          "relevant": 1.0,
+          "irrelevant": 0.5625
+        },
+        "irrelevant_prediction_invariance": 0.625,
+        "relevant_correct_switch": 0.75,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    },
+    "color_row_control": {
+      "memory": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 0.5625,
+          "relevant": 0.9375,
+          "irrelevant": 0.5
+        },
+        "irrelevant_prediction_invariance": 0.6875,
+        "relevant_correct_switch": 0.5625,
+        "unanswered": 0
+      },
+      "updates": {
+        "n_original": 16,
+        "n_inferences": 48,
+        "accuracy": {
+          "original": 1.0,
+          "relevant": 1.0,
+          "irrelevant": 1.0
+        },
+        "irrelevant_prediction_invariance": 1.0,
+        "relevant_correct_switch": 1.0,
+        "unanswered": 0
+      }
+    }
+  },
+  "scope": "descriptive fixed first16 per task; relevant current-fact response and irrelevant/stale-fact invariance; not mechanistic neuron/circuit attribution; counterfactual duplicate-color assignments differ from original bijective generator; errors count as failures; no tuning or multiplicity-adjusted claim"
+}

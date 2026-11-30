@@ -1,0 +1,105 @@
+{
+  "complete": true,
+  "mode": "admit",
+  "results": {
+    "reference_file_hashes": {
+      "environment.json": "d260e6803a309f8f9df49f9c73e8f69630906e1cc45a301f7dd64c267a51a9fc",
+      "results.json": "8eb7433c143057d7b39c5a4f6dd1c0b5c439d5f16b1dc7b7f3c3ae1c074616d1",
+      "cases.json": "c85be7648cf0d4ae236839f14e8d9e454b9b2de69db7b0f02f137adc4cbd308a",
+      "case-000.npz": "8afc99c641739b45350939328fecc1e3edee15f5eb1136ed91144d61df1c8d9f",
+      "case-001.npz": "78719ab65e0734b1702367a593e86c34bee70ed57001d03829aebae040743dd3",
+      "case-002.npz": "850571f2d42989b2f561ed3ec375afb7f8e49408daaa18fa4c065c5e72ae3ed7"
+    },
+    "complete": true,
+    "admitted_exact_hidden": true,
+    "cases": [
+      {
+        "id": "numerical-token-probe-32",
+        "tokens": 32,
+        "seconds": 1.834998541045934,
+        "hidden_max_abs_difference": 0.0,
+        "hidden_relative_l2": 0.0,
+        "hidden_exact": true,
+        "alias_F32_logits_max_difference_from_reference_hidden": 0.0,
+        "cache": {
+          "builds": 144,
+          "hits": 0,
+          "untracked_version_bypasses": 0,
+          "entries": 144,
+          "int8_grid_bytes": 1082130432,
+          "retained_fp32_grid_bytes": 0,
+          "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+          "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+        },
+        "peak_rss_bytes": 5674500096
+      },
+      {
+        "id": "numerical-token-probe-128",
+        "tokens": 128,
+        "seconds": 0.677904124953784,
+        "hidden_max_abs_difference": 0.0,
+        "hidden_relative_l2": 0.0,
+        "hidden_exact": true,
+        "alias_F32_logits_max_difference_from_reference_hidden": 0.0,
+        "cache": {
+          "builds": 144,
+          "hits": 144,
+          "untracked_version_bypasses": 0,
+          "entries": 144,
+          "int8_grid_bytes": 1082130432,
+          "retained_fp32_grid_bytes": 0,
+          "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+          "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+        },
+        "peak_rss_bytes": 5674500096
+      },
+      {
+        "id": "numerical-token-probe-513",
+        "tokens": 513,
+        "seconds": 3.054481166996993,
+        "hidden_max_abs_difference": 0.0,
+        "hidden_relative_l2": 0.0,
+        "hidden_exact": true,
+        "alias_F32_logits_max_difference_from_reference_hidden": 0.0,
+        "cache": {
+          "builds": 144,
+          "hits": 288,
+          "untracked_version_bypasses": 0,
+          "entries": 144,
+          "int8_grid_bytes": 1082130432,
+          "retained_fp32_grid_bytes": 0,
+          "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+          "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+        },
+        "peak_rss_bytes": 5674500096
+      }
+    ],
+    "scope": "cached sourceLSQ CPU hidden versus saved uncached originalforward; no task quality or finaldata",
+    "reference_threads": 4,
+    "candidate_threads": 4,
+    "reference_environment_sha256": "d260e6803a309f8f9df49f9c73e8f69630906e1cc45a301f7dd64c267a51a9fc",
+    "pure_prompt_evaluator_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+    "cache": {
+      "builds": 144,
+      "hits": 288,
+      "untracked_version_bypasses": 0,
+      "entries": 144,
+      "int8_grid_bytes": 1082130432,
+      "retained_fp32_grid_bytes": 0,
+      "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+      "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+    }
+  },
+  "cache": {
+    "builds": 144,
+    "hits": 288,
+    "untracked_version_bypasses": 0,
+    "entries": 144,
+    "int8_grid_bytes": 1082130432,
+    "retained_fp32_grid_bytes": 0,
+    "invalidation": "parameter identity+tensor version+shape/dtype/device; untracked versions bypass cache",
+    "unsafe_data_mutation_policy": "Explicit clear_weight_cache required after .data/storage mutations that bypass version counters"
+  },
+  "peak_rss_bytes": 5674500096,
+  "seconds": 25.229445
+}

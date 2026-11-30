@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "model_calls": 0,
+  "final_data_or_labels_accessed": false,
+  "checks": [
+    "metadata-poison prompt invariance with toy tokenizer",
+    "colour alias semantic remap under reversed order",
+    "groupbootstrap retains exactzero when withinpair changescancel",
+    "pairedaccuracy requiresbothmembers",
+    "duplicate/missing/reordered ID guards",
+    "nonfinite probability guard",
+    "unanswered countedwrong"
+  ],
+  "limit": "toy tokenizer verifiespurelogic only; realtokenizeraliases/contextparity require rootpreflight",
+  "evaluator_sha256": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b"
+}

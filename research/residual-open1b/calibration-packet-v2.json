@@ -1,0 +1,127 @@
+{
+  "trial": "R039",
+  "scope": "CALIBRATIONONLY96nativeunlabeledoutputs; no labels, no selection/final rows/metrics",
+  "semantic_color_order": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+  ],
+  "statistics": {
+    "memory": {
+      "n": 64,
+      "mean_probability": [
+        0.13668891816632822,
+        0.36082406830973923,
+        0.35870292282197624,
+        0.14378409215714782
+      ],
+      "mean_centered_logp": [
+        -0.49652527388724066,
+        0.5204805682783502,
+        0.526640028620949,
+        -0.5505953230120585
+      ],
+      "prediction_fraction": [
+        0.03125,
+        0.5,
+        0.40625,
+        0.0625
+      ]
+    },
+    "updates": {
+      "n": 32,
+      "mean_probability": [
+        0.20871888019610196,
+        0.3494507580471691,
+        0.2605081948568113,
+        0.1813221680931747
+      ],
+      "mean_centered_logp": [
+        -0.13609787597822715,
+        0.7974204119147789,
+        0.4682697520657598,
+        -1.1295922880023115
+      ],
+      "prediction_fraction": [
+        0.25,
+        0.3125,
+        0.21875,
+        0.21875
+      ]
+    },
+    "combined": {
+      "n": 96,
+      "mean_probability": [
+        0.16069890550958613,
+        0.35703296488888253,
+        0.3259713468335879,
+        0.15629678413582346
+      ],
+      "mean_centered_logp": [
+        -0.3763828079175695,
+        0.6127938494904932,
+        0.5071832697692192,
+        -0.7435943113421427
+      ],
+      "negative_mean_centered_logp_formula": [
+        0.3763828079175695,
+        -0.6127938494904932,
+        -0.5071832697692192,
+        0.7435943113421427
+      ],
+      "common_feature_norm": 0.9750288724899292,
+      "relative_common_projection_mean": 1.0,
+      "relative_common_projection_min": 0.9605175852775574,
+      "relative_common_projection_max": 1.0148940086364746,
+      "raw_common_projection_min": 0.9409488247686899,
+      "raw_common_projection_max": 1.0211707120532896,
+      "raw_feature_norm_mean": 94.41781692991543
+    }
+  },
+  "candidate_construction": "Author4colour+4letterliteralcenteredbiases. Forfamilyrawmeanh u, add peraliasrow deltaW=b_c*u/(u@u), thenBF16roundactualexistingrow. No newheadarchitecture orsupervisedfit; lowercountchoicelettersunmodifiedifnotA-D.",
+  "coefficient_limits": "8finitevalues,eachfamily sum0,maxabs<=2; choosemoderatevaluesoncefromcalstats, no metrics/selection/finalfeedback",
+  "assumptions": "targetcolorsuniformbygenerator, not factualknowledge or generalreasoning",
+  "model": "admittedsourceBF16False",
+  "source_paths": [
+    "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R011/observations"
+  ],
+  "arc_calibration_only": {
+    "n_total": 48,
+    "four_choice_n": 48,
+    "choice_count_histogram": {
+      "4": 48
+    },
+    "label_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "mean_probability": [
+      0.27695307213192183,
+      0.17378362019856772,
+      0.30220387565592927,
+      0.2470594352732102
+    ],
+    "mean_centered_logp": [
+      0.08954782592370125,
+      -0.32897568736845334,
+      0.22564463093377687,
+      0.013783230510975126
+    ],
+    "prediction_fraction": [
+      0.3333333333333333,
+      0.041666666666666664,
+      0.5208333333333334,
+      0.10416666666666667
+    ],
+    "raw_common_projection_min": 0.9257168389018037,
+    "raw_common_projection_max": 1.0237683505498971,
+    "assumption": "uniformcorrect-optionprior is exploratory and notguaranteedforARC; no gold provided"
+  },
+  "feature_mean_sha256s": {
+    "calibration-unlabeled-rawmean-colour.npy": "a0256c821ebdd86844b678760a9fb356d366bd935e5b12227fdcceb9c14f9927",
+    "calibration-unlabeled-rawmean-arc.npy": "4ca80beb4f6a8fec0728a74a21d7ad9e094daad925937a103a0a701e0eb38b2e"
+  }
+}

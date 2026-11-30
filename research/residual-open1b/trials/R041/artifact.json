@@ -1,0 +1,11 @@
+{
+  "id": "S01_color",
+  "type": "row_forward",
+  "family": "color",
+  "row_program_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R041/row-program.npz",
+  "mode": "native",
+  "passes": 1,
+  "start": 10,
+  "end": 14,
+  "gain": 1.0
+}

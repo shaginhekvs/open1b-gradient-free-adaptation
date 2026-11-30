@@ -1,0 +1,12 @@
+{
+  "id": "R008",
+  "hypothesis": "Diagnose LSQ backend mismatch with exact firstquantizedlinear inputs/grids, rounding ties and sourceintermediate comparisons; BF16pathalreadyadmitted",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "isolatefirstnumericaldivergence beforeanyfix; no tasklabels orbenchmarks; fixedBF16fallbackifnotresolvedwithin30minutes"
+}

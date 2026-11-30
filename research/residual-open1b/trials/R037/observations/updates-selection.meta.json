@@ -1,0 +1,20 @@
+{
+  "type": "head",
+  "source_native_folder": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R011/observations",
+  "source_native_jsonl_sha256": "33446597646cc054c43e26cab1da584f6ef2432af07c0f74e356dafcf2353ecb",
+  "source_native_states_sha256": "7eaf214bebaad5ff531190d2aa70476683b39722aee65417eaefe7965c1355cc",
+  "weight_sha256": "ed11a1c9ae580fbc8ddf803357ab78c344e735f01b39ae428ec0bbe1f544277c",
+  "feature_origin": "immutable_native_final_normalized_readout",
+  "no_new_backbone_forward": true,
+  "head_id": "head_random",
+  "alpha": 0.75,
+  "head_weight_bytes_sha256": "deee917e3c56b4a043e325eb457e7f96c97e6a9b0b47d8b745f6d07616c3e9ae",
+  "native_feature_file": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R011/observations/updates-selection.states.npz",
+  "native_feature_sha256": "7eaf214bebaad5ff531190d2aa70476683b39722aee65417eaefe7965c1355cc",
+  "features_reused_unchanged": true,
+  "alpha_zero_exact_identity": true,
+  "prediction_labels_read": false,
+  "labels_loaded_after_prediction_write_for_scoring": true,
+  "head_scope": "semantic-logit sidecar; not baked original lm_head weights",
+  "timing_scope": "cached transform; no freshmodelrerun or endtoend latencyclaim"
+}

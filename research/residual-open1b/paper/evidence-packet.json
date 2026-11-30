@@ -1,0 +1,180 @@
+{
+  "ready": true,
+  "title": "Gradient-free OPEN-1B adaptation: looping, fitted readouts, and sparse weight edits",
+  "date": "2026-11-29",
+  "summary": [
+    "We evaluated local changes to a pinned OPEN-1B-SFT checkpoint without additional gradient updates, using separate calibration, selection and final sets. Final tasks comprised 913 fresh-to-this-campaign ARC questions, 640 synthetic recall cases and 256 late-correction cases. The primary execution branch was source-supported BF16; an independently admitted original-source LSQ CPU backbone provided a separate reference under the same F32 conditional-choice readout.",
+    "The supervised ridge readout H02 was the sole intervention to pass a registered capability conjunction. Recall increased from 332/640 (51.875%) to 409/640 (63.90625%): +12.03125 percentage points, with the predeclared 96.6667% paired component interval [8.125,15.9375] points. It also exceeded the fixed random and shuffled-label controls and retained 256/256 correction answers. Its 8192 entries were numerically fitted from 96 labeled calibration cases; no gradients were used, but this is supervised learning rather than literal authorship of every entry.",
+    "Neither selected looping candidate improved on the unchanged BF16 baseline on ARC or passed its registered conjunction. A distinct GPT-authored four-coefficient program changed 4576 scalar entries across eight existing vocabulary-head rows and obtained 366/640 recall answers (57.1875%). That prespecified diagnostic control is descriptive, not an additional registered capability claim. Behavioral fact interventions were mixed, and the readout gains do not demonstrate improved internal memory storage, broad reasoning, or whole-model interpretability."
+  ],
+  "final_results": "final-results.json",
+  "final_freeze": "final-freeze.json",
+  "claims": [
+    {
+      "id": "primary_residual",
+      "statement": "L06 failed the registered conjunction: ARC 230/913 and recall 317/640, compared with native 235/913 and 332/640. No tested primary capability gain was established.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "One source-supported BF16 checkpoint; custom answer-letter ARC protocol and fixed synthetic templates; not proof all looping methods fail.",
+      "evidence": [
+        "final-results.json",
+        "independent-final-audit.json"
+      ]
+    },
+    {
+      "id": "primary_direct_weight",
+      "statement": "L19 failed the registered conjunction: ARC 212/913 and recall 315/640. Actual original-matrix scaling plus recurrence did not improve the unchanged baseline.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "The selected four-layer, two-pass physical-step recipe; not every possible weight edit.",
+      "evidence": [
+        "final-results.json",
+        "independent-final-audit.json"
+      ]
+    },
+    {
+      "id": "secondary_memory",
+      "statement": "H02 passed the registered secondary conjunction: recall 409/640 versus native 332, random 336 and shuffled-label 332; updates 256/256, with zero lost update pairs and a one-sided pair-loss upper bound of 3.1481%.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "Four-color synthetic recall and corrections on native BF16 features; paired bootstrap and pair-loss assumptions as declared; no ARC/global-policy claim.",
+      "evidence": [
+        "final-results.json",
+        "independent-final-audit.json",
+        "trials/R034/fit.json",
+        "residual_open1b/head.py"
+      ]
+    },
+    {
+      "id": "literal_color_rows",
+      "statement": "The actual existing-row edit scored 366/640 recall versus 332/640 native (+5.3125 percentage points; descriptive 95% paired interval [2.96875,7.65625]), with unchanged 235/913 ARC and 256/256 update accuracy.",
+      "kind": "observed",
+      "status": "exploratory",
+      "scope": "Fixed descriptive control chosen after development and before final; no formal claim slot, promotion, or alpha recycling.",
+      "evidence": [
+        "final-results.json",
+        "independent-final-audit.json",
+        "trials/R041/row-program.json"
+      ]
+    },
+    {
+      "id": "literal_authorship_scope",
+      "statement": "A worker configured as gpt-6.1-sol authored four applied color coefficients in an eight-coefficient program; a compiler derived the actual BF16 row entries from a 2048-dimensional unlabeled calibration mean and original rows.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "Configured routing provenance is not independent backend attestation; thousands of matrix entries were mechanically derived, not individually authored.",
+      "evidence": [
+        "sparse-row-proposal.json",
+        "sparse-row-provenance.json",
+        "trials/R041/row-program.json",
+        "independent-final-audit.json"
+      ]
+    },
+    {
+      "id": "readout_not_storage",
+      "statement": "The H02 and color-row interventions leave the transformer body unchanged. Their recall gains are consistent with better output readout/calibration; they do not establish improved memory storage.",
+      "kind": "interpretation",
+      "status": "exploratory",
+      "scope": "For H02, native features are reused; row-control readouts were bit-identical to native on all final tasks. No whole-model transparency claim.",
+      "evidence": [
+        "independent-final-audit.json",
+        "color-decision-analysis.json"
+      ]
+    },
+    {
+      "id": "loop_repair_vs_improvement",
+      "statement": "Residual and physical refinement repaired recall failures relative to matched naive loops (317 versus 213 and 315 versus 225), while remaining below the unlooped native 332/640.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "Descriptive matched comparisons; state cosine/RMS and readout rank are not contraction or semantic-preservation proofs.",
+      "evidence": [
+        "loop-dynamics-summary.json",
+        "final-results.json"
+      ]
+    },
+    {
+      "id": "behavioral_selectivity",
+      "statement": "On 16 fixed recall cases, H02 increased joint original/relevant correct decisions from 6 to 12 while nuisance prediction invariance decreased from 12 to 10. The diagnostic shows mixed selectivity, not a broad robustness or interpretability win.",
+      "kind": "observed",
+      "status": "exploratory",
+      "scope": "First16 per task; counterfactual duplicate colors extend beyond the original bijective generator; no new formal test.",
+      "evidence": [
+        "intervention-results.json",
+        "intervention-audit.json"
+      ]
+    },
+    {
+      "id": "artifact_replay",
+      "statement": "Four serialized local adapters reproduced their pre-export decision probabilities exactly after fresh base-model reloads on 11 case pairs in total.",
+      "kind": "observed",
+      "status": "independently-verified",
+      "scope": "One case per supported task: 3 residual, 3 physical, 2 head and 3 row cases; no exhaustive functional equivalence or generation-quality claim.",
+      "evidence": [
+        "artifact-verification.json",
+        "artifact-audit.json"
+      ]
+    }
+  ],
+  "audit": "independent-final-audit.json",
+  "audit_description": "A separate worker independently recomputed raw-record scores, all reported intervals and gates, serialized head probabilities, row construction and approximate logits, source/input hashes, full checkpoint SHA and CPU-reference provenance. It found zero arithmetic mismatches. This is an arithmetic/provenance audit, not an independent full-model benchmark rerun.",
+  "cpu_reference": {
+    "path": "trials/R057/observations/results.json",
+    "name": "released_default_cpu",
+    "label": "Original-source LSQ CPU"
+  },
+  "diagnostics": [
+    {
+      "path": "intervention-results.json",
+      "label": "Fixed behavioral fact interventions",
+      "summary_key": "results",
+      "description": "All five frozen conditions: 16 recall and 16 update originals each, with relevant and nuisance variants, 96 inferences per condition. Mixed changes; no neuron/circuit interpretation or new formal claim."
+    }
+  ],
+  "artifact_checks": [
+    {
+      "path": "artifact-summary.json",
+      "label": "Exact fresh-model reload checks",
+      "summary_key": "artifacts",
+      "description": "Actual serialized graphs, original-matrix overlays, fitted sidecar and original output-row program; 11 pre/post case pairs, no probability tolerance needed (all exact)."
+    }
+  ],
+  "completion": "resources.json",
+  "development_context": true,
+  "condition_labels": {
+    "native": "Native BF16",
+    "ensemble": "Two-prompt ensemble",
+    "residual": "Literal residual L06",
+    "physical": "Physical step L19",
+    "naive_residual": "Naive residual-window loop",
+    "naive_physical": "Naive physical-window loop",
+    "physical_onepass": "Scaled matrices, one pass",
+    "head": "Supervised ridge H02",
+    "head_random": "Random head",
+    "head_shuffle": "Shuffled-label head",
+    "color_row_control": "Literal color-row control",
+    "released_default_cpu": "Original-source LSQ CPU"
+  },
+  "condition_mechanisms": {
+    "native": "control",
+    "ensemble": "control",
+    "residual": "Literal runtime coefficients",
+    "physical": "Literal original matrix scaling",
+    "naive_residual": "control",
+    "naive_physical": "control",
+    "physical_onepass": "control",
+    "head": "8192 supervised fitted entries",
+    "head_random": "control",
+    "head_shuffle": "control",
+    "color_row_control": "Original head-row edit; descriptive control",
+    "released_default_cpu": "Original-source LSQ CPU control"
+  },
+  "limitations": [
+    "The CPU control tests the original-source LSQ backbone under the common F32 conditional-choice readout, not full published BF16-generation logits/protocol. CPU/GPU timings are noncomparable.",
+    "A synthetic readout improvement can be output calibration; it does not prove improved memory storage or a general reasoning policy.",
+    "ARC uses our frozen conditional answer-letter protocol; scores are not directly comparable with standard answer-text-likelihood harnesses or published leaderboards.",
+    "H02 improves aggregate recall but forgets 39 of 332 previously correct recall cases while repairing 116. The literal row control forgets 18 and repairs 52. Class-level blue and green regressions are reported.",
+    "The fixed counterfactual diagnostic is small and has no adjusted significance claim. Head and loop adapters were evaluated separately; their untested combination is not a delivered improvement."
+  ],
+  "color_analysis": "color-decision-analysis.json",
+  "loop_dynamics": "loop-dynamics-summary.json"
+}

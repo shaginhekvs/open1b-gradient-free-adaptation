@@ -1,0 +1,58 @@
+{
+  "memory": {
+    "calibration": {
+      "n": 64,
+      "correct": 30,
+      "accuracy": 0.46875,
+      "pair_accuracy": 0.25,
+      "groups": 32,
+      "unanswered": 0,
+      "log_loss": 1.2333118254870672,
+      "log_loss_scope": "answeredonly; allanswered",
+      "model_seconds": 13.470238084439188,
+      "token_layer_applications": 328848,
+      "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+    },
+    "selection": {
+      "n": 128,
+      "correct": 75,
+      "accuracy": 0.5859375,
+      "pair_accuracy": 0.359375,
+      "groups": 64,
+      "unanswered": 0,
+      "log_loss": 1.1646691611289524,
+      "log_loss_scope": "answeredonly; allanswered",
+      "model_seconds": 30.55146650702227,
+      "token_layer_applications": 656544,
+      "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+    }
+  },
+  "updates": {
+    "calibration": {
+      "n": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "pair_accuracy": 1.0,
+      "groups": 16,
+      "unanswered": 0,
+      "log_loss": 0.5070844206806248,
+      "log_loss_scope": "answeredonly; allanswered",
+      "model_seconds": 11.305632625939324,
+      "token_layer_applications": 179472,
+      "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+    },
+    "selection": {
+      "n": 64,
+      "correct": 61,
+      "accuracy": 0.953125,
+      "pair_accuracy": 0.90625,
+      "groups": 32,
+      "unanswered": 0,
+      "log_loss": 0.5481627481333491,
+      "log_loss_scope": "answeredonly; allanswered",
+      "model_seconds": 14.39311587344855,
+      "token_layer_applications": 358560,
+      "timing_scope": "reusednativeinstrumentedforwardtimes; not measuredheadendtoendlatency"
+    }
+  }
+}

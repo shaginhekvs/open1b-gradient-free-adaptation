@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-29T17:04:30.560716+00:00",
+  "configured_model_id": "gpt-6.1-sol",
+  "identity_source": "Parent orchestration configuration statement",
+  "independent_backend_attestation": false,
+  "read_inputs": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/task-head-fit-design.json",
+      "sha256": "b87fc56e05538b9ffe7da5f191871e37c9e93bee02272b141914ddda3f9f1f86"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/weight-proposals.provenance.json",
+      "sha256": "3d06212d8d24de44baa9efb761dcf058e9e914e2d6e21788081773648309637a"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/residual_open1b/head.py",
+      "sha256": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/head-cpu-checks.py",
+      "sha256": "1e9e79a1d69f0e8a670603386932dd751023fd207f39b97b11442553b9da982a"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/head-cpu-checks.json",
+      "sha256": "d8dc877efff89518cc050c4f4873b9a0fbffad93bd2b83790ffaab247bd599b8"
+    },
+    {
+      "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/head-implementation-notes.json",
+      "sha256": "3a0fed613383ad54aa643e6f27c25115dfdd35302b89ae82efcfd95a25dabc0b"
+    }
+  ],
+  "original_design_preserved": true,
+  "task_data_or_metrics_accessed": false,
+  "model_imports_or_inference": false,
+  "gpu": false,
+  "gradient_training": false,
+  "optimizers": false,
+  "task_numerical_fitting": false,
+  "synthetic_array_numerical_fitting": "Executed only within head-cpu-checks.py using deterministic seed 814023; all nine CPU checks passed.",
+  "source_checkpoint_or_core_model_edits": false,
+  "ledger_or_state_edits": false,
+  "reservation_boundary": "No task-data fit was launched; root will reserve/account real fitting. Original R004 reservation remains root-owned.",
+  "telemetry": "Token, monetary usage and independent runtime-model identity unavailable. No paid resource provisioning."
+}

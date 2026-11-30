@@ -1,0 +1,64 @@
+{
+  "status": "static_review_pass_no_current_blocker",
+  "scope": "R058/R059futurejobs; nocalibration/selection/finaloutcomesreadforthisreview",
+  "reviewed_sources_sha256": {
+    "residual_open1b/export_verify.py": "6fb255da4984a85be54e67ab5a393b7d194679641352364cb232e4849570bb82",
+    "residual_open1b/intervention_runner.py": "0b5b4bdd35368e29b6be7c9a5de2df181fa4fbceca1ca161c82e67c4bf353468",
+    "residual_open1b/interventions.py": "3dbc4ea6040637027693837546e53aafae7289c301a607be4babad60d719d33d",
+    "residual_open1b/artifact.py": "d3037b00899d29dd7a93121c4a945122a87d979dea2c230bd86fa781143718e4",
+    "residual_open1b/row_program.py": "10ae0c644518e8e367a128f1d23f10b42b06dec1e23ed439b1999243cbdb8cfe",
+    "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b",
+    "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+    "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f"
+  },
+  "all_reviewed_sources_match_final_freeze": true,
+  "source_match_details": {
+    "residual_open1b/export_verify.py": true,
+    "residual_open1b/intervention_runner.py": true,
+    "residual_open1b/interventions.py": true,
+    "residual_open1b/artifact.py": true,
+    "residual_open1b/row_program.py": true,
+    "residual_open1b/evaluate.py": true,
+    "residual_open1b/model.py": true,
+    "residual_open1b/verified_base.py": true
+  },
+  "export_verify": {
+    "freeze_checks": "check beforeloadingmodels andafterallreplaychecks",
+    "selection": "Exportsfrozenresidual/physical_step/direct_weight/head andcolor_row_control only; no newcandidatechoice",
+    "model_ownership": "Freshbaseforeachbeforemodel andfreshreload; deletesmodels/GC/cachebetweenexports",
+    "physical_overlay": "Originalscaleappliedonceandsaved; loadbakedoverlaybeforefirsthidden/_ORIGINALS registration, thenruntimenaive repeatswithoutdouble scaling",
+    "row_program": "Frozennpz+metadata copiedandhashchecked; load_program/apply_rows beforeAdapter.predict; actualexistingheadrows, nosemanticheadreplacement",
+    "head_sidecar": "FrozenF32headweight/alpha reloaded; originalnativefeaturesconstructedfresh",
+    "checks": "Predictionandprobabilitiesexact plusbothanswered; errorcannotpassbyNone==None becausebothansweredrequired",
+    "scope_limit": "Onefreshfinalexamplepersupportedtask; nosystematicallcaseequivalence, no generationquality, no upstreamINT8claim",
+    "consideration": "Comparingbefore/afterreplayisserializationconsistency. Fullfinalrow_forwardmeasurements establishactualeditedmodelinference; cacheddevelopmentalonewouldnot."
+  },
+  "interventions": {
+    "freeze_checks": "check beforebase loadandafterdiagnose",
+    "shared_model_reset": "Closuredefaultscapture eachadapter/name/program. Onconditionchange reset_rows andapplyselectedprogram. get_one/hidden separatelyresetsphysicalprojectionrecipe beforebodyforward. No head/physicaleditleakfound.",
+    "task_parsing": "Matchesdata.py current4bindings/query/updateformatsand12capitalizedentitypool",
+    "target_intervention": "Recall: queriedbindingcolorcycles; updates: currentexplicitcorrectioncolorcycles",
+    "nuisance_intervention": "Recall: anotherentitybinding; updates:obsoletequeriedbinding",
+    "sample": "Fixedfirst16casespertask, threevariants,96forwardspercondition. Contrastsamplesarepaired/dependent, not96independentexamples.",
+    "targets": "Visiblefactparserderiveslabels; originalandirrelevant checkedagainstheldout evaluatorafterpredictionsclose; nocandidateadaptation",
+    "distribution_limits": [
+      "Colorcyclingcancreate duplicatecolorsoutsidebijectivebasegenerator butwell-definedassignments",
+      "Relevantupdatecanreturntooldcolor; irrelevantoldbindingmaychange tocurrentcolor, easingconflict; reportdescriptivefixedintervention, notuniversalcorrectionability",
+      "Highirrelevantinvariancecancome fromconstantwrongoutput; interpretwithaccuracyandjointcorrectswitch"
+    ],
+    "minor_robustness": "Accuracy/relevant_correct_switch usepredictiongetwithoutexpliciterrorguard. Currentget_oneerrorbranchesomitprediction, soerrorsfailagainstintegergold; no currentblocker. A futureerrorrecordwithstalepredictioncouldrequireexplicitguards andnewfreeze. Nofrozencodechange advisednow."
+  },
+  "remaining_runtime_checks": [
+    "R058/R059mustnotstartuntilrootfinalconditionscomplete",
+    "Actualfullheadapply/resetandfreshforward check beforeusableeditedmodelclaim; frozenrow_forwardfinalconditionprovidesfullmodelmeasurement",
+    "Exactexport/reloadcheckmustfinishbeforeartifactverificationclaim",
+    "Recordexceptions/partialoutputsunderchargedtrial; neverrerunimmutableoutputpathswithoutnewslot",
+    "Verifyfrozeninputsaftereachdriver; no changes toresults/acceptancegatesfromthese diagnostics"
+  ],
+  "actions": {
+    "source_edits": false,
+    "GPU_or_model_calls": 0,
+    "newtrial_orledger_changes": false,
+    "benchmark_outcomes_read": false
+  }
+}

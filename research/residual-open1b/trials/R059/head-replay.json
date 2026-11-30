@@ -1,0 +1,295 @@
+{
+  "before": [
+    {
+      "id": "residual:memory:final:0:0",
+      "tokens": 69,
+      "seconds": 0.2751847499748692,
+      "edit_reset_seconds": 4.866695962846279e-05,
+      "token_layer_applications": 1656,
+      "p": [
+        0.06840322164602643,
+        0.627627820753292,
+        0.2518041912681361,
+        0.052164766332545444
+      ],
+      "prediction": 1,
+      "prompt_sha256": "30e9ac6e17052da6fb476ea3d2ba98d86a1a1418b2a5b3b1e7353ea6b8716d10",
+      "token_ids_sha256": "0e6c5f45444c7e28809b815c1aadfee537ced0b4e941de9b0a640b81ca5346a9",
+      "diagnostics": {
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0,
+        "step_weights": [
+          1.0
+        ],
+        "physical_layers": 24,
+        "layer_applications": 24,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 193863.70791675095,
+            "rms": 4301.098872211325,
+            "feature_variance": 18495618.023100555,
+            "finite": true
+          }
+        ],
+        "anchor_rms": 4580.84929698435,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "green"
+    },
+    {
+      "id": "residual:updates:final:0:0",
+      "tokens": 88,
+      "seconds": 0.10224100004415959,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 2112,
+      "p": [
+        0.14525614394978636,
+        0.7583918101494335,
+        0.0801874884821527,
+        0.01616455741862766
+      ],
+      "prediction": 1,
+      "prompt_sha256": "cce3f696a46e91d2e590499b818e1e695bb7c3e29d16ee5cc72a299bfa5ac439",
+      "token_ids_sha256": "35ac0d249f420416ff401bb21f6bc03c1b96a80b8cb41ed29ddc8a69095c0a22",
+      "diagnostics": {
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0,
+        "step_weights": [
+          1.0
+        ],
+        "physical_layers": 24,
+        "layer_applications": 24,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 189722.45754079527,
+            "rms": 4212.777321676129,
+            "feature_variance": 17744544.646954477,
+            "finite": true
+          }
+        ],
+        "anchor_rms": 4511.489529858066,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "red"
+    }
+  ],
+  "after": [
+    {
+      "id": "residual:memory:final:0:0",
+      "tokens": 69,
+      "seconds": 0.1186292499769479,
+      "edit_reset_seconds": 5.187490023672581e-05,
+      "token_layer_applications": 1656,
+      "p": [
+        0.06840322164602643,
+        0.627627820753292,
+        0.2518041912681361,
+        0.052164766332545444
+      ],
+      "prediction": 1,
+      "prompt_sha256": "30e9ac6e17052da6fb476ea3d2ba98d86a1a1418b2a5b3b1e7353ea6b8716d10",
+      "token_ids_sha256": "0e6c5f45444c7e28809b815c1aadfee537ced0b4e941de9b0a640b81ca5346a9",
+      "diagnostics": {
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0,
+        "step_weights": [
+          1.0
+        ],
+        "physical_layers": 24,
+        "layer_applications": 24,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 193863.70791675095,
+            "rms": 4301.098872211325,
+            "feature_variance": 18495618.023100555,
+            "finite": true
+          }
+        ],
+        "anchor_rms": 4580.84929698435,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "green"
+    },
+    {
+      "id": "residual:updates:final:0:0",
+      "tokens": 88,
+      "seconds": 0.10309499991126359,
+      "edit_reset_seconds": 0.0,
+      "token_layer_applications": 2112,
+      "p": [
+        0.14525614394978636,
+        0.7583918101494335,
+        0.0801874884821527,
+        0.01616455741862766
+      ],
+      "prediction": 1,
+      "prompt_sha256": "cce3f696a46e91d2e590499b818e1e695bb7c3e29d16ee5cc72a299bfa5ac439",
+      "token_ids_sha256": "35ac0d249f420416ff401bb21f6bc03c1b96a80b8cb41ed29ddc8a69095c0a22",
+      "diagnostics": {
+        "mode": "native",
+        "start": 10,
+        "end": 14,
+        "passes": 1,
+        "gain": 1.0,
+        "step_weights": [
+          1.0
+        ],
+        "physical_layers": 24,
+        "layer_applications": 24,
+        "window_width": 4,
+        "cache_mode": "prefill_only_cache_none",
+        "source_positions_advanced_by_loop": false,
+        "memory_override": false,
+        "blend_dtype": null,
+        "nominal_residual_step_sum": null,
+        "unit_interval_residual_recipe": false,
+        "physical_step_not_equivalent_to_composed_residual": false,
+        "bridge_applied": false,
+        "contraction_proven": false,
+        "pass_statistics": [
+          {
+            "pass": 1,
+            "mean_token_l2": 189722.45754079527,
+            "rms": 4212.777321676129,
+            "feature_variance": 17744544.646954477,
+            "finite": true
+          }
+        ],
+        "anchor_rms": 4511.489529858066,
+        "statistics_scope": "captured final sequence positions, not all activations",
+        "execution_route": "residual_window_prefill",
+        "capture_positions": 8,
+        "capture_full_sequence": false
+      },
+      "answer": "red"
+    }
+  ],
+  "report": {
+    "path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/adapters/head",
+    "export_metadata": {
+      "format": "sourceBF16-semantic-sidecar-v1",
+      "kind": "head",
+      "alpha": 0.75,
+      "source_artifact": {
+        "type": "head",
+        "artifact": {
+          "id": "H02",
+          "lambda": 0.001,
+          "alpha": 0.75
+        },
+        "weight_path": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/trials/R034/head-weight.npy",
+        "alpha": 0.75,
+        "kind": "head",
+        "development_eligible": true,
+        "trial": "R053"
+      },
+      "head_sha256": "1e8470aed81447d553067ac8b2e1ae17e815e943d1f031787476e9ab27ac95eb",
+      "shape": [
+        2048,
+        4
+      ],
+      "color_order": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "base": {
+        "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/weight-edit-experiment/research/residual-open1b/upstream-source/model.safetensors",
+        "checkpoint_sha256": "a0fb727eda6b319f4cae8cfa6749d25764143e2a717cce74a4b3e7bd79fda5fa",
+        "files": {
+          "research/residual-open1b/upstream-source/tokenization_open1b.py": "6dd1bb4d673329b9759040c20199096ed5209545df0fc1fbf53395d568d12d87",
+          "research/residual-open1b/upstream-source/tokenizer_config.json": "f759b8a50c5cc049a68252650b7432319c6f15cd9deaed0de3f6e0cd79185572",
+          "research/residual-open1b/upstream-source/hf-metadata.json": "594fd5988d98e2f0bd88875dc5205958ea4286e8409f66ed3b929b86497acc64",
+          "research/residual-open1b/upstream-source/config.json": "fb50855584c995ee52a9631bb4d3bc30c574199640aca8e4f07a36ba69217863",
+          "research/residual-open1b/upstream-source/tokenizer.json": "0cf52fbc215836a94b0c08503e18fc20b22615ff84d35a7104235c209b762aee",
+          "research/residual-open1b/upstream-source/generation_config.json": "4601d3ec42e53e7a0683e5d52b774d5a46824c93d913389e8987b4c6865c0ebb",
+          "research/residual-open1b/upstream-source/README.md": "1ff6713ebba866c67573bdfed866584a63795d670778ceee8a5eb7438a548302",
+          "research/residual-open1b/upstream-source/chat_template.jinja": "9f03587c5edf98d543c12ac7a88de475ee839f8c23da61a31685831365313d16",
+          "research/residual-open1b/upstream-source/checkpoint-verification.json": "9ce8fe4c06a71b10285dab105a2b95b04cb286e56fa86ffee2aa4ebd73079187",
+          "research/residual-open1b/upstream-source/configuration_open1b.py": "8ff3f45724019fb7ca76644e28327e60af376601ced7ba94f73b7c97c253e97c",
+          "research/residual-open1b/upstream-source/modeling_open1b.py": "f7454f04b2e00560a7df4da995738010f8c619158e00e600c1a7676c85c073a5"
+        },
+        "quantized_forward": false,
+        "base_not_bundled": true
+      },
+      "scope": "new normalizedfeaturesemantic-logithead; not baked original lm_head; no gradients",
+      "source_hashes": {
+        "residual_open1b/head.py": "541dd2b396fdb40e99706e4add770854eaaeb6394faa7b8cefcb5b69fc404f31",
+        "residual_open1b/model.py": "ff0287a99266101a0beabad002868fb3f4ed26bf56ee8f24b0533aad65f2b5ea",
+        "residual_open1b/verified_base.py": "75c76d4389be371a2e43decaf8829b1949457a2b448ff3c8f427eda164623c8f",
+        "residual_open1b/artifact.py": "d3037b00899d29dd7a93121c4a945122a87d979dea2c230bd86fa781143718e4",
+        "residual_open1b/evaluate.py": "153f4e037c10e64e8b5c293b547e83cf425265b849b9526670fed2c46a392a0b"
+      }
+    },
+    "checks": [
+      {
+        "id": "residual:memory:final:0:0",
+        "prediction_equal": true,
+        "probabilities_exact": true,
+        "max_probability_difference": 0.0,
+        "both_answered": true
+      },
+      {
+        "id": "residual:updates:final:0:0",
+        "prediction_equal": true,
+        "probabilities_exact": true,
+        "max_probability_difference": 0.0,
+        "both_answered": true
+      }
+    ],
+    "fresh_reload_passed": true,
+    "scope": "One fresh held-out example per supported task; exact decision replay. Not an exhaustive equivalence or generation-quality test."
+  }
+}

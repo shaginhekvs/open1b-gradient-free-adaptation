@@ -1,0 +1,12 @@
+{
+  "id": "R005",
+  "hypothesis": "Acquire and hashverify pinned upstreammastercheckpoint and officialPyTorchCPU reference dependencies beforebaselineparity",
+  "stage": "setup",
+  "parents": [],
+  "optimization_target": "artifact",
+  "artifact_version": "1",
+  "harness_version": "residual-v1",
+  "procedure_version": "1",
+  "resource_cap": "local; campaign21600s; no paid resources",
+  "acceptance": "SHA256equalsHFpinnedLFS; staticreferencecodereview; no benchmarkoutcomes"
+}
